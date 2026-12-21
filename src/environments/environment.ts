@@ -1,5 +1,5 @@
 export const environment = {
-  production: false,
+  production: true,
   firebaseConfig: {
     apiKey: "AIzaSyBIyOnZLogyURv2laNyPOmWY3GjCQLVBkA",
     authDomain: "portafolioweb-6b7c2.firebaseapp.com",
