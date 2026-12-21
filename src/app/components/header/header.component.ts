@@ -1,53 +1,51 @@
-import { Component, HostListener } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+
+export interface SeccionNav {
+  id: string;
+  titulo: string;
+}
 
 @Component({
   selector: 'app-header',
   standalone: true,
   imports: [],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+  styleUrl: './header.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(window:scroll)': 'onWindowScroll()',
+    '(document:keydown.escape)': 'onEscape()'
+  }
 })
 export class HeaderComponent {
 
-  // Propiedad para rastrear el estado del scroll
-  isScrolled = false;
-  isMenuOpen = false;
+  readonly secciones: readonly SeccionNav[] = [
+    { id: 'sobremi', titulo: 'Sobre Mí' },
+    { id: 'tecnologias', titulo: 'Tecnologías' },
+    { id: 'experiencia', titulo: 'Experiencia' },
+    { id: 'proyectos', titulo: 'Proyectos' },
+    { id: 'formacion', titulo: 'Formación' },
+    { id: 'contacto', titulo: 'Contacto' },
+  ];
 
-  // Escucha el evento de scroll
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    // Verifica si el scroll es mayor que 50px
-    this.isScrolled = window.scrollY > 50;
+  readonly isScrolled = signal(false);
+  readonly isMenuOpen = signal(false);
+
+  onWindowScroll(): void {
+    this.isScrolled.set(window.scrollY > 50);
   }
 
-  ngOnInit(): void {
-    this.addSmoothScroll();
+  onEscape(): void {
+    this.closeMenu();
   }
 
-  addSmoothScroll() {
-    const links = document.querySelectorAll('nav a');
-    links.forEach(link => {
-      link.addEventListener('click', (event) => {
-        event.preventDefault();
-        const targetId = link.getAttribute('href')?.substring(1) || ''; // Default to empty string if null
-        const targetElement = document.getElementById(targetId);
-        if (targetElement) {
-          window.scrollTo({
-            top: targetElement.offsetTop,
-            behavior: 'smooth'
-          });
-        }
-        this.isMenuOpen = false; // Close the menu after clicking a link
-      });
-    });
+  toggleMenu(): void {
+    this.isMenuOpen.update(abierto => !abierto);
   }
 
-  toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
-    const nav = document.querySelector('nav');
-    if (nav) {
-      nav.classList.toggle('show-menu', this.isMenuOpen);
-    }
+  // El scroll suave lo hace styles.css (scroll-behavior)
+  closeMenu(): void {
+    this.isMenuOpen.set(false);
   }
 
 }
