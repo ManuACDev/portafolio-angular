@@ -1,0 +1,18 @@
+{
+  "name": "portafolio-web-rules-tests",
+  "private": true,
+  "description": "Tests de las reglas de Firestore y Storage contra el emulador de Firebase",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore,storage --project demo-portafolio-web \"npm run test:rules\"",
+    "test:rules": "mocha --timeout 20000 --exit \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.10.0",
+    "firebase-tools": "^14.11.0",
+    "mocha": "^10.8.2"
+  }
+}

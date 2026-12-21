@@ -67,4 +67,4 @@ jobs:
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PORTAFOLIOWEB_6B7C2 }}
-      - run: npx -y firebase-tools@14.27.0 deploy --only hosting
+      - run: npx -y firebase-tools@14.27.0 deploy --only hosting,firestore:rules,storage
