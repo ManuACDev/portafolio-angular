@@ -1,23 +1,92 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of, throwError } from 'rxjs';
 
 import { ExperienciaComponent } from './experiencia.component';
+import { FirestoreService } from '../../services/firestore.service';
+import { Experiencia } from '../../models/experiencia.model';
 
 describe('ExperienciaComponent', () => {
   let component: ExperienciaComponent;
   let fixture: ComponentFixture<ExperienciaComponent>;
+  let firestore: jasmine.SpyObj<FirestoreService>;
+
+  // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
+  const datos = (): Experiencia[] => [
+    {
+      id: 1,
+      empresa: 'Empresa A',
+      img: 'a.png',
+      puesto: 'Becario',
+      ubicacion: 'Madrid',
+      fechaInicio: '2021',
+      fechaFin: '2022',
+      responsabilidades: ['Soporte'],
+    },
+    {
+      id: 2,
+      empresa: 'Empresa B',
+      img: 'b.png',
+      puesto: 'Desarrollador',
+      ubicacion: 'Remoto',
+      fechaInicio: '2022',
+      fechaFin: 'Actualidad',
+      proyecto: 'Portal',
+      descripcion: 'Desarrollo web',
+      responsabilidades: ['Frontend', 'Backend'],
+    },
+  ];
 
   beforeEach(async () => {
+    firestore = jasmine.createSpyObj<FirestoreService>('FirestoreService', [
+      'getCollection',
+      'getDocumentById',
+    ]);
+    firestore.getCollection.and.returnValue(of([]));
+
     await TestBed.configureTestingModule({
-      imports: [ExperienciaComponent]
-    })
-    .compileComponents();
+      imports: [ExperienciaComponent],
+      providers: [{ provide: FirestoreService, useValue: firestore }],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ExperienciaComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {
+    fixture.detectChanges();
     expect(component).toBeTruthy();
+  });
+
+  it('pide la colección Experiencias y la ordena por id descendente', async () => {
+    firestore.getCollection.and.returnValue(of(datos()));
+
+    await component.getExperiencias();
+
+    expect(firestore.getCollection).toHaveBeenCalledWith('Experiencias');
+    expect(component.experiencias.map((item) => item.id)).toEqual([2, 1]);
+  });
+
+  it('renderiza un elemento por cada registro, en orden', async () => {
+    firestore.getCollection.and.returnValue(of(datos()));
+
+    await component.getExperiencias();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const textos = Array.from(compiled.querySelectorAll('.job-details h3')).map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(textos).toEqual(['Desarrollador', 'Becario']);
+  });
+
+  it('si Firestore falla, registra el error y deja la lista vacía', async () => {
+    const error = new Error('sin conexión');
+    firestore.getCollection.and.returnValue(throwError(() => error));
+    const consoleError = spyOn(console, 'error');
+
+    await component.getExperiencias();
+
+    expect(component.experiencias).toEqual([]);
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener las experiencias: ', error);
   });
 });

@@ -8,9 +8,8 @@ describe('HeaderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HeaderComponent]
-    })
-    .compileComponents();
+      imports: [HeaderComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(HeaderComponent);
     component = fixture.componentInstance;
@@ -19,5 +18,34 @@ describe('HeaderComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('renderiza un enlace por cada sección', () => {
+    const enlaces = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('.nav-links a'),
+    ).map((a) => a.getAttribute('href'));
+    expect(enlaces).toEqual([
+      '#sobremi',
+      '#tecnologias',
+      '#experiencia',
+      '#proyectos',
+      '#formacion',
+      '#contacto',
+    ]);
+  });
+
+  it('toggleMenu abre y cierra el menú', () => {
+    const nav = (fixture.nativeElement as HTMLElement).querySelector('nav') as HTMLElement;
+    expect(component.isMenuOpen).toBeFalse();
+
+    component.toggleMenu();
+    fixture.detectChanges();
+    expect(component.isMenuOpen).toBeTrue();
+    expect(nav.classList).toContain('open');
+
+    component.toggleMenu();
+    fixture.detectChanges();
+    expect(component.isMenuOpen).toBeFalse();
+    expect(nav.classList).not.toContain('open');
   });
 });
