@@ -53,8 +53,6 @@
   color: #099268;
 }
 
-/* Los estilos de los enlaces sociales viven en SocialLinksComponent. */
-
 /* Estilo para la sección "Sobre Mí" detalle */
 .sobre-mi-detalle {
   padding: 50px 1rem; /* Ajustar el padding para responsividad */

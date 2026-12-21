@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { Observable } from 'rxjs';
 import { Contacto } from '../../models/contacto.model';
@@ -10,7 +10,8 @@ import { SocialLinksComponent } from '../social-links/social-links.component';
   standalone: true,
   imports: [AsyncPipe, SocialLinksComponent],
   templateUrl: './contacto.component.html',
-  styleUrl: './contacto.component.css'
+  styleUrl: './contacto.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ContactoComponent {
 

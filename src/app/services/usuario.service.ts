@@ -4,10 +4,7 @@ import { FirestoreService } from './firestore.service';
 import { Contacto } from '../models/contacto.model';
 import { Sobremi } from '../models/sobremi.model';
 
-/**
- * Servicio de dominio para los documentos de la colección "Usuario".
- * Centraliza el acceso que antes repetían SobremiComponent y ContactoComponent.
- */
+// Documentos de la colección "Usuario"
 @Injectable({
   providedIn: 'root'
 })

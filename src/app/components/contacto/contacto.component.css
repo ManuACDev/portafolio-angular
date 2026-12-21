@@ -15,8 +15,6 @@
   margin: 0 auto;
 }
 
-/* Los estilos de los enlaces sociales viven en SocialLinksComponent. */
-
 @media (max-width: 576px) {
   .contacto {
     padding: 1rem;
