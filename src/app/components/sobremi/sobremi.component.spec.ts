@@ -26,9 +26,8 @@ describe('SobremiComponent', () => {
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getDocumentById.and.callFake((_coleccion: string, docId: string) =>
-      docId === 'Contacto' ? of(contacto) : of(sobremi),
-    );
+    firestore.getDocumentById.withArgs('Usuario', 'Contacto').and.returnValue(of(contacto));
+    firestore.getDocumentById.withArgs('Usuario', 'Sobremi').and.returnValue(of(sobremi));
 
     await TestBed.configureTestingModule({
       imports: [SobremiComponent],
