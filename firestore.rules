@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Solo lectura pública de lo que usa la web; el contenido se edita desde la consola.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /Usuario/{id} {
+      allow read;
+    }
+
+    match /Tecnologias/{id} {
+      allow read;
+    }
+
+    match /Experiencias/{id} {
+      allow read;
+    }
+
+    match /Proyectos/{id} {
+      allow read;
+    }
+
+    match /Formaciones/{id} {
+      allow read;
+    }
+  }
+}

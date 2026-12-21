@@ -1,5 +1,14 @@
 {
   "projects": {
     "default": "portafolioweb-6b7c2"
+  },
+  "targets": {
+    "portafolioweb-6b7c2": {
+      "storage": {
+        "default": [
+          "portafolioweb-6b7c2.appspot.com"
+        ]
+      }
+    }
   }
 }
