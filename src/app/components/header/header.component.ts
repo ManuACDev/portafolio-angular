@@ -1,4 +1,10 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
+
+/** Secciones enlazadas desde la navegación. */
+export interface SeccionNav {
+  id: string;
+  titulo: string;
+}
 
 @Component({
   selector: 'app-header',
@@ -9,45 +15,40 @@ import { Component, HostListener } from '@angular/core';
 })
 export class HeaderComponent {
 
-  // Propiedad para rastrear el estado del scroll
-  isScrolled = false;
-  isMenuOpen = false;
+  readonly secciones: readonly SeccionNav[] = [
+    { id: 'sobremi', titulo: 'Sobre Mí' },
+    { id: 'tecnologias', titulo: 'Tecnologías' },
+    { id: 'experiencia', titulo: 'Experiencia' },
+    { id: 'proyectos', titulo: 'Proyectos' },
+    { id: 'formacion', titulo: 'Formación' },
+    { id: 'contacto', titulo: 'Contacto' },
+  ];
 
-  // Escucha el evento de scroll
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    // Verifica si el scroll es mayor que 50px
-    this.isScrolled = window.scrollY > 50;
+  /** true cuando la página se ha desplazado más de 50px. */
+  readonly isScrolled = signal(false);
+  /** Estado del menú en móvil. */
+  readonly isMenuOpen = signal(false);
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.isScrolled.set(window.scrollY > 50);
   }
 
-  ngOnInit(): void {
-    this.addSmoothScroll();
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeMenu();
   }
 
-  addSmoothScroll() {
-    const links = document.querySelectorAll('nav a');
-    links.forEach(link => {
-      link.addEventListener('click', (event) => {
-        event.preventDefault();
-        const targetId = link.getAttribute('href')?.substring(1) || ''; // Default to empty string if null
-        const targetElement = document.getElementById(targetId);
-        if (targetElement) {
-          window.scrollTo({
-            top: targetElement.offsetTop,
-            behavior: 'smooth'
-          });
-        }
-        this.isMenuOpen = false; // Close the menu after clicking a link
-      });
-    });
+  toggleMenu(): void {
+    this.isMenuOpen.update(abierto => !abierto);
   }
 
-  toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
-    const nav = document.querySelector('nav');
-    if (nav) {
-      nav.classList.toggle('show-menu', this.isMenuOpen);
-    }
+  /**
+   * Cierra el menú al elegir una sección. El desplazamiento suave lo hace el
+   * navegador (scroll-behavior: smooth en styles.css), sin tocar el DOM.
+   */
+  closeMenu(): void {
+    this.isMenuOpen.set(false);
   }
 
 }

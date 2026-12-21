@@ -1,15 +1,14 @@
 <header>
-  <nav [class.scrolled]="isScrolled" [class.open]="isMenuOpen">
-    <div class="menu-toggle" (click)="toggleMenu()">
-      <div class="menu-icon"></div>
-    </div>
-    <div class="nav-links">
-      <a href="#sobremi">Sobre Mí</a>
-      <a href="#tecnologias">Tecnologías</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#formacion">Formación</a>
-      <a href="#contacto">Contacto</a>
+  <nav aria-label="Navegación principal" [class.scrolled]="isScrolled()" [class.open]="isMenuOpen()">
+    <button type="button" class="menu-toggle" (click)="toggleMenu()"
+            [attr.aria-expanded]="isMenuOpen()" aria-controls="nav-links"
+            [attr.aria-label]="isMenuOpen() ? 'Cerrar menú' : 'Abrir menú'">
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      @for (seccion of secciones; track seccion.id) {
+        <a [href]="'#' + seccion.id" (click)="closeMenu()">{{ seccion.titulo }}</a>
+      }
     </div>
   </nav>
 </header>
