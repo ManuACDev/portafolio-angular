@@ -27,4 +27,15 @@
   --nex-button-padding-inline: 15px;
 
   --nex-card-background: var(--nex-color-background-alternative);
+
+  --nex-toast-offset: 5rem 1rem; /* deja libre el header fijo */
+  --nex-toast-font-size: 1.125rem;
+  --nex-toast-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nex-toast-offset: 4rem 1rem; /* deja libre el botón del menú */
+    --nex-toast-font-size: 0.9375rem;
+  }
 }

@@ -1,7 +1,10 @@
 <app-section sectionId="skills" [busy]="skills.loading()">
-  <app-section-title icon="light-bulb">Habilidades</app-section-title>
+  <app-section-title icon="light-bulb">Tecnologías</app-section-title>
   @if (skills.failed()) {
-    <nex-banner status="error" message="No se han podido cargar las tecnologías." />
+    <nex-banner
+      status="error"
+      message="No se han podido cargar las tecnologías."
+    />
   }
   <div class="skills">
     @if (skills.loading()) {

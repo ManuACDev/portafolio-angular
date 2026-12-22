@@ -1,13 +1,22 @@
 <header>
-  <nav aria-label="Navegación principal" [class.scrolled]="isScrolled()" [class.open]="isMenuOpen()">
-    <button type="button" class="menu-toggle" (click)="toggleMenu()"
-            [attr.aria-expanded]="isMenuOpen()" aria-controls="nav-links"
-            [attr.aria-label]="isMenuOpen() ? 'Cerrar menú' : 'Abrir menú'">
-      <nex-icon [name]="isMenuOpen() ? 'x-mark' : 'bars-3'" color="inherit" />
-    </button>
+  <nav
+    aria-label="Navegación principal"
+    [class.scrolled]="isScrolled()"
+    [class.open]="isMenuOpen()"
+  >
+    <nex-button
+      class="menu-toggle"
+      typeButton="tertiary"
+      icon="only-icon"
+      [iconContent]="isMenuOpen() ? 'x-mark' : 'bars-3'"
+      [ariaLabel]="isMenuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+      (nexClicked)="toggleMenu()"
+    />
     <div class="nav-links" id="nav-links">
       @for (section of sections; track section.id) {
-        <a [href]="'#' + section.id" (click)="closeMenu()">{{ section.title }}</a>
+        <nex-link [href]="'#' + section.id" (click)="closeMenu()">{{
+          section.title
+        }}</nex-link>
       }
     </div>
   </nav>
