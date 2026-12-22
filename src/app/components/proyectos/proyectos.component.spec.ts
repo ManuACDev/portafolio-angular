@@ -61,7 +61,7 @@ describe('ProyectosComponent', () => {
     await component.getProyectos();
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Proyectos');
-    expect(component.proyectos.map((item) => item.id)).toEqual([2, 1]);
+    expect(component.proyectos().map((item) => item.id)).toEqual([2, 1]);
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
@@ -84,7 +84,7 @@ describe('ProyectosComponent', () => {
 
     await component.getProyectos();
 
-    expect(component.proyectos).toEqual([]);
+    expect(component.proyectos()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener los proyectos: ', error);
   });
 

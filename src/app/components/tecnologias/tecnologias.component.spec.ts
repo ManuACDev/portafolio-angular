@@ -46,7 +46,7 @@ describe('TecnologiasComponent', () => {
     await component.getTecnologias();
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Tecnologias');
-    expect(component.tecnologias.map((item) => item.id)).toEqual([1, 2, 3]);
+    expect(component.tecnologias().map((item) => item.id)).toEqual([1, 2, 3]);
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
@@ -69,7 +69,7 @@ describe('TecnologiasComponent', () => {
 
     await component.getTecnologias();
 
-    expect(component.tecnologias).toEqual([]);
+    expect(component.tecnologias()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener las tecnologías: ', error);
   });
 });

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Proyecto } from '../../models/proyecto.model';
 import { FirestoreService } from '../../services/firestore.service';
@@ -13,7 +13,7 @@ import { lastValueFrom } from 'rxjs';
 })
 export class ProyectosComponent implements OnInit {
 
-  proyectos: Proyecto[] = [];
+  readonly proyectos = signal<Proyecto[]>([]);
 
   constructor(private firestoreService: FirestoreService) { }
 
@@ -25,7 +25,7 @@ export class ProyectosComponent implements OnInit {
     try {
       
       const proyectos = await lastValueFrom(this.firestoreService.getCollection<Proyecto>('Proyectos'));
-      this.proyectos = proyectos.sort((a, b) => b.id - a.id);
+      this.proyectos.set([...proyectos].sort((a, b) => b.id - a.id));
 
     } catch (error) {
       console.error('Error al obtener los proyectos: ', error);

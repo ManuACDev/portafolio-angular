@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FirestoreService } from '../../services/firestore.service';
 import { Experiencia } from '../../models/experiencia.model';
@@ -13,7 +13,7 @@ import { lastValueFrom } from 'rxjs';
 })
 export class ExperienciaComponent {
 
-  experiencias: Experiencia[] = [];
+  readonly experiencias = signal<Experiencia[]>([]);
 
   constructor(private firestoreService: FirestoreService) { }
 
@@ -25,7 +25,7 @@ export class ExperienciaComponent {
     try {
       
       const experiencias = await lastValueFrom(this.firestoreService.getCollection<Experiencia>('Experiencias'));
-      this.experiencias = experiencias.sort((a, b) => b.id - a.id);
+      this.experiencias.set([...experiencias].sort((a, b) => b.id - a.id));
 
     } catch (error) {
       console.error('Error al obtener las experiencias: ', error);

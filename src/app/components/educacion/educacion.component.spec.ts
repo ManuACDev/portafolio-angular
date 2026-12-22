@@ -63,7 +63,7 @@ describe('EducacionComponent', () => {
     await component.getFormacion();
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Formaciones');
-    expect(component.formaciones.map((item) => item.id)).toEqual([2, 1]);
+    expect(component.formaciones().map((item) => item.id)).toEqual([2, 1]);
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
@@ -86,7 +86,7 @@ describe('EducacionComponent', () => {
 
     await component.getFormacion();
 
-    expect(component.formaciones).toEqual([]);
+    expect(component.formaciones()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener las formaciones: ', error);
   });
 });

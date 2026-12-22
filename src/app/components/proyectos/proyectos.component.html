@@ -2,7 +2,7 @@
   <div class="container">
     <h2><i class="fas fa-code"></i> Proyectos</h2>
     
-    <div *ngFor="let proyecto of proyectos" class="project">
+    <div *ngFor="let proyecto of proyectos()" class="project">
 
       <div class="project-img">
         <img src="{{ proyecto.img }}" alt="{{ proyecto.nombre }}">

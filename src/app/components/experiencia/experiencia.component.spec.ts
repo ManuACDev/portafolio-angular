@@ -65,7 +65,7 @@ describe('ExperienciaComponent', () => {
     await component.getExperiencias();
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Experiencias');
-    expect(component.experiencias.map((item) => item.id)).toEqual([2, 1]);
+    expect(component.experiencias().map((item) => item.id)).toEqual([2, 1]);
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
@@ -88,7 +88,7 @@ describe('ExperienciaComponent', () => {
 
     await component.getExperiencias();
 
-    expect(component.experiencias).toEqual([]);
+    expect(component.experiencias()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener las experiencias: ', error);
   });
 });
