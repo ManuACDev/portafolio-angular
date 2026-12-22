@@ -45,7 +45,7 @@ describe('SkillsComponent', () => {
     render(of(data()));
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Tecnologias');
-    expect(fixture.componentInstance.skills().map((item) => item.id)).toEqual([1, 2, 3]);
+    expect(fixture.componentInstance.skills.data().map((item) => item.id)).toEqual([1, 2, 3]);
   });
 
   it('renderiza un elemento por cada registro, en orden', () => {
@@ -63,7 +63,8 @@ describe('SkillsComponent', () => {
 
     render(throwError(() => error));
 
-    expect(fixture.componentInstance.skills()).toEqual([]);
+    expect(fixture.componentInstance.skills.data()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener las tecnologías: ', error);
+    expect((fixture.nativeElement as HTMLElement).querySelector('nex-banner')).not.toBeNull();
   });
 });

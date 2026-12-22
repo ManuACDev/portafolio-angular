@@ -1,7 +1,14 @@
-<app-section sectionId="experience">
+<app-section sectionId="experience" [busy]="experiences.loading()">
   <app-section-title icon="briefcase">Experiencias</app-section-title>
 
-  @for (experience of experiences(); track experience.id) {
+  @if (experiences.loading()) {
+    <app-skeleton-list [count]="2" height="300px" />
+  }
+  @if (experiences.failed()) {
+    <nex-banner status="error" message="No se han podido cargar las experiencias." />
+  }
+
+  @for (experience of experiences.data(); track experience.id) {
     <app-timeline-item
       [image]="experience.img"
       [imageAlt]="experience.empresa"

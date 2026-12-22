@@ -60,7 +60,7 @@ describe('ProjectsComponent', () => {
     render(of(data()));
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Proyectos');
-    expect(fixture.componentInstance.projects().map((item) => item.id)).toEqual([2, 1]);
+    expect(fixture.componentInstance.projects.data().map((item) => item.id)).toEqual([2, 1]);
   });
 
   it('renderiza un elemento por cada registro, en orden', () => {
@@ -78,7 +78,8 @@ describe('ProjectsComponent', () => {
 
     render(throwError(() => error));
 
-    expect(fixture.componentInstance.projects()).toEqual([]);
+    expect(fixture.componentInstance.projects.data()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener los proyectos: ', error);
+    expect((fixture.nativeElement as HTMLElement).querySelector('nex-banner')).not.toBeNull();
   });
 });

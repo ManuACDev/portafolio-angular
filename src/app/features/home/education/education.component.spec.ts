@@ -62,7 +62,7 @@ describe('EducationComponent', () => {
     render(of(data()));
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Formaciones');
-    expect(fixture.componentInstance.education().map((item) => item.id)).toEqual([2, 1]);
+    expect(fixture.componentInstance.education.data().map((item) => item.id)).toEqual([2, 1]);
   });
 
   it('renderiza un elemento por cada registro, en orden', () => {
@@ -80,8 +80,15 @@ describe('EducationComponent', () => {
 
     render(throwError(() => error));
 
-    expect(fixture.componentInstance.education()).toEqual([]);
+    expect(fixture.componentInstance.education.data()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener las formaciones: ', error);
+    expect((fixture.nativeElement as HTMLElement).querySelector('nex-banner')).not.toBeNull();
     consoleError.mockRestore();
+  });
+
+  it('separa las aptitudes agrupadas en una etiqueta por cada una', () => {
+    render(of([]));
+
+    expect(fixture.componentInstance.tagsOf(['Java, SQL', ' Git ', ''])).toEqual(['Java', 'SQL', 'Git']);
   });
 });

@@ -1,5 +1,13 @@
-<app-section sectionId="about" class="hero" centered>
-  @if (contact(); as contact) {
+<app-section sectionId="about" class="hero" centered [busy]="contact.loading()">
+  @if (contact.loading()) {
+    <nex-skeleton variant="circular" width="100px" height="100px" />
+    <nex-skeleton variant="text" width="320px" height="3rem" />
+    <nex-skeleton variant="text" width="480px" />
+  }
+  @if (contact.failed()) {
+    <nex-banner status="error" message="No se ha podido cargar la presentación." />
+  }
+  @if (contact.data(); as contact) {
     <img [src]="contact.avatar" alt="Avatar de Manuel" class="avatar">
     <nex-text tag="h1" class="hero-title" [strong]="true">Hola, soy Manuel</nex-text>
     <nex-text tag="p" size="large" class="hero-text">
@@ -11,9 +19,15 @@
   }
 </app-section>
 
-<app-section labelledBy="about-detail-title" class="detail">
-  @if (about(); as about) {
-    <app-section-title id="about-detail-title" icon="user">Sobre mí</app-section-title>
+<app-section labelledBy="about-detail-title" class="detail" [busy]="about.loading()">
+  <app-section-title id="about-detail-title" icon="user">Sobre mí</app-section-title>
+  @if (about.loading()) {
+    <nex-skeleton variant="rectangular" width="100%" height="225px" />
+  }
+  @if (about.failed()) {
+    <nex-banner status="error" message="No se ha podido cargar la información personal." />
+  }
+  @if (about.data(); as about) {
     <div class="detail-content">
       <div class="detail-text">
         <nex-text tag="p" class="detail-paragraph">{{ about.desc }}</nex-text>

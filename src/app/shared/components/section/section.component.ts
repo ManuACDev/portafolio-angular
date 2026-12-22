@@ -17,5 +17,6 @@ export class SectionComponent {
   readonly label = input<string>();
   readonly labelledBy = input<string>();
   readonly centered = input(false, { transform: booleanAttribute });
+  readonly busy = input(false, { transform: booleanAttribute });
 
 }

@@ -2,7 +2,7 @@
 
 :root {
   --nex-color-action: #{$color-teal};
-  --nex-color-action-hover: #{$color-nav};
+  --nex-color-action-hover: #{$color-teal-dark};
   --nex-color-action-active: #{$color-heading};
   --nex-color-accent: #{$color-green};
 
@@ -25,4 +25,6 @@
   --nex-button-radius: 5px;
   --nex-button-padding-block: 10px;
   --nex-button-padding-inline: 15px;
+
+  --nex-card-background: var(--nex-color-background-alternative);
 }

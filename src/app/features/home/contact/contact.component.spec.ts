@@ -65,6 +65,7 @@ describe('ContactComponent', () => {
     failed.detectChanges();
 
     expect(failed.nativeElement.querySelector('app-social-links')).toBeNull();
+    expect(failed.nativeElement.querySelector('nex-banner')).not.toBeNull();
     expect(consoleError).toHaveBeenCalledWith('Error al obtener el contacto: ', error);
   });
 });

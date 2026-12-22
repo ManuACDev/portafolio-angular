@@ -43,8 +43,7 @@ describe('ProjectCardComponent', () => {
       botonVideo: { activo: true, video: 'https://example.com/video' },
     });
 
-    expect(el.querySelector('.link-code a')?.getAttribute('href')).toBe('https://example.com/codigo');
-    expect(el.querySelector('.link-video a')?.getAttribute('href')).toBe('https://example.com/video');
-    expect(el.querySelector('.link-demo')).toBeNull();
+    const hrefs = Array.from(el.querySelectorAll('nex-button a')).map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['https://example.com/codigo', 'https://example.com/video']);
   });
 });

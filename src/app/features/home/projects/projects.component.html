@@ -1,7 +1,14 @@
-<app-section sectionId="projects">
+<app-section sectionId="projects" [busy]="projects.loading()">
   <app-section-title icon="code-bracket">Proyectos</app-section-title>
 
-  @for (project of projects(); track project.id) {
+  @if (projects.loading()) {
+    <app-skeleton-list [count]="3" height="180px" />
+  }
+  @if (projects.failed()) {
+    <nex-banner status="error" message="No se han podido cargar los proyectos." />
+  }
+
+  @for (project of projects.data(); track project.id) {
     <app-project-card [project]="project" />
   }
 </app-section>

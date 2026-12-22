@@ -31,21 +31,21 @@ describe('TimelineItemComponent', () => {
     expect(compiled.querySelector('img')?.getAttribute('alt')).toBe('Empresa');
     expect(compiled.querySelector('h3')?.textContent?.trim()).toBe('Puesto');
     expect(compiled.querySelector('h4')?.textContent?.trim()).toBe('Empresa, Madrid');
-    expect(compiled.querySelector('span')?.textContent?.trim()).toBe('2020 - 2022');
+    expect(compiled.querySelector('.period')?.textContent?.trim()).toBe('2020 - 2022');
   });
 
   it('solo pinta las fechas que existen', () => {
     create({ endDate: null });
-    expect(compiled.querySelector('span')?.textContent?.trim()).toBe('2020');
+    expect(compiled.querySelector('.period')?.textContent?.trim()).toBe('2020');
 
     create({ startDate: undefined, endDate: '2022' });
-    expect(compiled.querySelector('span')?.textContent?.trim()).toBe('2022');
+    expect(compiled.querySelector('.period')?.textContent?.trim()).toBe('2022');
   });
 
   it('no pinta el periodo si no hay fechas', () => {
     create({ startDate: null, endDate: null });
 
-    expect(compiled.querySelector('span')).toBeNull();
+    expect(compiled.querySelector('.period')).toBeNull();
   });
 
   it('no pinta el destacado ni la descripción si no se indican', () => {
@@ -59,6 +59,13 @@ describe('TimelineItemComponent', () => {
 
     const texts = Array.from(compiled.querySelectorAll('p')).map((el) => el.textContent?.trim());
     expect(texts).toEqual(['Proyecto', 'Descripción']);
+  });
+
+  it('pinta una etiqueta por cada tag', () => {
+    create({ tags: ['Angular', 'Firebase'] });
+
+    const texts = Array.from(compiled.querySelectorAll('.tags nex-tag')).map((el) => el.textContent?.trim());
+    expect(texts).toEqual(['Angular', 'Firebase']);
   });
 
   it('pinta un elemento por cada punto de la lista', () => {

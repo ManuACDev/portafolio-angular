@@ -64,7 +64,7 @@ describe('ExperienceComponent', () => {
     render(of(data()));
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Experiencias');
-    expect(fixture.componentInstance.experiences().map((item) => item.id)).toEqual([2, 1]);
+    expect(fixture.componentInstance.experiences.data().map((item) => item.id)).toEqual([2, 1]);
   });
 
   it('renderiza un elemento por cada registro, en orden', () => {
@@ -82,8 +82,9 @@ describe('ExperienceComponent', () => {
 
     render(throwError(() => error));
 
-    expect(fixture.componentInstance.experiences()).toEqual([]);
+    expect(fixture.componentInstance.experiences.data()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener las experiencias: ', error);
+    expect((fixture.nativeElement as HTMLElement).querySelector('nex-banner')).not.toBeNull();
     consoleError.mockRestore();
   });
 });
