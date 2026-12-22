@@ -13,7 +13,7 @@ describe('ExperienceComponent', () => {
   let firestore: MockedObject<FirestoreService>;
 
   // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
-  const datos = (): Experience[] => [
+  const data = (): Experience[] => [
     {
       id: 1,
       empresa: 'Empresa A',
@@ -60,7 +60,7 @@ describe('ExperienceComponent', () => {
   });
 
   it('pide la colección Experiencias y la ordena por id descendente', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getExperiences();
 
@@ -69,7 +69,7 @@ describe('ExperienceComponent', () => {
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getExperiences();
     fixture.detectChanges();

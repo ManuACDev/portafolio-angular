@@ -25,11 +25,11 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renderiza todas las secciones del portafolio', () => {
+  it('renderiza todas las sections del portafolio', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    const secciones = [
+    const sections = [
       'app-header',
       'app-about',
       'app-skills',
@@ -38,7 +38,7 @@ describe('AppComponent', () => {
       'app-education',
       'app-contact',
     ];
-    for (const selector of secciones) {
+    for (const selector of sections) {
       expect(compiled.querySelector(selector), selector).not.toBeNull();
     }
   });

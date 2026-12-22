@@ -6,8 +6,8 @@
       <span class="menu-icon" aria-hidden="true"></span>
     </button>
     <div class="nav-links" id="nav-links">
-      @for (seccion of secciones; track seccion.id) {
-        <a [href]="'#' + seccion.id" (click)="closeMenu()">{{ seccion.titulo }}</a>
+      @for (section of sections; track section.id) {
+        <a [href]="'#' + section.id" (click)="closeMenu()">{{ section.title }}</a>
       }
     </div>
   </nav>

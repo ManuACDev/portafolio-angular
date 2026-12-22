@@ -31,7 +31,7 @@ describe('SocialLinksComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('renderiza los enlaces con los datos de contact', () => {
+  it('renderiza los enlaces con los datos de contacto', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('a.linkedin')?.getAttribute('href')).toBe(contact.linkedin);
     expect(compiled.querySelector('a.github')?.getAttribute('href')).toBe(contact.github);
@@ -58,16 +58,16 @@ describe('SocialLinksComponent', () => {
     await component.copyToClipboard(contact.correo);
     fixture.detectChanges();
 
-    const confirmacion = (fixture.nativeElement as HTMLElement).querySelector('.copy-confirmation') as HTMLElement;
+    const confirmation = (fixture.nativeElement as HTMLElement).querySelector('.copy-confirmation') as HTMLElement;
     expect(writeText).toHaveBeenCalledWith(contact.correo);
     expect(component.copied()).toBe(true);
-    expect(confirmacion.classList).toContain('visible');
-    expect(confirmacion.textContent).toContain('¡Correo copiado!');
+    expect(confirmation.classList).toContain('visible');
+    expect(confirmation.textContent).toContain('¡Correo copiado!');
 
     vi.advanceTimersByTime(SocialLinksComponent.CONFIRMATION_MS);
     fixture.detectChanges();
     expect(component.copied()).toBe(false);
-    expect(confirmacion.classList).not.toContain('visible');
+    expect(confirmation.classList).not.toContain('visible');
     vi.useRealTimers();
     Reflect.deleteProperty(navigator, 'clipboard');
   });

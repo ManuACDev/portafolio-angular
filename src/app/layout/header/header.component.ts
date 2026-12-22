@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
-export interface SeccionNav {
+export interface NavSection {
   id: string;
-  titulo: string;
+  title: string;
 }
 
 @Component({
@@ -19,13 +19,13 @@ export interface SeccionNav {
 })
 export class HeaderComponent {
 
-  readonly secciones: readonly SeccionNav[] = [
-    { id: 'sobremi', titulo: 'Sobre Mí' },
-    { id: 'tecnologias', titulo: 'Tecnologías' },
-    { id: 'experiencia', titulo: 'Experiencia' },
-    { id: 'proyectos', titulo: 'Proyectos' },
-    { id: 'formacion', titulo: 'Formación' },
-    { id: 'contacto', titulo: 'Contacto' },
+  readonly sections: readonly NavSection[] = [
+    { id: 'sobremi', title: 'Sobre Mí' },
+    { id: 'tecnologias', title: 'Tecnologías' },
+    { id: 'experiencia', title: 'Experiencia' },
+    { id: 'proyectos', title: 'Proyectos' },
+    { id: 'formacion', title: 'Formación' },
+    { id: 'contacto', title: 'Contacto' },
   ];
 
   readonly isScrolled = signal(false);
@@ -40,7 +40,7 @@ export class HeaderComponent {
   }
 
   toggleMenu(): void {
-    this.isMenuOpen.update(abierto => !abierto);
+    this.isMenuOpen.update(isOpen => !isOpen);
   }
 
   // El scroll suave lo hace styles.scss (scroll-behavior)

@@ -13,7 +13,7 @@ describe('ProjectsComponent', () => {
   let firestore: MockedObject<FirestoreService>;
 
   // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
-  const datos = (): Project[] => [
+  const data = (): Project[] => [
     {
       id: 1,
       nombre: 'Proyecto antiguo',
@@ -56,7 +56,7 @@ describe('ProjectsComponent', () => {
   });
 
   it('pide la colección Proyectos y la ordena por id descendente', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getProjects();
 
@@ -65,7 +65,7 @@ describe('ProjectsComponent', () => {
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getProjects();
     fixture.detectChanges();
@@ -89,7 +89,7 @@ describe('ProjectsComponent', () => {
   });
 
   it('muestra solo los botones activos de cada proyecto', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getProjects();
     fixture.detectChanges();

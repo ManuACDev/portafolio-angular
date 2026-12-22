@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { Contact } from '../../../core/models/contact.model';
 
-// Enlaces de LinkedIn, GitHub, correo y CV de "Sobre mí" y "Contact"
+// Enlaces de LinkedIn, GitHub, correo y CV de "Sobre mí" y "Contacto"
 @Component({
   selector: 'app-social-links',
   standalone: true,

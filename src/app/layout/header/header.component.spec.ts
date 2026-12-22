@@ -20,11 +20,11 @@ describe('HeaderComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('renderiza un enlace por cada sección', () => {
-    const enlaces = Array.from(
+  it('renderiza un link por cada sección', () => {
+    const links = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll('.nav-links a'),
     ).map((a) => a.getAttribute('href'));
-    expect(enlaces).toEqual([
+    expect(links).toEqual([
       '#sobremi',
       '#tecnologias',
       '#experiencia',
@@ -63,15 +63,15 @@ describe('HeaderComponent', () => {
     expect(boton.getAttribute('aria-label')).toBe('Cerrar menú');
   });
 
-  it('cerrar al pulsar un enlace o Escape', () => {
+  it('cerrar al pulsar un link o Escape', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     component.toggleMenu();
     fixture.detectChanges();
 
-    const enlace = compiled.querySelector('.nav-links a') as HTMLAnchorElement;
+    const link = compiled.querySelector('.nav-links a') as HTMLAnchorElement;
     // Evita que el test cambie el hash de la página de Karma.
-    enlace.addEventListener('click', (e) => e.preventDefault());
-    enlace.dispatchEvent(new MouseEvent('click', { cancelable: true }));
+    link.addEventListener('click', (e) => e.preventDefault());
+    link.dispatchEvent(new MouseEvent('click', { cancelable: true }));
     fixture.detectChanges();
     expect(component.isMenuOpen()).toBe(false);
 
