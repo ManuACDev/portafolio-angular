@@ -1,0 +1,25 @@
+<div class="project-img">
+  <img [src]="project().img" [alt]="project().nombre">
+</div>
+
+<div class="project-info">
+  <nex-text tag="h3" [strong]="true" class="project-title">{{ project().nombre }}</nex-text>
+  <nex-text tag="p" class="project-description">{{ project().descripcion }}</nex-text>
+  <div class="project-links">
+    @if (project().botonCodigo.activo) {
+      <nex-button [href]="project().botonCodigo.url" target="_blank" typeButton="secondary" class="link link-code">
+        <app-brand-icon name="github" />Código
+      </nex-button>
+    }
+    @if (project().botonDemo.activo) {
+      <nex-button [href]="project().botonDemo.url" target="_blank" typeButton="secondary" icon="with-icon" iconContent="arrow-top-right-on-square" iconColor="inherit" class="link link-demo">
+        Demo
+      </nex-button>
+    }
+    @if (project().botonVideo.activo) {
+      <nex-button [href]="project().botonVideo.video" target="_blank" typeButton="secondary" icon="with-icon" iconContent="video-camera" iconColor="inherit" class="link link-video">
+        Video
+      </nex-button>
+    }
+  </div>
+</div>

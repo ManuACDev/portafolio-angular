@@ -1,31 +1,26 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
-import { lastValueFrom } from 'rxjs';
-import { Education } from '../../../core/models/education.model';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
 import { EducationService } from '../../../core/services/education.service';
+import { SectionComponent } from '../../../shared/components/section/section.component';
+import { SectionTitleComponent } from '../../../shared/components/section-title/section-title.component';
+import { TimelineItemComponent } from '../../../shared/components/timeline-item/timeline-item.component';
 
 @Component({
   selector: 'app-education',
-  standalone: true,
+  imports: [SectionComponent, SectionTitleComponent, TimelineItemComponent],
   templateUrl: './education.component.html',
-  styleUrl: './education.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class EducationComponent implements OnInit {
+export class EducationComponent {
 
   private readonly educationService = inject(EducationService);
 
-  readonly education = signal<Education[]>([]);
-
-  ngOnInit(): void {
-    this.getEducation();
-  }
-
-  async getEducation(): Promise<void> {
-    try {
-      this.education.set(await lastValueFrom(this.educationService.getEducation()));
-    } catch (error) {
+  readonly education = toSignal(this.educationService.getEducation().pipe(
+    catchError(error => {
       console.error('Error al obtener las formaciones: ', error);
-    }
-  }
+      return of([]);
+    })
+  ), { initialValue: [] });
 
 }

@@ -3,7 +3,7 @@
     <button type="button" class="menu-toggle" (click)="toggleMenu()"
             [attr.aria-expanded]="isMenuOpen()" aria-controls="nav-links"
             [attr.aria-label]="isMenuOpen() ? 'Cerrar menú' : 'Abrir menú'">
-      <span class="menu-icon" aria-hidden="true"></span>
+      <nex-icon [name]="isMenuOpen() ? 'x-mark' : 'bars-3'" color="inherit" />
     </button>
     <div class="nav-links" id="nav-links">
       @for (section of sections; track section.id) {

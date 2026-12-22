@@ -1,5 +1,6 @@
 @use "@manuacdev/nex-ui/styles/nex-ui";
 @use "styles/portafolio-theme";
+@use "variables" as *;
 
 /* You can add global styles to this file, and also import other style files */
 html, body {
@@ -9,4 +10,8 @@ html, body {
   box-sizing: border-box; /* Incluye el padding y el borde en el ancho total */
   overflow-x: hidden; /* Evita el desplazamiento horizontal */
   background-color: #f5f5f5;
+}
+
+body {
+  font-family: $font-body;
 }

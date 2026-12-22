@@ -28,7 +28,8 @@
   cursor: pointer;
   transition: color 0.3s, transform 0.3s, background-color 0.3s, border-color 0.3s;
 
-  i {
+  nex-icon,
+  app-brand-icon {
     margin-right: 0.5rem;
     transition: transform 0.3s;
   }
@@ -39,7 +40,8 @@
   transform: translateY(-3px); /* Desplazamiento hacia arriba */
 }
 
-.btn-social:hover i {
+.btn-social:hover nex-icon,
+.btn-social:hover app-brand-icon {
   transform: rotate(20deg); /* Rotación del ícono */
 }
 
@@ -148,13 +150,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .btn-social,
-  .btn-social i {
+  .btn-social nex-icon,
+  .btn-social app-brand-icon {
     transition: none;
   }
 
   .btn-social:hover,
   .btn-social:focus-visible,
-  .btn-social:hover i {
+  .btn-social:hover nex-icon,
+  .btn-social:hover app-brand-icon {
     transform: none;
   }
 }

@@ -1,0 +1,19 @@
+@use 'variables' as *;
+
+.title {
+  --nex-font-family: #{$font-heading};
+  --nex-font-size-headline: 2.75rem;
+  --nex-line-height-title: 1;
+  --nex-icon-size-l: 1em;
+  margin-block: calc(0.83 * var(--nex-font-size-headline));
+}
+
+.icon {
+  margin-right: 10px;
+}
+
+@media (max-width: 576px) {
+  .title {
+    --nex-font-size-headline: 1.75rem;
+  }
+}

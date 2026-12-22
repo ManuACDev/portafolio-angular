@@ -1,25 +1,15 @@
-<section id="education" class="education">
-  <div class="container">
-    <h2><i class="fas fa-graduation-cap"></i> Formación</h2>
+<app-section sectionId="education">
+  <app-section-title icon="academic-cap">Formación</app-section-title>
 
-    @for (item of education(); track item.id) {
-      <div class="timeline-item">
-
-        <img [src]="item.img" [alt]="item.academia" class="company-logo">
-
-        <div class="timeline-content">
-          <h3>{{ item.grado }}</h3>
-          <h4>{{ item.academia }}, {{ item.ubicacion }}</h4>
-          <span>{{ item.fechaInicio }} - {{ item.fechaFin }}</span>
-          <p><strong>Aptitudes:</strong></p>
-          <ul>
-            @for (aptitud of item.aptitudes; track $index) {
-              <li><i class="fas fa-check-circle"></i> {{ aptitud }}</li>
-            }
-          </ul>
-        </div>
-
-      </div>
-    }
-  </div>
-</section>
+  @for (item of education(); track item.id) {
+    <app-timeline-item
+      [image]="item.img"
+      [imageAlt]="item.academia"
+      [heading]="item.grado"
+      [subheading]="item.academia + ', ' + item.ubicacion"
+      [startDate]="item.fechaInicio" [endDate]="item.fechaFin"
+      highlight="Aptitudes:"
+      [items]="item.aptitudes"
+    />
+  }
+</app-section>

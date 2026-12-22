@@ -4,7 +4,7 @@ export interface Education {
   img: string
   grado: string;
   ubicacion: string;
-  fechaInicio: string;
-  fechaFin: string;
+  fechaInicio?: string | null;
+  fechaFin?: string | null;
   aptitudes: string[];
 }

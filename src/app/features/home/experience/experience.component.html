@@ -1,24 +1,16 @@
-<section id="experience" class="experience">
-  <div class="container">
-    <h2><i class="fas fa-briefcase"></i> Experiencias</h2>
-    @for (experience of experiences(); track experience.id) {
-      <div class="job">
-        <img [src]="experience.img" [alt]="experience.empresa" class="company-logo">
-        <div class="job-details">
-          <h3>{{ experience.puesto }}</h3>
-          <h4>{{ experience.empresa }}, {{ experience.ubicacion }}</h4>
-          <span>{{ experience.fechaInicio }} - {{ experience.fechaFin }}</span>
-          <p><strong>{{ experience.proyecto }}</strong></p>
-          <p>{{ experience.descripcion }}</p>
-          <ul>
-            @for (responsabilidad of experience.responsabilidades; track $index) {
-              <li>
-                <i class="fas fa-check-circle"></i> {{ responsabilidad }}
-              </li>
-            }
-          </ul>
-        </div>
-      </div>
-    }
-  </div>
-</section>
+<app-section sectionId="experience">
+  <app-section-title icon="briefcase">Experiencias</app-section-title>
+
+  @for (experience of experiences(); track experience.id) {
+    <app-timeline-item
+      [image]="experience.img"
+      [imageAlt]="experience.empresa"
+      [heading]="experience.puesto"
+      [subheading]="experience.empresa + ', ' + experience.ubicacion"
+      [startDate]="experience.fechaInicio" [endDate]="experience.fechaFin"
+      [highlight]="experience.proyecto"
+      [description]="experience.descripcion"
+      [items]="experience.responsabilidades"
+    />
+  }
+</app-section>

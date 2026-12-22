@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
-import type { MockedObject } from 'vitest';
+import { Observable, of, throwError } from 'rxjs';
+import { vi, type MockedObject } from 'vitest';
 import { createSpyObj } from '../../../testing/test-doubles';
 
 import { AboutComponent } from './about.component';
@@ -58,5 +58,17 @@ describe('AboutComponent', () => {
     expect(compiled.querySelector('.location')?.textContent).toContain('Ciudad, Comunidad');
     expect(compiled.querySelector('.detail-text p')?.textContent?.trim()).toBe(about.desc);
     expect(compiled.querySelector('img.image-right')?.getAttribute('src')).toBe(about.img);
+  });
+
+  it('si Firestore falla, registra el error y no pinta nada', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    firestore.getDocumentById.mockReturnValue(throwError(() => new Error('fallo')));
+
+    fixture = TestBed.createComponent(AboutComponent);
+    fixture.detectChanges();
+
+    expect(consoleError).toHaveBeenCalledTimes(2);
+    expect((fixture.nativeElement as HTMLElement).querySelector('img')).toBeNull();
+    consoleError.mockRestore();
   });
 });

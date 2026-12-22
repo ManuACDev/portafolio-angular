@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Icon } from '@manuacdev/nex-ui';
 
 export interface NavSection {
   id: string;
@@ -7,8 +8,7 @@ export interface NavSection {
 
 @Component({
   selector: 'app-header',
-  standalone: true,
-  imports: [],
+  imports: [Icon],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

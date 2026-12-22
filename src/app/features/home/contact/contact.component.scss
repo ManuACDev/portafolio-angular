@@ -1,22 +1,12 @@
-.contact {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 2rem;
-}
-
-.container {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
+app-section {
+  --section-padding-block: 2rem;
+  --section-gutter: 2rem;
+  --section-padding-inline: 0;
 }
 
 @media (max-width: 576px) {
-  .contact {
-    padding: 1rem;
+  app-section {
+    --section-padding-block: 1rem;
+    --section-gutter: 1rem;
   }
 }

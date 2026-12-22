@@ -1,0 +1,121 @@
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.company-logo {
+  max-width: 100px;
+  max-height: 100px;
+  margin-right: 20px;
+}
+
+.timeline-content {
+  flex: 1;
+
+  span {
+    font-size: 1em;
+    font-family: 'Roboto Mono', sans-serif;
+    margin-bottom: 15px;
+    display: block;
+    color: #6d6d6d;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+      margin-bottom: 10px;
+      font-size: 1em;
+      font-family: $font-body;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      --nex-color-success: #{$color-green};
+    }
+  }
+}
+
+.heading {
+  --nex-color-text-primary: #{$color-teal};
+  --nex-font-size-title: 1.5em;
+  --nex-line-height-title: normal;
+  margin: var(--nex-font-size-title) 0 5px;
+}
+
+.subheading {
+  --nex-color-text-primary: #666;
+  --nex-font-size-body: 1.2em;
+  --nex-line-height-title: normal;
+  margin: calc(1.33 * var(--nex-font-size-body)) 0 5px;
+}
+
+.highlight {
+  --nex-color-text-primary: #{$color-green};
+  --nex-font-size-body: 1rem;
+  --nex-line-height-body: normal;
+  margin: var(--nex-font-size-body) 0 5px;
+}
+
+.description {
+  --nex-color-text-primary: #{$color-text};
+  --nex-font-size-body: 1rem;
+  --nex-line-height-body: normal;
+  margin: 0 0 5px;
+}
+
+@media (max-width: 768px) {
+  :host {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .company-logo {
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+
+  .heading {
+    --nex-font-size-title: 1.4rem;
+  }
+
+  .subheading {
+    --nex-font-size-body: 1.1rem;
+  }
+
+  .highlight,
+  .description {
+    --nex-font-size-body: 0.9rem;
+  }
+
+  .timeline-content ul li {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .heading {
+    --nex-font-size-title: 1.3rem;
+  }
+
+  .subheading {
+    --nex-font-size-body: 1rem;
+  }
+
+  .highlight,
+  .description {
+    --nex-font-size-body: 0.8rem;
+  }
+
+  .timeline-content ul li {
+    font-size: 0.8rem;
+  }
+}
