@@ -48,10 +48,10 @@ describe('ContactComponent', () => {
 
   it('renderiza los enlaces de contacto con los datos de Firestore', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('a.linkedin')?.getAttribute('href')).toBe(contact.linkedin);
-    expect(compiled.querySelector('a.github')?.getAttribute('href')).toBe(contact.github);
-    expect(compiled.querySelector('a.cv')?.getAttribute('href')).toBe(contact.cv);
-    const emailLink = compiled.querySelector('a.email');
+    expect(compiled.querySelector('.linkedin a')?.getAttribute('href')).toBe(contact.linkedin);
+    expect(compiled.querySelector('.github a')?.getAttribute('href')).toBe(contact.github);
+    expect(compiled.querySelector('.cv a')?.getAttribute('href')).toBe(contact.cv);
+    const emailLink = compiled.querySelector('.email a');
     expect(emailLink?.getAttribute('href')).toBe(`mailto:${contact.correo}`);
     expect(emailLink?.textContent).toContain(contact.correo);
   });

@@ -1,17 +1,18 @@
 <div class="social-links">
-  <a [href]="contact().linkedin" target="_blank" rel="noopener noreferrer" class="btn-social linkedin"
-     aria-label="LinkedIn (se abre en una pestaña nueva)"><app-brand-icon name="linkedin" /> Linkedin</a>
-  <a [href]="contact().github" target="_blank" rel="noopener noreferrer" class="btn-social github"
-     aria-label="GitHub (se abre en una pestaña nueva)"><app-brand-icon name="github" /> Github</a>
+  <nex-button class="linkedin" size="small" [href]="contact().linkedin" target="_blank"
+              ariaLabel="LinkedIn (se abre en una pestaña nueva)"><app-brand-icon name="linkedin" />Linkedin</nex-button>
+  <nex-button class="github" size="small" [href]="contact().github" target="_blank"
+              ariaLabel="GitHub (se abre en una pestaña nueva)"><app-brand-icon name="github" />Github</nex-button>
 
   <div class="email-container">
-    <a [href]="'mailto:' + contact().correo" class="btn-social email"><nex-icon name="envelope" size="size-16" color="inherit" /> {{ contact().correo }}</a>
+    <nex-button class="email" size="small" icon="with-icon" iconContent="envelope"
+                [href]="'mailto:' + contact().correo" [text]="contact().correo" />
     <nex-tooltip text="Copiar correo">
-      <button nexTooltipTrigger type="button" class="btn-social copy-email" (click)="copyToClipboard(contact().correo)"
-              aria-label="Copiar correo al portapapeles"><nex-icon name="document-duplicate" size="size-16" color="inherit" /></button>
+      <nex-button nexTooltipTrigger class="copy-email" typeButton="tertiary" size="small" icon="only-icon" iconContent="document-duplicate" iconColor="inherit"
+                  ariaLabel="Copiar correo al portapapeles" (nexClicked)="copyToClipboard(contact().correo)" />
     </nex-tooltip>
   </div>
 
-  <a [href]="contact().cv" target="_blank" rel="noopener noreferrer" class="btn-social cv"
-     aria-label="CV (se abre en una pestaña nueva)"><nex-icon name="document" size="size-16" color="inherit" /> CV</a>
+  <nex-button class="cv" size="small" [href]="contact().cv" target="_blank" icon="with-icon" iconContent="document"
+              ariaLabel="CV (se abre en una pestaña nueva)">CV</nex-button>
 </div>

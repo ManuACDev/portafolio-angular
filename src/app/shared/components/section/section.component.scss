@@ -3,6 +3,10 @@
   padding: var(--section-padding-block, 50px) var(--section-gutter, 0);
 }
 
+section {
+  scroll-margin-top: 5.5rem; /* deja libre el header fijo */
+}
+
 .container {
   max-width: 800px;
   margin: 0 auto;

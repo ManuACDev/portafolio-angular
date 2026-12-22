@@ -6,7 +6,7 @@
 
 .social-links {
   display: flex;
-  flex-wrap: wrap; /* Permitir el ajuste en varias filas en pantallas pequeñas */
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 1rem;
@@ -16,127 +16,38 @@
   gap: 2rem;
 }
 
-.btn-social {
-  display: inline-block; /* inline-block para asegurar alineación */
-  padding: 0.5rem 1rem;
-  border: 1px solid transparent;
-  border-radius: 1.5rem;
-  font: inherit;
-  text-decoration: none;
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  transition: color 0.3s, transform 0.3s, background-color 0.3s, border-color 0.3s;
-
-  nex-icon,
-  app-brand-icon {
-    margin-right: 0.5rem;
-    transition: transform 0.3s;
-  }
-}
-
-.btn-social:hover,
-.btn-social:focus-visible {
-  transform: translateY(-3px); /* Desplazamiento hacia arriba */
-}
-
-.btn-social:hover nex-icon,
-.btn-social:hover app-brand-icon {
-  transform: rotate(20deg); /* Rotación del ícono */
-}
-
-.btn-social:focus-visible {
-  outline: 3px solid $color-teal;
-  outline-offset: 2px;
-}
-
-.btn-social.linkedin {
-  background-color: $color-linkedin; /* Color característico de LinkedIn */
-  border-color: $color-linkedin;
-  color: white;
-
-  &:hover {
-    background-color: white;
-    color: $color-linkedin;
-    border-color: $color-linkedin;
-  }
-}
-
-/* Botón de GitHub */
-.btn-social.github {
-  background-color: $color-text; /* Color característico de GitHub */
-  border-color: $color-text;
-  color: white;
-
-  &:hover {
-    background-color: white;
-    color: $color-text;
-    border-color: $color-text;
-  }
-}
-
 .email-container {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
 }
 
-/* Botón de correo (tono oscurecido para contraste AA con texto blanco) */
-.btn-social.email {
-  background-color: $color-red;
-  border-color: $color-red;
-  color: white;
-  font-size: clamp(0.6rem, 2.5vw, 1rem);
-
-  &:hover {
-    background-color: white;
-    color: $color-red;
-    border-color: $color-red;
-  }
+nex-button {
+  --nex-color-action: var(--button-color);
+  --nex-color-action-hover: color-mix(in srgb, var(--button-color) 80%, black);
+  --nex-color-action-active: color-mix(in srgb, var(--button-color) 65%, black);
 }
 
-.btn-social.copy-email {
-  background-color: #6b6b6b; /* Gris con contraste AA para el icono blanco */
-  border-color: #6b6b6b;
-  color: white;
-  margin-left: 0.5rem;
-  padding: 0.5rem;
-  border-radius: 25%;
+.linkedin {
+  --button-color: #{$color-linkedin};
 }
 
-/* Botón de CV: se mantiene el verde y se usa texto oscuro para contraste AA */
-.btn-social.cv {
-  background-color: $color-lime;
-  border-color: $color-lime;
-  color: #1f3d0c;
-
-  &:hover {
-    background-color: white;
-    color: #2b7a0b;
-    border-color: $color-lime;
-  }
+.github {
+  --button-color: #{$color-github};
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn-social,
-  .btn-social nex-icon,
-  .btn-social app-brand-icon {
-    transition: none;
-  }
-
-  .btn-social:hover,
-  .btn-social:focus-visible,
-  .btn-social:hover nex-icon,
-  .btn-social:hover app-brand-icon {
-    transform: none;
-  }
+.email {
+  --button-color: #{$color-red};
 }
 
-@media (max-width: 576px) {
-  :host(.variant-contact) .btn-social {
-    padding: 0.5rem;
-    font-size: 0.9rem;
-  }
+.copy-email {
+  --nex-color-action: #{$color-text};
+}
 
+.cv {
+  --button-color: #{$color-teal};
+}
+
+app-brand-icon {
+  margin-right: 0.5rem;
 }

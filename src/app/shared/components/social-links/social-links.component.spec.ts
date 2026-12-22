@@ -34,10 +34,10 @@ describe('SocialLinksComponent', () => {
 
   it('renderiza los enlaces con los datos de contacto', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('a.linkedin')?.getAttribute('href')).toBe(contact.linkedin);
-    expect(compiled.querySelector('a.github')?.getAttribute('href')).toBe(contact.github);
-    expect(compiled.querySelector('a.cv')?.getAttribute('href')).toBe(contact.cv);
-    expect(compiled.querySelector('a.email')?.getAttribute('href')).toBe(`mailto:${contact.correo}`);
+    expect(compiled.querySelector('.linkedin a')?.getAttribute('href')).toBe(contact.linkedin);
+    expect(compiled.querySelector('.github a')?.getAttribute('href')).toBe(contact.github);
+    expect(compiled.querySelector('.cv a')?.getAttribute('href')).toBe(contact.cv);
+    expect(compiled.querySelector('.email a')?.getAttribute('href')).toBe(`mailto:${contact.correo}`);
   });
 
   it('los enlaces externos usan rel="noopener noreferrer" y los iconos son decorativos', () => {
@@ -50,7 +50,7 @@ describe('SocialLinksComponent', () => {
     icons.forEach((icon) => {
       expect(icon.getAttribute('aria-hidden')).toBe('true');
     });
-    expect(compiled.querySelector('button.copy-email')?.getAttribute('aria-label')).toBeTruthy();
+    expect(compiled.querySelector('.copy-email button')?.getAttribute('aria-label')).toBeTruthy();
   });
 
   describe('copyToClipboard', () => {
