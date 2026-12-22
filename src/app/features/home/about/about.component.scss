@@ -1,7 +1,7 @@
 @use 'variables' as *;
 
 /* Estilo para la sección principal de "Sobre Mí" */
-.sobre-mi {
+.about {
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -25,7 +25,7 @@
   margin-bottom: 1rem;
 }
 
-.sobre-mi h1 {
+.about h1 {
   color: $color-heading;
   font-size: 3.75rem;
   font-weight: 700;
@@ -35,7 +35,7 @@
   margin: 12px 0px 0px;
 }
 
-.sobre-mi p {
+.about p {
   width: 100%; /* Hacer el ancho completo en pantallas pequeñas */
   max-width: 75%; /* Limitar el ancho máximo en pantallas grandes */
   color: #34240A;
@@ -51,12 +51,12 @@
   color: $color-teal;
 }
 
-.localizacion {
+.location {
   color: $color-green;
 }
 
 /* Estilo para la sección "Sobre Mí" detalle */
-.sobre-mi-detalle {
+.about-detail {
   padding: 50px 1rem; /* Ajustar el padding para responsividad */
 
   .container {
@@ -66,23 +66,23 @@
   }
 }
 
-.detalle-content {
+.detail-content {
   display: flex;
   flex-direction: row; /* Alinea los elementos en fila */
   justify-content: space-between; /* Espacio entre elementos */
   align-items: flex-start; /* Alineación vertical al principio */
 }
 
-.detalle-texto {
+.detail-text {
   flex: 1; /* Ocupa todo el espacio disponible */
 }
 
-.detalle-imagen {
+.detail-image {
   flex-shrink: 0; /* Evita que la imagen se encoge */
   margin-left: 20px; /* Margen izquierdo para separar del texto */
 }
 
-.sobre-mi-detalle h2 {
+.about-detail h2 {
   color: $color-heading;
   font-size: 2.75rem;
   font-weight: 600;
@@ -94,7 +94,7 @@
   }
 }
 
-.sobre-mi-detalle p {
+.about-detail p {
   font-size: 1.2em;
   font-family: $font-body;
   color: $color-text;
@@ -104,7 +104,7 @@
 }
 
 /* Estilo para la imagen a la derecha */
-.imagen-derecha {
+.image-right {
   width: 100%; /* Ajustar el ancho al 100% */
   max-width: 225px; /* Limitar el ancho máximo */
   border-radius: 20px;
@@ -112,24 +112,24 @@
 }
 
 @media (max-width: 768px) {
-  .sobre-mi h1 {
+  .about h1 {
     font-size: 2rem; /* Ajustar el tamaño de la fuente para pantallas pequeñas */
   }
 
-  .sobre-mi p {
+  .about p {
     font-size: 1rem; /* Ajustar el tamaño de la fuente para pantallas pequeñas */
   }
 
-  .detalle-content {
+  .detail-content {
     flex-direction: column; /* Cambia a columna en pantallas más pequeñas */
     align-items: center; /* Alinea al centro verticalmente */
   }
 
-  .detalle-texto p {
+  .detail-text p {
     padding-right: 0px;
   }
 
-  .detalle-imagen {
+  .detail-image {
     order: -1; /* Coloca la imagen antes del texto en el flujo de la columna */
     margin-left: 0; /* Elimina el margen izquierdo en dispositivos móviles */
     margin-bottom: 20px; /* Añade espacio inferior para separar del texto */
@@ -137,7 +137,7 @@
 }
 
 @media (max-width: 576px) {
-  .sobre-mi {
+  .about {
     padding: 3rem 1rem; /* Ajustar el padding para pantallas muy pequeñas */
 
     .container {
@@ -153,22 +153,22 @@
     }
   }
 
-  .sobre-mi-detalle h2 {
+  .about-detail h2 {
     font-size: 1.75rem; /* Ajustar el tamaño de la fuente para pantallas muy pequeñas */
   }
 
-  .detalle-content {
+  .detail-content {
     flex-direction: column;
     align-items: center;
   }
 
-  .detalle-imagen {
+  .detail-image {
     order: -1;
     margin-left: 0;
     margin-bottom: 20px;
   }
 
-  .detalle-texto p {
+  .detail-text p {
     font-size: 0.875rem; /* Ajustar el tamaño de la fuente para pantallas muy pequeñas */
   }
 }

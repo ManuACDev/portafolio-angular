@@ -1,6 +1,6 @@
 @use 'variables' as *;
 
-.proyectos {
+.projects {
   padding: 50px 0;
 
   .container {
@@ -80,7 +80,7 @@
   transition: all 0.3s ease;
 }
 
-.btn-codigo {
+.btn-code {
   border-color: $color-github;
   color: $color-github;
 
@@ -145,7 +145,7 @@
 }
 
 @media (max-width: 576px) {
-  .proyectos h2 {
+  .projects h2 {
     font-size: 1.75rem;
   }
 

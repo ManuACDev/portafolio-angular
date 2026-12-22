@@ -1,4 +1,4 @@
-<section id="proyectos" class="proyectos">
+<section id="proyectos" class="projects">
   <div class="container">
     <h2><i class="fas fa-code"></i> Proyectos</h2>
 
@@ -14,7 +14,7 @@
           <p>{{ project.descripcion }}</p>
           <div class="project-links">
             @if (project.botonCodigo.activo) {
-              <a [href]="project.botonCodigo.url" class="btn btn-codigo" target="_blank" rel="noopener noreferrer">
+              <a [href]="project.botonCodigo.url" class="btn btn-code" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-github"></i> Código
               </a>
             }

@@ -73,7 +73,7 @@
   }
 }
 
-.correo-container {
+.email-container {
   position: relative;
   display: flex;
   align-items: center;
@@ -111,7 +111,7 @@
 }
 
 /* Botón de correo (tono oscurecido para contraste AA con texto blanco) */
-.btn-social.correo {
+.btn-social.email {
   background-color: $color-red;
   border-color: $color-red;
   color: white;

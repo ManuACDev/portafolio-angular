@@ -56,10 +56,10 @@ describe('SkillsComponent', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const textos = Array.from(compiled.querySelectorAll('.skill p')).map((el) =>
+    const texts = Array.from(compiled.querySelectorAll('.skill p')).map((el) =>
       el.textContent?.trim(),
     );
-    expect(textos).toEqual(['Angular', 'TypeScript', 'Firebase']);
+    expect(texts).toEqual(['Angular', 'TypeScript', 'Firebase']);
   });
 
   it('si Firestore falla, registra el error y deja la lista vacía', async () => {

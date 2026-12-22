@@ -51,8 +51,8 @@ describe('ContactComponent', () => {
     expect(compiled.querySelector('a.linkedin')?.getAttribute('href')).toBe(contact.linkedin);
     expect(compiled.querySelector('a.github')?.getAttribute('href')).toBe(contact.github);
     expect(compiled.querySelector('a.cv')?.getAttribute('href')).toBe(contact.cv);
-    const correo = compiled.querySelector('a.correo');
-    expect(correo?.getAttribute('href')).toBe(`mailto:${contact.correo}`);
-    expect(correo?.textContent).toContain(contact.correo);
+    const emailLink = compiled.querySelector('a.email');
+    expect(emailLink?.getAttribute('href')).toBe(`mailto:${contact.correo}`);
+    expect(emailLink?.textContent).toContain(contact.correo);
   });
 });

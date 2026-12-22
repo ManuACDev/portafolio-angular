@@ -1,6 +1,6 @@
 @use 'variables' as *;
 
-.habilidades {
+.skills-section {
   padding: 50px 0;
 
   .container {
@@ -51,7 +51,7 @@
 
 /* Media Queries para responsividad */
 @media (max-width: 576px) {
-  .habilidades h2 {
+  .skills-section h2 {
     font-size: 1.75rem;
   }
 

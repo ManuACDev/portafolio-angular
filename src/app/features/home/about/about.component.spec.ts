@@ -55,8 +55,8 @@ describe('AboutComponent', () => {
   it('renderiza la cabecera y el detalle con los datos de Firestore', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('img.avatar')?.getAttribute('src')).toBe(contact.avatar);
-    expect(compiled.querySelector('.localizacion')?.textContent).toContain('Ciudad, Comunidad');
-    expect(compiled.querySelector('.detalle-texto p')?.textContent?.trim()).toBe(about.desc);
-    expect(compiled.querySelector('img.imagen-derecha')?.getAttribute('src')).toBe(about.img);
+    expect(compiled.querySelector('.location')?.textContent).toContain('Ciudad, Comunidad');
+    expect(compiled.querySelector('.detail-text p')?.textContent?.trim()).toBe(about.desc);
+    expect(compiled.querySelector('img.image-right')?.getAttribute('src')).toBe(about.img);
   });
 });

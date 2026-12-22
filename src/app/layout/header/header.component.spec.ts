@@ -50,17 +50,17 @@ describe('HeaderComponent', () => {
   });
 
   it('el botón del menú es accesible y refleja aria-expanded', () => {
-    const boton = (fixture.nativeElement as HTMLElement).querySelector('button.menu-toggle') as HTMLButtonElement;
-    expect(boton).not.toBeNull();
-    expect(boton.getAttribute('type')).toBe('button');
-    expect(boton.getAttribute('aria-controls')).toBe('nav-links');
-    expect(boton.getAttribute('aria-expanded')).toBe('false');
-    expect(boton.getAttribute('aria-label')).toBe('Abrir menú');
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button.menu-toggle') as HTMLButtonElement;
+    expect(button).not.toBeNull();
+    expect(button.getAttribute('type')).toBe('button');
+    expect(button.getAttribute('aria-controls')).toBe('nav-links');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(button.getAttribute('aria-label')).toBe('Abrir menú');
 
-    boton.click();
+    button.click();
     fixture.detectChanges();
-    expect(boton.getAttribute('aria-expanded')).toBe('true');
-    expect(boton.getAttribute('aria-label')).toBe('Cerrar menú');
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(button.getAttribute('aria-label')).toBe('Cerrar menú');
   });
 
   it('cerrar al pulsar un link o Escape', () => {

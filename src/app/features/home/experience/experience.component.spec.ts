@@ -75,10 +75,10 @@ describe('ExperienceComponent', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const textos = Array.from(compiled.querySelectorAll('.job-details h3')).map((el) =>
+    const texts = Array.from(compiled.querySelectorAll('.job-details h3')).map((el) =>
       el.textContent?.trim(),
     );
-    expect(textos).toEqual(['Desarrollador', 'Becario']);
+    expect(texts).toEqual(['Desarrollador', 'Becario']);
   });
 
   it('si Firestore falla, registra el error y deja la lista vacía', async () => {

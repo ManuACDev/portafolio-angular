@@ -36,7 +36,7 @@ describe('SocialLinksComponent', () => {
     expect(compiled.querySelector('a.linkedin')?.getAttribute('href')).toBe(contact.linkedin);
     expect(compiled.querySelector('a.github')?.getAttribute('href')).toBe(contact.github);
     expect(compiled.querySelector('a.cv')?.getAttribute('href')).toBe(contact.cv);
-    expect(compiled.querySelector('a.correo')?.getAttribute('href')).toBe(`mailto:${contact.correo}`);
+    expect(compiled.querySelector('a.email')?.getAttribute('href')).toBe(`mailto:${contact.correo}`);
   });
 
   it('los enlaces externos usan rel="noopener noreferrer" y los iconos son decorativos', () => {

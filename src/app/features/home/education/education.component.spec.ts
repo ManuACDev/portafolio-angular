@@ -73,10 +73,10 @@ describe('EducationComponent', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const textos = Array.from(compiled.querySelectorAll('.timeline-content h3')).map((el) =>
+    const texts = Array.from(compiled.querySelectorAll('.timeline-content h3')).map((el) =>
       el.textContent?.trim(),
     );
-    expect(textos).toEqual(['Grado Superior', 'Grado Medio']);
+    expect(texts).toEqual(['Grado Superior', 'Grado Medio']);
   });
 
   it('si Firestore falla, registra el error y deja la lista vacía', async () => {
