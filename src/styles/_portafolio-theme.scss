@@ -1,0 +1,28 @@
+@use 'variables' as *;
+
+:root {
+  --nex-color-action: #{$color-teal};
+  --nex-color-action-hover: #{$color-nav};
+  --nex-color-action-active: #{$color-heading};
+  --nex-color-accent: #{$color-green};
+
+  --nex-color-background: #f5f5f5;
+  --nex-color-background-alternative: #fff;
+  --nex-color-border-focus: #{$color-teal};
+
+  --nex-color-text-primary: #{$color-heading};
+  --nex-color-text-secondary: #{$color-text};
+  --nex-color-text-brand: #{$color-teal};
+  --nex-color-text-link: #{$color-teal};
+  --nex-color-text-link-hover: #{$color-nav};
+
+  --nex-color-success: #{$color-demo};
+  --nex-color-info: #{$color-video};
+  --nex-color-error: #{$color-red};
+
+  --nex-font-family: #{$font-body};
+
+  --nex-button-radius: 5px;
+  --nex-button-padding-block: 10px;
+  --nex-button-padding-inline: 15px;
+}
