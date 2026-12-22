@@ -1,11 +1,13 @@
-<section id="tecnologias" class="habilidades">
+<section id="skills" class="skills-section">
   <div class="container">
     <h2><i class="fas fa-brain"></i> Habilidades</h2>
     <div class="skills">
-      <div class="skill" *ngFor="let skill of skills()">
-        <img src="{{ skill.img }}" alt="{{ skill.titulo }}">
-        <p>{{ skill.titulo }}</p>
-      </div>
+      @for (skill of skills(); track skill.id) {
+        <div class="skill">
+          <img [src]="skill.img" [alt]="skill.titulo">
+          <p>{{ skill.titulo }}</p>
+        </div>
+      }
     </div>
   </div>
 </section>

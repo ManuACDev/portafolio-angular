@@ -13,7 +13,7 @@ describe('ProjectsComponent', () => {
   let firestore: MockedObject<FirestoreService>;
 
   // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
-  const datos = (): Project[] => [
+  const data = (): Project[] => [
     {
       id: 1,
       nombre: 'Proyecto antiguo',
@@ -56,7 +56,7 @@ describe('ProjectsComponent', () => {
   });
 
   it('pide la colección Proyectos y la ordena por id descendente', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getProjects();
 
@@ -65,16 +65,16 @@ describe('ProjectsComponent', () => {
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getProjects();
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const textos = Array.from(compiled.querySelectorAll('.project-info h3')).map((el) =>
+    const texts = Array.from(compiled.querySelectorAll('.project-info h3')).map((el) =>
       el.textContent?.trim(),
     );
-    expect(textos).toEqual(['Proyecto reciente', 'Proyecto antiguo']);
+    expect(texts).toEqual(['Proyecto reciente', 'Proyecto antiguo']);
   });
 
   it('si Firestore falla, registra el error y deja la lista vacía', async () => {
@@ -85,29 +85,29 @@ describe('ProjectsComponent', () => {
     await component.getProjects();
 
     expect(component.projects()).toEqual([]);
-    expect(consoleError).toHaveBeenCalledWith('Error al obtener los projects: ', error);
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener los proyectos: ', error);
   });
 
   it('muestra solo los botones activos de cada proyecto', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getProjects();
     fixture.detectChanges();
 
-    const [reciente, antiguo] = Array.from(
+    const [recent, oldest] = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll('.project'),
     );
-    expect(reciente.querySelector('.btn-codigo')).toBeNull();
-    expect(reciente.querySelector('.btn-demo')?.getAttribute('href')).toBe(
+    expect(recent.querySelector('.btn-code')).toBeNull();
+    expect(recent.querySelector('.btn-demo')?.getAttribute('href')).toBe(
       'https://example.com/demo-2',
     );
-    expect(reciente.querySelector('.btn-video')?.getAttribute('href')).toBe(
+    expect(recent.querySelector('.btn-video')?.getAttribute('href')).toBe(
       'https://example.com/video-2',
     );
-    expect(antiguo.querySelector('.btn-codigo')?.getAttribute('href')).toBe(
+    expect(oldest.querySelector('.btn-code')?.getAttribute('href')).toBe(
       'https://example.com/codigo-1',
     );
-    expect(antiguo.querySelector('.btn-demo')).toBeNull();
-    expect(antiguo.querySelector('.btn-video')).toBeNull();
+    expect(oldest.querySelector('.btn-demo')).toBeNull();
+    expect(oldest.querySelector('.btn-video')).toBeNull();
   });
 });

@@ -1,32 +1,29 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { lastValueFrom } from 'rxjs';
 import { Skill } from '../../../core/models/skill.model';
 import { FirestoreService } from '../../../core/services/firestore.service';
-import { lastValueFrom } from 'rxjs';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './skills.component.html',
-  styleUrl: './skills.component.scss'
+  styleUrl: './skills.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SkillsComponent implements OnInit {
 
+  private readonly firestoreService = inject(FirestoreService);
+
   readonly skills = signal<Skill[]>([]);
 
-  constructor(private firestoreService: FirestoreService) { }
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.getSkills();
   }
 
-  async getSkills() {
+  async getSkills(): Promise<void> {
     try {
-
-      const skills = await lastValueFrom(this.firestoreService.getCollection<Skill>('Tecnologias'));
-      this.skills.set([...skills].sort((a, b) => a.id - b.id));
-
+      const items = await lastValueFrom(this.firestoreService.getCollection<Skill>('Tecnologias'));
+      this.skills.set([...items].sort((a, b) => a.id - b.id));
     } catch (error) {
       console.error('Error al obtener las tecnologías: ', error);
     }

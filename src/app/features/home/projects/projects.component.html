@@ -1,30 +1,38 @@
-<section id="proyectos" class="proyectos">
+<section id="projects" class="projects">
   <div class="container">
     <h2><i class="fas fa-code"></i> Proyectos</h2>
-    
-    <div *ngFor="let project of projects()" class="project">
 
-      <div class="project-img">
-        <img src="{{ project.img }}" alt="{{ project.nombre }}">
-      </div>      
+    @for (project of projects(); track project.id) {
+      <div class="project">
 
-      <div class="project-info">
-        <h3>{{ project.nombre }}</h3>
-        <p>{{ project.descripcion }}</p>
-        <div class="project-links">
-          <a *ngIf="project.botonCodigo.activo" href="{{ project.botonCodigo.url }}" class="btn btn-codigo" target="_blank">
-            <i class="fab fa-github"></i> Código
-          </a>
-          <a *ngIf="project.botonDemo.activo" href="{{ project.botonDemo.url }}" class="btn btn-demo" target="_blank">
-            <i class="fas fa-external-link-alt"></i> Demo
-          </a>
-          <a *ngIf="project.botonVideo.activo" href="{{ project.botonVideo.video }}" class="btn btn-video" target="_blank">
-            <i class="fas fa-video"></i> Video
-          </a>
+        <div class="project-img">
+          <img [src]="project.img" [alt]="project.nombre">
         </div>
-      </div>
 
-    </div>
+        <div class="project-info">
+          <h3>{{ project.nombre }}</h3>
+          <p>{{ project.descripcion }}</p>
+          <div class="project-links">
+            @if (project.botonCodigo.activo) {
+              <a [href]="project.botonCodigo.url" class="btn btn-code" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> Código
+              </a>
+            }
+            @if (project.botonDemo.activo) {
+              <a [href]="project.botonDemo.url" class="btn btn-demo" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt"></i> Demo
+              </a>
+            }
+            @if (project.botonVideo.activo) {
+              <a [href]="project.botonVideo.video" class="btn btn-video" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-video"></i> Video
+              </a>
+            }
+          </div>
+        </div>
+
+      </div>
+    }
 
   </div>
 </section>

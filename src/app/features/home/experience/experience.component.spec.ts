@@ -13,7 +13,7 @@ describe('ExperienceComponent', () => {
   let firestore: MockedObject<FirestoreService>;
 
   // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
-  const datos = (): Experience[] => [
+  const data = (): Experience[] => [
     {
       id: 1,
       empresa: 'Empresa A',
@@ -60,7 +60,7 @@ describe('ExperienceComponent', () => {
   });
 
   it('pide la colección Experiencias y la ordena por id descendente', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getExperiences();
 
@@ -69,16 +69,16 @@ describe('ExperienceComponent', () => {
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getExperiences();
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const textos = Array.from(compiled.querySelectorAll('.job-details h3')).map((el) =>
+    const texts = Array.from(compiled.querySelectorAll('.job-details h3')).map((el) =>
       el.textContent?.trim(),
     );
-    expect(textos).toEqual(['Desarrollador', 'Becario']);
+    expect(texts).toEqual(['Desarrollador', 'Becario']);
   });
 
   it('si Firestore falla, registra el error y deja la lista vacía', async () => {
@@ -89,6 +89,6 @@ describe('ExperienceComponent', () => {
     await component.getExperiences();
 
     expect(component.experiences()).toEqual([]);
-    expect(consoleError).toHaveBeenCalledWith('Error al obtener las experiences: ', error);
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener las experiencias: ', error);
   });
 });

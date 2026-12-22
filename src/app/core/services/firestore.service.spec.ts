@@ -14,8 +14,8 @@ interface Item {
 const DOCS = 'projects/demo-test/databases/(default)/documents';
 const NOW = '2026-01-01T00:00:00Z';
 
-const documento = (coleccion: string, id: string, titulo: string) => ({
-  name: `${DOCS}/${coleccion}/${id}`,
+const makeDocument = (collection: string, id: string, titulo: string) => ({
+  name: `${DOCS}/${collection}/${id}`,
   fields: { titulo: { stringValue: titulo } },
   createTime: NOW,
   updateTime: NOW,
@@ -26,9 +26,9 @@ describe('FirestoreService', () => {
   let app: FirebaseApp;
   let consoleError: MockInstance;
 
-  const responder = (cuerpo: unknown, status = 200) =>
+  const respond = (body: unknown, status = 200) =>
     vi.spyOn(globalThis, 'fetch').mockImplementation(() =>
-      Promise.resolve(new Response(JSON.stringify(cuerpo), { status })),
+      Promise.resolve(new Response(JSON.stringify(body), { status })),
     );
 
   beforeEach(() => {
@@ -50,9 +50,9 @@ describe('FirestoreService', () => {
   });
 
   it('getCollection devuelve cada documento con su id', async () => {
-    responder([
-      { document: documento('Tecnologias', 'a', 'Angular'), readTime: NOW },
-      { document: documento('Tecnologias', 'b', 'Firebase'), readTime: NOW },
+    respond([
+      { document: makeDocument('Tecnologias', 'a', 'Angular'), readTime: NOW },
+      { document: makeDocument('Tecnologias', 'b', 'Firebase'), readTime: NOW },
     ]);
 
     const items = await lastValueFrom(service.getCollection<Item>('Tecnologias'));
@@ -64,20 +64,20 @@ describe('FirestoreService', () => {
   });
 
   it('getCollection devuelve una lista vacía si la colección no tiene documentos', async () => {
-    responder([{ readTime: NOW }]);
+    respond([{ readTime: NOW }]);
 
     expect(await lastValueFrom(service.getCollection<Item>('Tecnologias'))).toEqual([]);
   });
 
   it('getCollection registra el error y lo propaga', async () => {
-    responder({ error: { code: 403, message: 'denegado', status: 'PERMISSION_DENIED' } }, 403);
+    respond({ error: { code: 403, message: 'denegado', status: 'PERMISSION_DENIED' } }, 403);
 
     await expect(lastValueFrom(service.getCollection<Item>('Otra'))).rejects.toThrow();
     expect(consoleError).toHaveBeenCalledWith('Error al obtener la colección:', expect.anything());
   });
 
   it('getDocumentById devuelve el documento con su id', async () => {
-    responder([{ found: documento('Usuario', 'Contacto', 'Manuel'), readTime: NOW }]);
+    respond([{ found: makeDocument('Usuario', 'Contacto', 'Manuel'), readTime: NOW }]);
 
     const item = await lastValueFrom(service.getDocumentById<Item>('Usuario', 'Contacto'));
 
@@ -85,7 +85,7 @@ describe('FirestoreService', () => {
   });
 
   it('getDocumentById falla si el documento no existe', async () => {
-    responder([{ missing: `${DOCS}/Usuario/Nada`, readTime: NOW }]);
+    respond([{ missing: `${DOCS}/Usuario/Nada`, readTime: NOW }]);
 
     await expect(lastValueFrom(service.getDocumentById<Item>('Usuario', 'Nada'))).rejects.toThrow(
       'Document does not exist',
@@ -94,7 +94,7 @@ describe('FirestoreService', () => {
   });
 
   it('getDocumentById registra el error de Firestore y lo propaga', async () => {
-    responder({ error: { code: 403, message: 'denegado', status: 'PERMISSION_DENIED' } }, 403);
+    respond({ error: { code: 403, message: 'denegado', status: 'PERMISSION_DENIED' } }, 403);
 
     await expect(lastValueFrom(service.getDocumentById<Item>('Usuario', 'Contacto'))).rejects.toThrow();
     expect(consoleError).toHaveBeenCalledWith('Error al obtener el documento:', expect.anything());

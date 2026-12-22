@@ -10,7 +10,7 @@ import { About } from '../models/about.model';
 })
 export class UserService {
 
-  private static readonly COLECCION = 'Usuario';
+  private static readonly COLLECTION = 'Usuario';
 
   private readonly firestoreService = inject(FirestoreService);
 
@@ -23,7 +23,7 @@ export class UserService {
   }
 
   private getDocument<T>(docId: string): Observable<T> {
-    return this.firestoreService.getDocumentById<T>(UserService.COLECCION, docId);
+    return this.firestoreService.getDocumentById<T>(UserService.COLLECTION, docId);
   }
 
 }

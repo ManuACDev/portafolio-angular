@@ -13,7 +13,7 @@ describe('AboutComponent', () => {
   let fixture: ComponentFixture<AboutComponent>;
   let firestore: MockedObject<FirestoreService>;
 
-  const contacto: Contact = {
+  const contact: Contact = {
     avatar: 'avatar.png',
     linkedin: 'https://example.com/linkedin',
     github: 'https://example.com/github',
@@ -21,7 +21,7 @@ describe('AboutComponent', () => {
     cv: 'https://example.com/cv.pdf',
     localizacion: { ciudad: 'Ciudad', comunidad: 'Comunidad' },
   };
-  const sobremi: About = { desc: 'Descripción de prueba', img: 'perfil.png' };
+  const about: About = { desc: 'Descripción de prueba', img: 'perfil.png' };
 
   beforeEach(async () => {
     firestore = createSpyObj<FirestoreService>([
@@ -29,8 +29,8 @@ describe('AboutComponent', () => {
       'getDocumentById',
     ]);
     firestore.getDocumentById.mockImplementation(
-      (_coleccion: string, docId: string) =>
-        (docId === 'Contacto' ? of(contacto) : of(sobremi)) as Observable<never>,
+      (_collection: string, docId: string) =>
+        (docId === 'Contacto' ? of(contact) : of(about)) as Observable<never>,
     );
 
     await TestBed.configureTestingModule({
@@ -47,16 +47,16 @@ describe('AboutComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('lee los documentos Contact y About de la colección Usuario', () => {
+  it('lee los documentos Contacto y Sobremi de la colección Usuario', () => {
     expect(firestore.getDocumentById).toHaveBeenCalledWith('Usuario', 'Contacto');
     expect(firestore.getDocumentById).toHaveBeenCalledWith('Usuario', 'Sobremi');
   });
 
   it('renderiza la cabecera y el detalle con los datos de Firestore', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('img.avatar')?.getAttribute('src')).toBe(contacto.avatar);
-    expect(compiled.querySelector('.localizacion')?.textContent).toContain('Ciudad, Comunidad');
-    expect(compiled.querySelector('.detalle-texto p')?.textContent?.trim()).toBe(sobremi.desc);
-    expect(compiled.querySelector('img.imagen-derecha')?.getAttribute('src')).toBe(sobremi.img);
+    expect(compiled.querySelector('img.avatar')?.getAttribute('src')).toBe(contact.avatar);
+    expect(compiled.querySelector('.location')?.textContent).toContain('Ciudad, Comunidad');
+    expect(compiled.querySelector('.detail-text p')?.textContent?.trim()).toBe(about.desc);
+    expect(compiled.querySelector('img.image-right')?.getAttribute('src')).toBe(about.img);
   });
 });

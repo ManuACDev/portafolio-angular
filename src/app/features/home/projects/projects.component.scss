@@ -1,23 +1,25 @@
-.proyectos {
+@use 'variables' as *;
+
+.projects {
   padding: 50px 0;
-}
 
-.proyectos .container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 20px; /* Espacio a los lados */
-}
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px; /* Espacio a los lados */
+  }
 
-.proyectos h2 {
-  color: #212529;
-  font-size: 2.75rem;
-  font-weight: 600;
-  font-family: 'Red Hat Display', sans-serif;
-  line-height: 1;  
-}
+  h2 {
+    color: $color-heading;
+    font-size: 2.75rem;
+    font-weight: 600;
+    font-family: $font-heading;
+    line-height: 1;
 
-.proyectos h2 i {
-  margin-right: 10px;
+    i {
+      margin-right: 10px;
+    }
+  }
 }
 
 .project {
@@ -31,13 +33,13 @@
 .project-img {
   flex: 0 0 40%;
   overflow: hidden;
-}
 
-.project-img img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 0.75rem;
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0.75rem;
+  }
 }
 
 .project-info {
@@ -46,21 +48,21 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 0 20px;
-}
 
-.project-info h3 {
-  font-size: 1.8rem;
-  font-family: 'Figtree', sans-serif;
-  color: #333;
-  margin: 0;
-}
+  h3 {
+    font-size: 1.8rem;
+    font-family: $font-body;
+    color: $color-text;
+    margin: 0;
+  }
 
-.project-info p {
-  font-size: 1rem;
-  font-family: 'Figtree', sans-serif;
-  color: #666;
-  line-height: 1.6;
-  margin: 10px 0;
+  p {
+    font-size: 1rem;
+    font-family: $font-body;
+    color: #666;
+    line-height: 1.6;
+    margin: 10px 0;
+  }
 }
 
 .project-links {
@@ -78,37 +80,37 @@
   transition: all 0.3s ease;
 }
 
-.btn-codigo {
-  border-color: #24292e;
-  color: #24292e;
-}
+.btn-code {
+  border-color: $color-github;
+  color: $color-github;
 
-.btn-codigo:hover {
-  background-color: rgba(36, 41, 46, 0.1);
-  border-color: rgba(36, 41, 46, 0.5);
-  color: #24292e;
+  &:hover {
+    background-color: rgba(36, 41, 46, 0.1);
+    border-color: rgba(36, 41, 46, 0.5);
+    color: $color-github;
+  }
 }
 
 .btn-demo {
   border-color: #28a745;
   color: #28a745;
-}
 
-.btn-demo:hover {
-  background-color: rgba(40, 167, 69, 0.1);
-  border-color: rgba(40, 167, 69, 0.5);
-  color: #28a745;
+  &:hover {
+    background-color: rgba(40, 167, 69, 0.1);
+    border-color: rgba(40, 167, 69, 0.5);
+    color: #28a745;
+  }
 }
 
 .btn-video {
   border-color: #007bff;
   color: #007bff;
-}
 
-.btn-video:hover {
-  background-color: rgba(0, 123, 255, 0.1);
-  border-color: rgba(0, 123, 255, 0.5);
-  color: #007bff;
+  &:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+    border-color: rgba(0, 123, 255, 0.5);
+    color: #007bff;
+  }
 }
 
 @media (max-width: 768px) {
@@ -126,14 +128,14 @@
   .project-info {
     padding: 0;
     text-align: center;
-  }
 
-  .project-info h3 {
-    font-size: 1.5rem;
-  }
+    h3 {
+      font-size: 1.5rem;
+    }
 
-  .project-info p {
-    font-size: 0.9rem;
+    p {
+      font-size: 0.9rem;
+    }
   }
 
   .project-links .btn {
@@ -143,7 +145,7 @@
 }
 
 @media (max-width: 576px) {
-  .proyectos h2 {
+  .projects h2 {
     font-size: 1.75rem;
   }
 

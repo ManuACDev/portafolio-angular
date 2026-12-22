@@ -1,19 +1,21 @@
+@use 'variables' as *;
+
 /* Estilo para la sección principal de "Sobre Mí" */
-.sobre-mi {
+.about {
   display: flex;
   align-items: center;
   flex-direction: column;
   text-align: center;
   padding: 5rem 1rem; /* Ajustar el padding para responsividad */
-}
 
-.sobre-mi .container {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
+  .container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
 }
 
 .avatar {
@@ -23,86 +25,86 @@
   margin-bottom: 1rem;
 }
 
-.sobre-mi h1 {
-  color: #212529;
+.about h1 {
+  color: $color-heading;
   font-size: 3.75rem;
   font-weight: 700;
-  font-family: 'Red Hat Display', sans-serif;
+  font-family: $font-heading;
   line-height: 1;
   margin-top: 0.75rem;
   margin: 12px 0px 0px;
 }
 
-.sobre-mi p {
+.about p {
   width: 100%; /* Hacer el ancho completo en pantallas pequeñas */
   max-width: 75%; /* Limitar el ancho máximo en pantallas grandes */
   color: #34240A;
   font-size: 1.5rem;
   text-align: center;
-  font-family: 'Figtree', sans-serif;
-  line-height: 2rem;  
+  font-family: $font-body;
+  line-height: 2rem;
   margin-bottom: 2rem;
   font-weight: 450;
 }
 
 .highlight {
-  color: #0C8599;
+  color: $color-teal;
 }
 
-.localizacion {
-  color: #099268;
+.location {
+  color: $color-green;
 }
 
 /* Estilo para la sección "Sobre Mí" detalle */
-.sobre-mi-detalle {
+.about-detail {
   padding: 50px 1rem; /* Ajustar el padding para responsividad */
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
 }
 
-.sobre-mi-detalle .container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 15px;
-}
-
-.detalle-content {
+.detail-content {
   display: flex;
   flex-direction: row; /* Alinea los elementos en fila */
   justify-content: space-between; /* Espacio entre elementos */
   align-items: flex-start; /* Alineación vertical al principio */
 }
 
-.detalle-texto {
+.detail-text {
   flex: 1; /* Ocupa todo el espacio disponible */
 }
 
-.detalle-imagen {
+.detail-image {
   flex-shrink: 0; /* Evita que la imagen se encoge */
   margin-left: 20px; /* Margen izquierdo para separar del texto */
 }
 
-.sobre-mi-detalle h2 {
-  color: #212529;
+.about-detail h2 {
+  color: $color-heading;
   font-size: 2.75rem;
   font-weight: 600;
-  font-family: 'Red Hat Display', sans-serif;
-  line-height: 1;  
+  font-family: $font-heading;
+  line-height: 1;
+
+  i {
+    margin-right: 10px;
+  }
 }
 
-.sobre-mi-detalle h2 i {
-  margin-right: 10px;
-}
-
-.sobre-mi-detalle p {
+.about-detail p {
   font-size: 1.2em;
-  font-family: 'Figtree', sans-serif;
-  color: #333;
+  font-family: $font-body;
+  color: $color-text;
   padding-right: 20px;
   margin-bottom: 20px; /* Espacio inferior para separar del contenido siguiente */
   text-align: justify;
 }
 
 /* Estilo para la imagen a la derecha */
-.imagen-derecha {
+.image-right {
   width: 100%; /* Ajustar el ancho al 100% */
   max-width: 225px; /* Limitar el ancho máximo */
   border-radius: 20px;
@@ -110,24 +112,24 @@
 }
 
 @media (max-width: 768px) {
-  .sobre-mi h1 {
+  .about h1 {
     font-size: 2rem; /* Ajustar el tamaño de la fuente para pantallas pequeñas */
   }
 
-  .sobre-mi p {
+  .about p {
     font-size: 1rem; /* Ajustar el tamaño de la fuente para pantallas pequeñas */
   }
 
-  .detalle-content {
+  .detail-content {
     flex-direction: column; /* Cambia a columna en pantallas más pequeñas */
     align-items: center; /* Alinea al centro verticalmente */
   }
 
-  .detalle-texto p {
+  .detail-text p {
     padding-right: 0px;
   }
 
-  .detalle-imagen {
+  .detail-image {
     order: -1; /* Coloca la imagen antes del texto en el flujo de la columna */
     margin-left: 0; /* Elimina el margen izquierdo en dispositivos móviles */
     margin-bottom: 20px; /* Añade espacio inferior para separar del texto */
@@ -135,38 +137,38 @@
 }
 
 @media (max-width: 576px) {
-  .sobre-mi {
+  .about {
     padding: 3rem 1rem; /* Ajustar el padding para pantallas muy pequeñas */
+
+    .container {
+      padding-top: 32px; /* Añadir padding superior para separarlo del header */
+    }
+
+    h1 {
+      font-size: 1.75rem; /* Ajustar el tamaño de la fuente para pantallas muy pequeñas */
+    }
+
+    p {
+      font-size: 0.875rem; /* Ajustar el tamaño de la fuente para pantallas muy pequeñas */
+    }
   }
 
-  .sobre-mi .container {
-    padding-top: 32px; /* Añadir padding superior para separarlo del header */
-  }
-
-  .sobre-mi h1 {
+  .about-detail h2 {
     font-size: 1.75rem; /* Ajustar el tamaño de la fuente para pantallas muy pequeñas */
   }
 
-  .sobre-mi p {
-    font-size: 0.875rem; /* Ajustar el tamaño de la fuente para pantallas muy pequeñas */
-  }
-
-  .sobre-mi-detalle h2 {
-    font-size: 1.75rem; /* Ajustar el tamaño de la fuente para pantallas muy pequeñas */
-  }
-
-  .detalle-content {
+  .detail-content {
     flex-direction: column;
     align-items: center;
   }
 
-  .detalle-imagen {
+  .detail-image {
     order: -1;
     margin-left: 0;
     margin-bottom: 20px;
   }
-  
-  .detalle-texto p {
+
+  .detail-text p {
     font-size: 0.875rem; /* Ajustar el tamaño de la fuente para pantallas muy pequeñas */
   }
 }

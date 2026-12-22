@@ -1,5 +1,7 @@
+@use 'variables' as *;
+
 /* Estilo del header inicial */
-header {  
+header {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -9,47 +11,47 @@ header {
   z-index: 1000;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
   padding: 1rem 0; /* Espaciado superior e inferior para el header */
-}
 
-/* Estilo de la navegación */
-header nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #31373d;
-  font-size: 1rem;
-  font-family: 'Figtree', sans-serif;
-  font-weight: 600;
-  gap: 1rem;
-  background-color: transparent; /* Color inicial transparente */
-  padding: 0.5rem 1rem;
-  border-radius: 25px; /* Borde redondeado */
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-}
+  /* Estilo de la navegación */
+  nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $color-nav;
+    font-size: 1rem;
+    font-family: $font-body;
+    font-weight: 600;
+    gap: 1rem;
+    background-color: transparent; /* Color inicial transparente */
+    padding: 0.5rem 1rem;
+    border-radius: 25px; /* Borde redondeado */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
 
-/* Estilo del header cuando se hace scroll */
-header nav.scrolled {
-  background-color: rgba(255, 255, 255, 0.9); /* Color de fondo al hacer scroll #fff6 */
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
+    /* Estilo del header cuando se hace scroll */
+    &.scrolled {
+      background-color: rgba(255, 255, 255, 0.9); /* Color de fondo al hacer scroll #fff6 */
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
 
-header nav.open .nav-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background-color: rgba(255, 255, 255, 0.9);
-  border-radius: 0 0 10px 10px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  padding: 1rem 0;
-}
+    &.open .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
 
-header nav.open .nav-links a {
-  padding: 1rem;
-  text-align: center;
+      a {
+        padding: 1rem;
+        text-align: center;
+      }
+    }
+  }
 }
 
 /* Estilo del toggle del menú (botón accesible, sin estilos nativos) */
@@ -71,7 +73,7 @@ header nav.open .nav-links a {
 
 .menu-toggle:focus-visible,
 .nav-links a:focus-visible {
-  outline: 3px solid #0C8599;
+  outline: 3px solid $color-teal;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -81,7 +83,7 @@ header nav.open .nav-links a {
   display: block;
   width: 100%;
   height: 3px;
-  background-color: #31373d;
+  background-color: $color-nav;
   transition: all 0.3s;
 }
 
@@ -104,17 +106,17 @@ header nav.open .nav-links a {
   justify-content: center;
   align-items: center;
   gap: 1rem;
-}
 
-.nav-links a {
-  color: #31373d;
-  text-decoration: none;
-  transition: color 0.4s;
+  a {
+    color: $color-nav;
+    text-decoration: none;
+    transition: color 0.4s;
+  }
 }
 
 .nav-links a:hover,
 .nav-links a:focus-visible {
-  color: #0C8599;
+  color: $color-teal;
 }
 
 @media (max-width: 768px) {
@@ -132,14 +134,14 @@ header nav.open .nav-links a {
 
   header nav.open .menu-icon {
     background-color: transparent;
-  }
 
-  header nav.open .menu-icon::before {
-    transform: translateY(8px) rotate(45deg);
-  }
+    &::before {
+      transform: translateY(8px) rotate(45deg);
+    }
 
-  header nav.open .menu-icon::after {
-    transform: translateY(-8px) rotate(-45deg);
+    &::after {
+      transform: translateY(-8px) rotate(-45deg);
+    }
   }
 }
 
@@ -149,7 +151,7 @@ header nav.open .nav-links a {
   position: relative;
   width: 25px;
   height: 3px;
-  background-color: #31373d;
+  background-color: $color-nav;
   transition: all 0.3s ease;
 }
 
@@ -159,7 +161,7 @@ header nav.open .nav-links a {
   position: absolute;
   width: 25px;
   height: 3px;
-  background-color: #31373d;
+  background-color: $color-nav;
   transition: all 0.3s ease;
 }
 
@@ -173,15 +175,15 @@ header nav.open .nav-links a {
 
 .nav.open .menu-icon {
   transform: rotate(45deg);
-}
 
-.nav.open .menu-icon::before {
-  transform: rotate(90deg);
-  top: 0;
-}
+  &::before {
+    transform: rotate(90deg);
+    top: 0;
+  }
 
-.nav.open .menu-icon::after {
-  transform: rotate(90deg);
-  top: 0;
-  opacity: 0;
+  &::after {
+    transform: rotate(90deg);
+    top: 0;
+    opacity: 0;
+  }
 }

@@ -1,23 +1,25 @@
-.habilidades {
+@use 'variables' as *;
+
+.skills-section {
   padding: 50px 0;
-}
 
-.habilidades .container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 15px;
-}
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
 
-.habilidades h2 {
-  color: #212529;
-  font-size: 2.75rem;
-  font-weight: 600;
-  font-family: 'Red Hat Display', sans-serif;
-  line-height: 1;
-}
+  h2 {
+    color: $color-heading;
+    font-size: 2.75rem;
+    font-weight: 600;
+    font-family: $font-heading;
+    line-height: 1;
 
-.habilidades h2 i {
-  margin-right: 10px;
+    i {
+      margin-right: 10px;
+    }
+  }
 }
 
 .skills {
@@ -31,25 +33,25 @@
 .skill {
   text-align: center;
   flex: 1 1 21%; /* Ajusta este valor para controlar el número de elementos por fila */
-}
 
-.skill img {
-  max-width: 100px;
-  height: auto;
-  margin-bottom: 10px;
-}
+  img {
+    max-width: 100px;
+    height: auto;
+    margin-bottom: 10px;
+  }
 
-.skill p {
-  margin: 0;
-  font-size: 1.2em;
-  font-family: 'Figtree', sans-serif;
-  color: #333;
-  margin-bottom: 10px;
+  p {
+    margin: 0;
+    font-size: 1.2em;
+    font-family: $font-body;
+    color: $color-text;
+    margin-bottom: 10px;
+  }
 }
 
 /* Media Queries para responsividad */
 @media (max-width: 576px) {
-  .habilidades h2 {
+  .skills-section h2 {
     font-size: 1.75rem;
   }
 

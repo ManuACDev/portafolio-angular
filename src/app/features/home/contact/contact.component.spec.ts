@@ -12,7 +12,7 @@ describe('ContactComponent', () => {
   let fixture: ComponentFixture<ContactComponent>;
   let firestore: MockedObject<FirestoreService>;
 
-  const contacto: Contact = {
+  const contact: Contact = {
     avatar: 'avatar.png',
     linkedin: 'https://example.com/linkedin',
     github: 'https://example.com/github',
@@ -26,7 +26,7 @@ describe('ContactComponent', () => {
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getDocumentById.mockReturnValue(of(contacto));
+    firestore.getDocumentById.mockReturnValue(of(contact));
 
     await TestBed.configureTestingModule({
       imports: [ContactComponent],
@@ -48,11 +48,11 @@ describe('ContactComponent', () => {
 
   it('renderiza los enlaces de contacto con los datos de Firestore', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('a.linkedin')?.getAttribute('href')).toBe(contacto.linkedin);
-    expect(compiled.querySelector('a.github')?.getAttribute('href')).toBe(contacto.github);
-    expect(compiled.querySelector('a.cv')?.getAttribute('href')).toBe(contacto.cv);
-    const correo = compiled.querySelector('a.correo');
-    expect(correo?.getAttribute('href')).toBe(`mailto:${contacto.correo}`);
-    expect(correo?.textContent).toContain(contacto.correo);
+    expect(compiled.querySelector('a.linkedin')?.getAttribute('href')).toBe(contact.linkedin);
+    expect(compiled.querySelector('a.github')?.getAttribute('href')).toBe(contact.github);
+    expect(compiled.querySelector('a.cv')?.getAttribute('href')).toBe(contact.cv);
+    const emailLink = compiled.querySelector('a.email');
+    expect(emailLink?.getAttribute('href')).toBe(`mailto:${contact.correo}`);
+    expect(emailLink?.textContent).toContain(contact.correo);
   });
 });

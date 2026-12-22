@@ -13,7 +13,7 @@ describe('SkillsComponent', () => {
   let firestore: MockedObject<FirestoreService>;
 
   // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
-  const datos = (): Skill[] => [
+  const data = (): Skill[] => [
     { id: 3, titulo: 'Firebase', img: 'firebase.png' },
     { id: 1, titulo: 'Angular', img: 'angular.png' },
     { id: 2, titulo: 'TypeScript', img: 'typescript.png' },
@@ -41,7 +41,7 @@ describe('SkillsComponent', () => {
   });
 
   it('pide la colección Tecnologias y la ordena por id ascendente', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getSkills();
 
@@ -50,16 +50,16 @@ describe('SkillsComponent', () => {
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
-    firestore.getCollection.mockReturnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(data()));
 
     await component.getSkills();
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const textos = Array.from(compiled.querySelectorAll('.skill p')).map((el) =>
+    const texts = Array.from(compiled.querySelectorAll('.skill p')).map((el) =>
       el.textContent?.trim(),
     );
-    expect(textos).toEqual(['Angular', 'TypeScript', 'Firebase']);
+    expect(texts).toEqual(['Angular', 'TypeScript', 'Firebase']);
   });
 
   it('si Firestore falla, registra el error y deja la lista vacía', async () => {

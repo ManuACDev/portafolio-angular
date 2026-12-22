@@ -1,25 +1,25 @@
-<section id="sobremi" class="sobre-mi">
+<section id="about" class="about">
   @if (contact$ | async; as contact) {
     <div class="container">
       <img [src]="contact.avatar" alt="Avatar de Manuel" class="avatar">
       <h1>Hola, soy Manuel</h1>
-      <p>Desarrollador de Software. <span class="highlight">Desarrollador Full Stack y Móvil.</span> <span class="localizacion"> De {{ contact.localizacion.ciudad }}, {{ contact.localizacion.comunidad }}.</span> Apasionado por la programación móvil.</p>
+      <p>Desarrollador de Software. <span class="highlight">Desarrollador Full Stack y Móvil.</span> <span class="location"> De {{ contact.localizacion.ciudad }}, {{ contact.localizacion.comunidad }}.</span> Apasionado por la programación móvil.</p>
       <app-social-links [contact]="contact" variant="about" />
     </div>
   }
 </section>
 
 <!-- Sección "Sobre Mí" detalle -->
-<section class="sobre-mi-detalle" aria-labelledby="sobremi-detalle-titulo">
+<section class="about-detail" aria-labelledby="about-detail-title">
   @if (about$ | async; as about) {
     <div class="container">
-      <h2 id="sobremi-detalle-titulo"><i class="fas fa-user" aria-hidden="true"></i> Sobre mí</h2>
-      <div class="detalle-content">
-        <div class="detalle-texto">
+      <h2 id="about-detail-title"><i class="fas fa-user" aria-hidden="true"></i> Sobre mí</h2>
+      <div class="detail-content">
+        <div class="detail-text">
           <p>{{ about.desc }}</p>
         </div>
-        <div class="detalle-imagen">
-          <img [src]="about.img" alt="Fotografía profesional de Manuel" class="imagen-derecha">
+        <div class="detail-image">
+          <img [src]="about.img" alt="Fotografía profesional de Manuel" class="image-right">
         </div>
       </div>
     </div>

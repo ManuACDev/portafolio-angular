@@ -20,17 +20,17 @@ describe('HeaderComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('renderiza un enlace por cada sección', () => {
-    const enlaces = Array.from(
+  it('renderiza un link por cada sección', () => {
+    const links = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll('.nav-links a'),
     ).map((a) => a.getAttribute('href'));
-    expect(enlaces).toEqual([
-      '#sobremi',
-      '#tecnologias',
-      '#experiencia',
-      '#proyectos',
-      '#formacion',
-      '#contacto',
+    expect(links).toEqual([
+      '#about',
+      '#skills',
+      '#experience',
+      '#projects',
+      '#education',
+      '#contact',
     ]);
   });
 
@@ -50,28 +50,28 @@ describe('HeaderComponent', () => {
   });
 
   it('el botón del menú es accesible y refleja aria-expanded', () => {
-    const boton = (fixture.nativeElement as HTMLElement).querySelector('button.menu-toggle') as HTMLButtonElement;
-    expect(boton).not.toBeNull();
-    expect(boton.getAttribute('type')).toBe('button');
-    expect(boton.getAttribute('aria-controls')).toBe('nav-links');
-    expect(boton.getAttribute('aria-expanded')).toBe('false');
-    expect(boton.getAttribute('aria-label')).toBe('Abrir menú');
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button.menu-toggle') as HTMLButtonElement;
+    expect(button).not.toBeNull();
+    expect(button.getAttribute('type')).toBe('button');
+    expect(button.getAttribute('aria-controls')).toBe('nav-links');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(button.getAttribute('aria-label')).toBe('Abrir menú');
 
-    boton.click();
+    button.click();
     fixture.detectChanges();
-    expect(boton.getAttribute('aria-expanded')).toBe('true');
-    expect(boton.getAttribute('aria-label')).toBe('Cerrar menú');
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(button.getAttribute('aria-label')).toBe('Cerrar menú');
   });
 
-  it('cerrar al pulsar un enlace o Escape', () => {
+  it('cerrar al pulsar un link o Escape', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     component.toggleMenu();
     fixture.detectChanges();
 
-    const enlace = compiled.querySelector('.nav-links a') as HTMLAnchorElement;
+    const link = compiled.querySelector('.nav-links a') as HTMLAnchorElement;
     // Evita que el test cambie el hash de la página de Karma.
-    enlace.addEventListener('click', (e) => e.preventDefault());
-    enlace.dispatchEvent(new MouseEvent('click', { cancelable: true }));
+    link.addEventListener('click', (e) => e.preventDefault());
+    link.dispatchEvent(new MouseEvent('click', { cancelable: true }));
     fixture.detectChanges();
     expect(component.isMenuOpen()).toBe(false);
 
