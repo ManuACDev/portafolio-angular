@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
+import type { MockedObject } from 'vitest';
+import { createSpyObj } from '../../testing/test-doubles';
 
 import { ExperienciaComponent } from './experiencia.component';
 import { FirestoreService } from '../../services/firestore.service';
@@ -8,7 +10,7 @@ import { Experiencia } from '../../models/experiencia.model';
 describe('ExperienciaComponent', () => {
   let component: ExperienciaComponent;
   let fixture: ComponentFixture<ExperienciaComponent>;
-  let firestore: jasmine.SpyObj<FirestoreService>;
+  let firestore: MockedObject<FirestoreService>;
 
   // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
   const datos = (): Experiencia[] => [
@@ -37,11 +39,11 @@ describe('ExperienciaComponent', () => {
   ];
 
   beforeEach(async () => {
-    firestore = jasmine.createSpyObj<FirestoreService>('FirestoreService', [
+    firestore = createSpyObj<FirestoreService>([
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getCollection.and.returnValue(of([]));
+    firestore.getCollection.mockReturnValue(of([]));
 
     await TestBed.configureTestingModule({
       imports: [ExperienciaComponent],
@@ -58,7 +60,7 @@ describe('ExperienciaComponent', () => {
   });
 
   it('pide la colección Experiencias y la ordena por id descendente', async () => {
-    firestore.getCollection.and.returnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(datos()));
 
     await component.getExperiencias();
 
@@ -67,7 +69,7 @@ describe('ExperienciaComponent', () => {
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
-    firestore.getCollection.and.returnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(datos()));
 
     await component.getExperiencias();
     fixture.detectChanges();
@@ -81,8 +83,8 @@ describe('ExperienciaComponent', () => {
 
   it('si Firestore falla, registra el error y deja la lista vacía', async () => {
     const error = new Error('sin conexión');
-    firestore.getCollection.and.returnValue(throwError(() => error));
-    const consoleError = spyOn(console, 'error');
+    firestore.getCollection.mockReturnValue(throwError(() => error));
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
     await component.getExperiencias();
 

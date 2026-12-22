@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, fakeAsync, flushMicrotasks, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SocialLinksComponent } from './social-links.component';
 import { Contacto } from '../../models/contacto.model';
@@ -50,23 +50,25 @@ describe('SocialLinksComponent', () => {
     expect(compiled.querySelector('button.copy-email')?.getAttribute('aria-label')).toBeTruthy();
   });
 
-  it('copyToClipboard muestra la confirmación y la oculta pasado el tiempo', fakeAsync(() => {
-    const writeText = jasmine.createSpy('writeText').and.returnValue(Promise.resolve());
-    spyOnProperty(navigator, 'clipboard', 'get').and.returnValue({ writeText } as unknown as Clipboard);
+  it('copyToClipboard muestra la confirmación y la oculta pasado el tiempo', async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
 
-    component.copyToClipboard(contacto.correo);
-    flushMicrotasks();
+    await component.copyToClipboard(contacto.correo);
     fixture.detectChanges();
 
     const confirmacion = (fixture.nativeElement as HTMLElement).querySelector('.copy-confirmation') as HTMLElement;
     expect(writeText).toHaveBeenCalledWith(contacto.correo);
-    expect(component.copiado()).toBeTrue();
+    expect(component.copiado()).toBe(true);
     expect(confirmacion.classList).toContain('visible');
     expect(confirmacion.textContent).toContain('¡Correo copiado!');
 
-    tick(SocialLinksComponent.CONFIRMACION_MS);
+    vi.advanceTimersByTime(SocialLinksComponent.CONFIRMACION_MS);
     fixture.detectChanges();
-    expect(component.copiado()).toBeFalse();
+    expect(component.copiado()).toBe(false);
     expect(confirmacion.classList).not.toContain('visible');
-  }));
+    vi.useRealTimers();
+    Reflect.deleteProperty(navigator, 'clipboard');
+  });
 });

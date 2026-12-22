@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
+import type { MockedObject } from 'vitest';
+import { createSpyObj } from '../../testing/test-doubles';
 
 import { ContactoComponent } from './contacto.component';
 import { FirestoreService } from '../../services/firestore.service';
@@ -8,7 +10,7 @@ import { Contacto } from '../../models/contacto.model';
 describe('ContactoComponent', () => {
   let component: ContactoComponent;
   let fixture: ComponentFixture<ContactoComponent>;
-  let firestore: jasmine.SpyObj<FirestoreService>;
+  let firestore: MockedObject<FirestoreService>;
 
   const contacto: Contacto = {
     avatar: 'avatar.png',
@@ -20,11 +22,11 @@ describe('ContactoComponent', () => {
   };
 
   beforeEach(async () => {
-    firestore = jasmine.createSpyObj<FirestoreService>('FirestoreService', [
+    firestore = createSpyObj<FirestoreService>([
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getDocumentById.and.returnValue(of(contacto));
+    firestore.getDocumentById.mockReturnValue(of(contacto));
 
     await TestBed.configureTestingModule({
       imports: [ContactoComponent],

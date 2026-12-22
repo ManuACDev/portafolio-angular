@@ -36,16 +36,16 @@ describe('HeaderComponent', () => {
 
   it('toggleMenu abre y cierra el menú', () => {
     const nav = (fixture.nativeElement as HTMLElement).querySelector('nav') as HTMLElement;
-    expect(component.isMenuOpen()).toBeFalse();
+    expect(component.isMenuOpen()).toBe(false);
 
     component.toggleMenu();
     fixture.detectChanges();
-    expect(component.isMenuOpen()).toBeTrue();
+    expect(component.isMenuOpen()).toBe(true);
     expect(nav.classList).toContain('open');
 
     component.toggleMenu();
     fixture.detectChanges();
-    expect(component.isMenuOpen()).toBeFalse();
+    expect(component.isMenuOpen()).toBe(false);
     expect(nav.classList).not.toContain('open');
   });
 
@@ -73,11 +73,11 @@ describe('HeaderComponent', () => {
     enlace.addEventListener('click', (e) => e.preventDefault());
     enlace.dispatchEvent(new MouseEvent('click', { cancelable: true }));
     fixture.detectChanges();
-    expect(component.isMenuOpen()).toBeFalse();
+    expect(component.isMenuOpen()).toBe(false);
 
     component.toggleMenu();
     component.onEscape();
-    expect(component.isMenuOpen()).toBeFalse();
+    expect(component.isMenuOpen()).toBe(false);
   });
 
   it('isScrolled refleja si el scroll supera 50px', () => {

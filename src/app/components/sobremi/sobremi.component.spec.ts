@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import type { MockedObject } from 'vitest';
+import { createSpyObj } from '../../testing/test-doubles';
 
 import { SobremiComponent } from './sobremi.component';
 import { FirestoreService } from '../../services/firestore.service';
@@ -9,7 +11,7 @@ import { Sobremi } from '../../models/sobremi.model';
 describe('SobremiComponent', () => {
   let component: SobremiComponent;
   let fixture: ComponentFixture<SobremiComponent>;
-  let firestore: jasmine.SpyObj<FirestoreService>;
+  let firestore: MockedObject<FirestoreService>;
 
   const contacto: Contacto = {
     avatar: 'avatar.png',
@@ -22,12 +24,14 @@ describe('SobremiComponent', () => {
   const sobremi: Sobremi = { desc: 'Descripción de prueba', img: 'perfil.png' };
 
   beforeEach(async () => {
-    firestore = jasmine.createSpyObj<FirestoreService>('FirestoreService', [
+    firestore = createSpyObj<FirestoreService>([
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getDocumentById.withArgs('Usuario', 'Contacto').and.returnValue(of(contacto));
-    firestore.getDocumentById.withArgs('Usuario', 'Sobremi').and.returnValue(of(sobremi));
+    firestore.getDocumentById.mockImplementation(
+      (_coleccion: string, docId: string) =>
+        (docId === 'Contacto' ? of(contacto) : of(sobremi)) as Observable<never>,
+    );
 
     await TestBed.configureTestingModule({
       imports: [SobremiComponent],

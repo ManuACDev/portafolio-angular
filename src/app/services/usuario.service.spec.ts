@@ -1,19 +1,21 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
+import type { MockedObject } from 'vitest';
+import { createSpyObj } from '../testing/test-doubles';
 
 import { UsuarioService } from './usuario.service';
 import { FirestoreService } from './firestore.service';
 
 describe('UsuarioService', () => {
   let service: UsuarioService;
-  let firestore: jasmine.SpyObj<FirestoreService>;
+  let firestore: MockedObject<FirestoreService>;
 
   beforeEach(() => {
-    firestore = jasmine.createSpyObj<FirestoreService>('FirestoreService', [
+    firestore = createSpyObj<FirestoreService>([
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getDocumentById.and.returnValue(of({}));
+    firestore.getDocumentById.mockReturnValue(of({}));
 
     TestBed.configureTestingModule({
       providers: [{ provide: FirestoreService, useValue: firestore }],

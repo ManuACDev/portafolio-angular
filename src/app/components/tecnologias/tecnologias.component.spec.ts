@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
+import type { MockedObject } from 'vitest';
+import { createSpyObj } from '../../testing/test-doubles';
 
 import { TecnologiasComponent } from './tecnologias.component';
 import { FirestoreService } from '../../services/firestore.service';
@@ -8,7 +10,7 @@ import { Tecnologia } from '../../models/tecnologia.model';
 describe('TecnologiasComponent', () => {
   let component: TecnologiasComponent;
   let fixture: ComponentFixture<TecnologiasComponent>;
-  let firestore: jasmine.SpyObj<FirestoreService>;
+  let firestore: MockedObject<FirestoreService>;
 
   // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
   const datos = (): Tecnologia[] => [
@@ -18,11 +20,11 @@ describe('TecnologiasComponent', () => {
   ];
 
   beforeEach(async () => {
-    firestore = jasmine.createSpyObj<FirestoreService>('FirestoreService', [
+    firestore = createSpyObj<FirestoreService>([
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getCollection.and.returnValue(of([]));
+    firestore.getCollection.mockReturnValue(of([]));
 
     await TestBed.configureTestingModule({
       imports: [TecnologiasComponent],
@@ -39,7 +41,7 @@ describe('TecnologiasComponent', () => {
   });
 
   it('pide la colección Tecnologias y la ordena por id ascendente', async () => {
-    firestore.getCollection.and.returnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(datos()));
 
     await component.getTecnologias();
 
@@ -48,7 +50,7 @@ describe('TecnologiasComponent', () => {
   });
 
   it('renderiza un elemento por cada registro, en orden', async () => {
-    firestore.getCollection.and.returnValue(of(datos()));
+    firestore.getCollection.mockReturnValue(of(datos()));
 
     await component.getTecnologias();
     fixture.detectChanges();
@@ -62,8 +64,8 @@ describe('TecnologiasComponent', () => {
 
   it('si Firestore falla, registra el error y deja la lista vacía', async () => {
     const error = new Error('sin conexión');
-    firestore.getCollection.and.returnValue(throwError(() => error));
-    const consoleError = spyOn(console, 'error');
+    firestore.getCollection.mockReturnValue(throwError(() => error));
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
     await component.getTecnologias();
 
