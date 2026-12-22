@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -25,6 +26,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+      packages: read
       pull-requests: write
     env:
       GH_TOKEN: ${{ github.token }}
@@ -34,7 +36,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@manuacdev"
       - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
       - run: npm run build
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
@@ -53,6 +59,7 @@ jobs:
     environment: production
     permissions:
       contents: read
+      packages: read
     concurrency:
       group: deploy-live
       cancel-in-progress: false
@@ -62,7 +69,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@manuacdev"
       - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
       - run: npm run build
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
