@@ -92,24 +92,24 @@
 }
 
 .btn-demo {
-  border-color: #28a745;
-  color: #28a745;
+  border-color: $color-demo;
+  color: $color-demo;
 
   &:hover {
-    background-color: rgba(40, 167, 69, 0.1);
-    border-color: rgba(40, 167, 69, 0.5);
-    color: #28a745;
+    background-color: rgba(29, 120, 49, 0.1);
+    border-color: rgba(29, 120, 49, 0.5);
+    color: $color-demo;
   }
 }
 
 .btn-video {
-  border-color: #007bff;
-  color: #007bff;
+  border-color: $color-video;
+  color: $color-video;
 
   &:hover {
-    background-color: rgba(0, 123, 255, 0.1);
-    border-color: rgba(0, 123, 255, 0.5);
-    color: #007bff;
+    background-color: rgba(0, 98, 204, 0.1);
+    border-color: rgba(0, 98, 204, 0.5);
+    color: $color-video;
   }
 }
 
