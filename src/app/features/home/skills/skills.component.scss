@@ -9,3 +9,10 @@
 app-skill-card {
   flex: 1 1 21%; /* Controla el número de elementos por fila */
 }
+
+.placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  flex: 1 1 21%;
+}

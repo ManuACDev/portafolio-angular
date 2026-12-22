@@ -6,11 +6,10 @@
 
   <div class="email-container">
     <a [href]="'mailto:' + contact().correo" class="btn-social email"><nex-icon name="envelope" size="size-16" color="inherit" /> {{ contact().correo }}</a>
-    <button type="button" class="btn-social copy-email" (click)="copyToClipboard(contact().correo)"
-            title="Copiar correo" aria-label="Copiar correo al portapapeles"><nex-icon name="document-duplicate" size="size-16" color="inherit" /></button>
-    <span class="copy-confirmation" [class.visible]="copied()" role="status" aria-live="polite">
-      @if (copied()) { ¡Correo copiado! }
-    </span>
+    <nex-tooltip text="Copiar correo">
+      <button nexTooltipTrigger type="button" class="btn-social copy-email" (click)="copyToClipboard(contact().correo)"
+              aria-label="Copiar correo al portapapeles"><nex-icon name="document-duplicate" size="size-16" color="inherit" /></button>
+    </nex-tooltip>
   </div>
 
   <a [href]="contact().cv" target="_blank" rel="noopener noreferrer" class="btn-social cv"

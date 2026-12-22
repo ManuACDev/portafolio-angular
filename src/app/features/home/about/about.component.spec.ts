@@ -69,6 +69,7 @@ describe('AboutComponent', () => {
 
     expect(consoleError).toHaveBeenCalledTimes(2);
     expect((fixture.nativeElement as HTMLElement).querySelector('img')).toBeNull();
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('nex-banner')).toHaveLength(2);
     consoleError.mockRestore();
   });
 });

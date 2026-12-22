@@ -1,7 +1,18 @@
-<app-section sectionId="skills">
+<app-section sectionId="skills" [busy]="skills.loading()">
   <app-section-title icon="light-bulb">Habilidades</app-section-title>
+  @if (skills.failed()) {
+    <nex-banner status="error" message="No se han podido cargar las tecnologías." />
+  }
   <div class="skills">
-    @for (skill of skills(); track skill.id) {
+    @if (skills.loading()) {
+      @for (item of placeholders; track item) {
+        <div class="placeholder">
+          <nex-skeleton variant="circular" width="100px" height="100px" />
+          <nex-skeleton variant="text" width="80px" />
+        </div>
+      }
+    }
+    @for (skill of skills.data(); track skill.id) {
       <app-skill-card [image]="skill.img" [title]="skill.titulo" />
     }
   </div>

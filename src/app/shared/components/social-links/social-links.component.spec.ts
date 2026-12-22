@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ToastService } from '@manuacdev/nex-ui';
 
 import { SocialLinksComponent } from './social-links.component';
 import { Contact } from '../../../core/models/contact.model';
@@ -52,25 +53,31 @@ describe('SocialLinksComponent', () => {
     expect(compiled.querySelector('button.copy-email')?.getAttribute('aria-label')).toBeTruthy();
   });
 
-  it('copyToClipboard muestra la confirmación y la oculta pasado el tiempo', async () => {
-    vi.useFakeTimers();
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+  describe('copyToClipboard', () => {
+    afterEach(() => Reflect.deleteProperty(navigator, 'clipboard'));
 
-    await component.copyToClipboard(contact.correo);
-    fixture.detectChanges();
+    it('copia el correo y avisa con un toast', async () => {
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+      const toast = TestBed.inject(ToastService);
 
-    const confirmation = (fixture.nativeElement as HTMLElement).querySelector('.copy-confirmation') as HTMLElement;
-    expect(writeText).toHaveBeenCalledWith(contact.correo);
-    expect(component.copied()).toBe(true);
-    expect(confirmation.classList).toContain('visible');
-    expect(confirmation.textContent).toContain('¡Correo copiado!');
+      await component.copyToClipboard(contact.correo);
 
-    vi.advanceTimersByTime(SocialLinksComponent.CONFIRMATION_MS);
-    fixture.detectChanges();
-    expect(component.copied()).toBe(false);
-    expect(confirmation.classList).not.toContain('visible');
-    vi.useRealTimers();
-    Reflect.deleteProperty(navigator, 'clipboard');
+      expect(writeText).toHaveBeenCalledWith(contact.correo);
+      expect(toast.toasts().map((item) => item.type)).toEqual(['success']);
+    });
+
+    it('si falla, registra el error y avisa con un toast de error', async () => {
+      const error = new Error('sin permiso');
+      const writeText = vi.fn().mockRejectedValue(error);
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+      const toast = TestBed.inject(ToastService);
+
+      await component.copyToClipboard(contact.correo);
+
+      expect(consoleError).toHaveBeenCalledWith('Error al intentar copiar al portapapeles: ', error);
+      expect(toast.toasts().map((item) => item.type)).toEqual(['error']);
+    });
   });
 });

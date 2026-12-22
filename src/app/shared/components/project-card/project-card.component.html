@@ -7,17 +7,17 @@
   <nex-text tag="p" class="project-description">{{ project().descripcion }}</nex-text>
   <div class="project-links">
     @if (project().botonCodigo.activo) {
-      <nex-button [href]="project().botonCodigo.url" target="_blank" typeButton="secondary" class="link link-code">
+      <nex-button [href]="project().botonCodigo.url" target="_blank" typeButton="secondary">
         <app-brand-icon name="github" />Código
       </nex-button>
     }
     @if (project().botonDemo.activo) {
-      <nex-button [href]="project().botonDemo.url" target="_blank" typeButton="secondary" icon="with-icon" iconContent="arrow-top-right-on-square" iconColor="inherit" class="link link-demo">
+      <nex-button [href]="project().botonDemo.url" target="_blank" typeButton="primary" icon="with-icon" iconContent="arrow-top-right-on-square">
         Demo
       </nex-button>
     }
     @if (project().botonVideo.activo) {
-      <nex-button [href]="project().botonVideo.video" target="_blank" typeButton="secondary" icon="with-icon" iconContent="video-camera" iconColor="inherit" class="link link-video">
+      <nex-button [href]="project().botonVideo.video" target="_blank" typeButton="secondary" icon="with-icon" iconContent="video-camera">
         Video
       </nex-button>
     }

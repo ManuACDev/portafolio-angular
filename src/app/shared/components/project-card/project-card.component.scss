@@ -46,38 +46,14 @@
 }
 
 .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   padding-top: 10px;
 }
 
-.link {
-  --nex-button-radius: 5px;
-  --nex-button-padding-block: 10px;
-  --nex-button-padding-inline: 15px;
-  --nex-button-font-size: 1rem;
-  --nex-button-font-weight: 400;
-  --nex-button-min-height: 0;
-  --nex-button-secondary-color: var(--link-color);
-  --nex-button-secondary-border-color: var(--link-color);
-  --nex-button-secondary-hover-color: var(--link-color);
-  --nex-button-secondary-hover-border-color: color-mix(in srgb, var(--link-color) 50%, transparent);
-  --nex-button-secondary-hover-background: color-mix(in srgb, var(--link-color) 10%, transparent);
-  margin-right: 10px; /* Espacio entre los botones */
-
-  app-brand-icon {
-    margin-right: 0.5rem;
-  }
-}
-
-.link-code {
-  --link-color: #{$color-github};
-}
-
-.link-demo {
-  --link-color: #{$color-demo};
-}
-
-.link-video {
-  --link-color: #{$color-video};
+app-brand-icon {
+  margin-right: 0.5rem;
 }
 
 @media (max-width: 768px) {
@@ -105,10 +81,8 @@
     --nex-font-size-body: 0.9rem;
   }
 
-  .project-links .link {
-    --nex-button-font-size: 0.9rem;
-    --nex-button-padding-block: 8px;
-    --nex-button-padding-inline: 12px;
+  .project-links {
+    justify-content: center;
   }
 }
 
@@ -119,11 +93,5 @@
 
   .project-description {
     --nex-font-size-body: 0.8rem;
-  }
-
-  .project-links .link {
-    --nex-button-font-size: 0.8rem;
-    --nex-button-padding-block: 7px;
-    --nex-button-padding-inline: 10px;
   }
 }

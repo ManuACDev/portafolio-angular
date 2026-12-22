@@ -1,5 +1,11 @@
-<app-section sectionId="contact" label="Contacto" centered>
-  @if (contact(); as contact) {
+<app-section sectionId="contact" label="Contacto" centered [busy]="contact.loading()">
+  @if (contact.loading()) {
+    <nex-skeleton variant="rectangular" width="320px" height="40px" />
+  }
+  @if (contact.failed()) {
+    <nex-banner status="error" message="No se han podido cargar los datos de contacto." />
+  }
+  @if (contact.data(); as contact) {
     <app-social-links [contact]="contact" variant="contact" />
   }
 </app-section>

@@ -1,7 +1,14 @@
-<app-section sectionId="education">
+<app-section sectionId="education" [busy]="education.loading()">
   <app-section-title icon="academic-cap">Formación</app-section-title>
 
-  @for (item of education(); track item.id) {
+  @if (education.loading()) {
+    <app-skeleton-list [count]="2" height="260px" />
+  }
+  @if (education.failed()) {
+    <nex-banner status="error" message="No se han podido cargar las formaciones." />
+  }
+
+  @for (item of education.data(); track item.id) {
     <app-timeline-item
       [image]="item.img"
       [imageAlt]="item.academia"
@@ -9,7 +16,7 @@
       [subheading]="item.academia + ', ' + item.ubicacion"
       [startDate]="item.fechaInicio" [endDate]="item.fechaFin"
       highlight="Aptitudes:"
-      [items]="item.aptitudes"
+      [tags]="tagsOf(item.aptitudes)"
     />
   }
 </app-section>
