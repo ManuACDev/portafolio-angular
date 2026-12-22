@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
 import { Experience } from '../../../core/models/experience.model';
-import { FirestoreService } from '../../../core/services/firestore.service';
+import { ExperienceService } from '../../../core/services/experience.service';
 
 @Component({
   selector: 'app-experience',
@@ -12,7 +12,7 @@ import { FirestoreService } from '../../../core/services/firestore.service';
 })
 export class ExperienceComponent implements OnInit {
 
-  private readonly firestoreService = inject(FirestoreService);
+  private readonly experienceService = inject(ExperienceService);
 
   readonly experiences = signal<Experience[]>([]);
 
@@ -22,8 +22,7 @@ export class ExperienceComponent implements OnInit {
 
   async getExperiences(): Promise<void> {
     try {
-      const items = await lastValueFrom(this.firestoreService.getCollection<Experience>('Experiencias'));
-      this.experiences.set([...items].sort((a, b) => b.id - a.id));
+      this.experiences.set(await lastValueFrom(this.experienceService.getExperiences()));
     } catch (error) {
       console.error('Error al obtener las experiencias: ', error);
     }
