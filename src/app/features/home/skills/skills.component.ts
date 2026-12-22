@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
 import { Skill } from '../../../core/models/skill.model';
-import { FirestoreService } from '../../../core/services/firestore.service';
+import { SkillService } from '../../../core/services/skill.service';
 
 @Component({
   selector: 'app-skills',
@@ -12,7 +12,7 @@ import { FirestoreService } from '../../../core/services/firestore.service';
 })
 export class SkillsComponent implements OnInit {
 
-  private readonly firestoreService = inject(FirestoreService);
+  private readonly skillService = inject(SkillService);
 
   readonly skills = signal<Skill[]>([]);
 
@@ -22,8 +22,7 @@ export class SkillsComponent implements OnInit {
 
   async getSkills(): Promise<void> {
     try {
-      const items = await lastValueFrom(this.firestoreService.getCollection<Skill>('Tecnologias'));
-      this.skills.set([...items].sort((a, b) => a.id - b.id));
+      this.skills.set(await lastValueFrom(this.skillService.getSkills()));
     } catch (error) {
       console.error('Error al obtener las tecnologías: ', error);
     }

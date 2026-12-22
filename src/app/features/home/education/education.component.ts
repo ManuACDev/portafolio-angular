@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
 import { Education } from '../../../core/models/education.model';
-import { FirestoreService } from '../../../core/services/firestore.service';
+import { EducationService } from '../../../core/services/education.service';
 
 @Component({
   selector: 'app-education',
@@ -12,7 +12,7 @@ import { FirestoreService } from '../../../core/services/firestore.service';
 })
 export class EducationComponent implements OnInit {
 
-  private readonly firestoreService = inject(FirestoreService);
+  private readonly educationService = inject(EducationService);
 
   readonly education = signal<Education[]>([]);
 
@@ -22,8 +22,7 @@ export class EducationComponent implements OnInit {
 
   async getEducation(): Promise<void> {
     try {
-      const items = await lastValueFrom(this.firestoreService.getCollection<Education>('Formaciones'));
-      this.education.set([...items].sort((a, b) => b.id - a.id));
+      this.education.set(await lastValueFrom(this.educationService.getEducation()));
     } catch (error) {
       console.error('Error al obtener las formaciones: ', error);
     }

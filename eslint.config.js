@@ -52,16 +52,38 @@ module.exports = tseslint.config(
       'no-case-declarations': 'warn',
       // Los errores se registran con console.error o console.warn
       'no-console': ['error', { allow: ['error', 'warn'] }],
-      // Angular moderno: aviso hasta migrar el código
-      '@angular-eslint/prefer-inject': 'warn',
-      '@angular-eslint/prefer-on-push-component-change-detection': 'warn',
-      '@angular-eslint/prefer-signals': 'warn',
-      '@angular-eslint/prefer-output-readonly': 'warn',
-      '@angular-eslint/prefer-output-emitter-ref': 'warn',
-      '@angular-eslint/prefer-host-metadata-property': 'warn',
-      '@angular-eslint/prefer-signal-model': 'warn',
-      '@angular-eslint/no-input-rename': 'warn',
-      '@angular-eslint/no-output-rename': 'warn',
+      // Angular moderno
+      '@angular-eslint/prefer-on-push-component-change-detection': 'error',
+      '@angular-eslint/prefer-signals': 'error',
+      '@angular-eslint/prefer-output-readonly': 'error',
+      '@angular-eslint/prefer-output-emitter-ref': 'error',
+      '@angular-eslint/prefer-host-metadata-property': 'error',
+      '@angular-eslint/prefer-signal-model': 'error',
+      '@angular-eslint/no-input-rename': 'error',
+      '@angular-eslint/no-output-rename': 'error',
+    },
+  },
+  {
+    files: ['src/app/features/**/*.ts', 'src/app/layout/**/*.ts', 'src/app/shared/**/*.ts'],
+    ignores: ['**/*.spec.ts'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [
+          { group: ['@angular/fire/*', 'firebase/*'], message: 'Usa un servicio de dominio en src/app/core/services.' },
+          { group: ['**/services/firestore.service', '**/services/firestorage.service'], message: 'Usa un servicio de dominio en src/app/core/services.' },
+        ],
+      }],
+    },
+  },
+  {
+    files: ['src/app/core/**/*.ts'],
+    ignores: ['**/*.spec.ts'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [
+          { group: ['**/features/**', '**/layout/**', '**/shared/**'], message: 'core no importa de features, layout ni shared.' },
+        ],
+      }],
     },
   },
   {
@@ -69,11 +91,11 @@ module.exports = tseslint.config(
     extends: [...angular.configs.templateRecommended],
     rules: {
       '@angular-eslint/template/eqeqeq': 'warn',
-      '@angular-eslint/template/prefer-control-flow': 'warn',
-      '@angular-eslint/template/prefer-self-closing-tags': 'warn',
-      '@angular-eslint/template/prefer-class-binding': 'warn',
-      '@angular-eslint/template/banana-in-box': 'warn',
-      '@angular-eslint/template/no-negated-async': 'warn',
+      '@angular-eslint/template/prefer-control-flow': 'error',
+      '@angular-eslint/template/prefer-self-closing-tags': 'error',
+      '@angular-eslint/template/prefer-class-binding': 'error',
+      '@angular-eslint/template/banana-in-box': 'error',
+      '@angular-eslint/template/no-negated-async': 'error',
     },
   },
 );
