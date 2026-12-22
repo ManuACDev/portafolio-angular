@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Tecnologia } from '../../models/tecnologia.model';
 import { FirestoreService } from '../../services/firestore.service';
 import { lastValueFrom } from 'rxjs';
@@ -13,7 +13,7 @@ import { CommonModule } from '@angular/common';
 })
 export class TecnologiasComponent implements OnInit {
 
-  tecnologias: Tecnologia[] = [];
+  readonly tecnologias = signal<Tecnologia[]>([]);
 
   constructor(private firestoreService: FirestoreService) { }
 
@@ -25,7 +25,7 @@ export class TecnologiasComponent implements OnInit {
     try {
 
       const tecnologias = await lastValueFrom(this.firestoreService.getCollection<Tecnologia>('Tecnologias'));
-      this.tecnologias = tecnologias.sort((a, b) => a.id - b.id);
+      this.tecnologias.set([...tecnologias].sort((a, b) => a.id - b.id));
 
     } catch (error) {
       console.error('Error al obtener las tecnologías: ', error);

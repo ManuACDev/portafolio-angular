@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Formacion } from '../../models/formacion.model';
 import { FirestoreService } from '../../services/firestore.service';
 import { lastValueFrom } from 'rxjs';
@@ -13,7 +13,7 @@ import { CommonModule } from '@angular/common';
 })
 export class EducacionComponent implements OnInit {
 
-  formaciones: Formacion[] = [];
+  readonly formaciones = signal<Formacion[]>([]);
 
   constructor(private firestoreService: FirestoreService) { }
 
@@ -25,7 +25,7 @@ export class EducacionComponent implements OnInit {
     try {
       
       const formaciones = await lastValueFrom(this.firestoreService.getCollection<Formacion>('Formaciones'));
-      this.formaciones = formaciones.sort((a, b) => b.id - a.id);
+      this.formaciones.set([...formaciones].sort((a, b) => b.id - a.id));
 
     } catch (error) {
       console.error('Error al obtener las formaciones: ', error);

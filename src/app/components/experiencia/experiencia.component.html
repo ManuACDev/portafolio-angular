@@ -1,7 +1,7 @@
 <section id="experiencia" class="experiencia">
   <div class="container">
     <h2><i class="fas fa-briefcase"></i> Experiencias</h2>
-    <div class="job" *ngFor="let experiencia of experiencias">
+    <div class="job" *ngFor="let experiencia of experiencias()">
       <img src="{{ experiencia.img }}" alt="{{ experiencia.empresa }}" class="company-logo">
       <div class="job-details">
         <h3>{{ experiencia.puesto }}</h3>

@@ -16,9 +16,6 @@
             "outputPath": "dist/portafolio-web",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
@@ -63,8 +60,7 @@
               "extractLicenses": false,
               "sourceMap": true,
               "polyfills": [
-                "@angular/compiler",
-                "zone.js"
+                "@angular/compiler"
               ]
             }
           },
