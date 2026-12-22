@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { deleteApp, FirebaseApp, initializeApp } from '@angular/fire/app';
 import { Firestore, getFirestore } from '@angular/fire/firestore/lite';
 import { lastValueFrom } from 'rxjs';
+import type { MockInstance } from 'vitest';
 
 import { FirestoreService } from './firestore.service';
 
@@ -23,20 +24,23 @@ const documento = (coleccion: string, id: string, titulo: string) => ({
 describe('FirestoreService', () => {
   let service: FirestoreService;
   let app: FirebaseApp;
-  let consoleError: jasmine.Spy;
+  let consoleError: MockInstance;
 
   const responder = (cuerpo: unknown, status = 200) =>
-    spyOn(window, 'fetch').and.callFake(() =>
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() =>
       Promise.resolve(new Response(JSON.stringify(cuerpo), { status })),
     );
 
   beforeEach(() => {
     app = initializeApp({ apiKey: 'demo', projectId: 'demo-test' }, `test-${Date.now()}-${Math.random()}`);
     TestBed.configureTestingModule({
-      providers: [{ provide: Firestore, useFactory: () => getFirestore(app) }],
+      providers: [
+        { provide: FirestoreService, useClass: FirestoreService },
+        { provide: Firestore, useFactory: () => getFirestore(app) },
+      ],
     });
     service = TestBed.inject(FirestoreService);
-    consoleError = spyOn(console, 'error');
+    consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
   });
 
   afterEach(() => deleteApp(app));
@@ -68,8 +72,8 @@ describe('FirestoreService', () => {
   it('getCollection registra el error y lo propaga', async () => {
     responder({ error: { code: 403, message: 'denegado', status: 'PERMISSION_DENIED' } }, 403);
 
-    await expectAsync(lastValueFrom(service.getCollection<Item>('Otra'))).toBeRejected();
-    expect(consoleError).toHaveBeenCalledWith('Error al obtener la colección:', jasmine.anything());
+    await expect(lastValueFrom(service.getCollection<Item>('Otra'))).rejects.toThrow();
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener la colección:', expect.anything());
   });
 
   it('getDocumentById devuelve el documento con su id', async () => {
@@ -83,16 +87,16 @@ describe('FirestoreService', () => {
   it('getDocumentById falla si el documento no existe', async () => {
     responder([{ missing: `${DOCS}/Usuario/Nada`, readTime: NOW }]);
 
-    await expectAsync(lastValueFrom(service.getDocumentById<Item>('Usuario', 'Nada'))).toBeRejectedWithError(
+    await expect(lastValueFrom(service.getDocumentById<Item>('Usuario', 'Nada'))).rejects.toThrow(
       'Document does not exist',
     );
-    expect(consoleError).toHaveBeenCalledWith('Error al obtener el documento:', jasmine.anything());
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener el documento:', expect.anything());
   });
 
   it('getDocumentById registra el error de Firestore y lo propaga', async () => {
     responder({ error: { code: 403, message: 'denegado', status: 'PERMISSION_DENIED' } }, 403);
 
-    await expectAsync(lastValueFrom(service.getDocumentById<Item>('Usuario', 'Contacto'))).toBeRejected();
-    expect(consoleError).toHaveBeenCalledWith('Error al obtener el documento:', jasmine.anything());
+    await expect(lastValueFrom(service.getDocumentById<Item>('Usuario', 'Contacto'))).rejects.toThrow();
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener el documento:', expect.anything());
   });
 });

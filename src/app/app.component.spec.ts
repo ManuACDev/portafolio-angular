@@ -3,15 +3,16 @@ import { provideRouter } from '@angular/router';
 import { EMPTY, of } from 'rxjs';
 import { AppComponent } from './app.component';
 import { FirestoreService } from './services/firestore.service';
+import { createSpyObj } from './testing/test-doubles';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
-    const firestore = jasmine.createSpyObj<FirestoreService>('FirestoreService', [
+    const firestore = createSpyObj<FirestoreService>([
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getCollection.and.returnValue(of([]));
-    firestore.getDocumentById.and.returnValue(EMPTY);
+    firestore.getCollection.mockReturnValue(of([]));
+    firestore.getDocumentById.mockReturnValue(EMPTY);
 
     await TestBed.configureTestingModule({
       imports: [AppComponent],
@@ -38,7 +39,7 @@ describe('AppComponent', () => {
       'app-contacto',
     ];
     for (const selector of secciones) {
-      expect(compiled.querySelector(selector)).withContext(selector).not.toBeNull();
+      expect(compiled.querySelector(selector), selector).not.toBeNull();
     }
   });
 });
