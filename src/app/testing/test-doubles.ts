@@ -1,7 +1,7 @@
 import { Provider } from '@angular/core';
 import { EMPTY, of } from 'rxjs';
 import { MockedObject } from 'vitest';
-import { FirestoreService } from '../services/firestore.service';
+import { FirestoreService } from '../core/services/firestore.service';
 
 export function createSpyObj<T>(methods: (keyof T & string)[]): MockedObject<T> {
   return Object.fromEntries(methods.map(method => [method, vi.fn()])) as unknown as MockedObject<T>;

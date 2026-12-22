@@ -1,0 +1,20 @@
+<section id="experiencia" class="experiencia">
+  <div class="container">
+    <h2><i class="fas fa-briefcase"></i> Experiencias</h2>
+    <div class="job" *ngFor="let experience of experiences()">
+      <img src="{{ experience.img }}" alt="{{ experience.empresa }}" class="company-logo">
+      <div class="job-details">
+        <h3>{{ experience.puesto }}</h3>
+        <h4>{{ experience.empresa }}, {{ experience.ubicacion }}</h4>
+        <span>{{ experience.fechaInicio }} - {{ experience.fechaFin }}</span>
+        <p><strong>{{ experience.proyecto }}</strong></p>
+        <p>{{ experience.descripcion }}</p>
+        <ul>
+          <li *ngFor="let responsabilidad of experience.responsabilidades">
+            <i class="fas fa-check-circle"></i> {{ responsabilidad }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
