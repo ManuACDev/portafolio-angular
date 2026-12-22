@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of, throwError } from 'rxjs';
-import type { MockedObject } from 'vitest';
+import { Observable, of, throwError } from 'rxjs';
+import { vi, type MockedObject } from 'vitest';
 import { createSpyObj } from '../../../testing/test-doubles';
 
 import { EducationComponent } from './education.component';
@@ -8,11 +8,9 @@ import { FirestoreService } from '../../../core/services/firestore.service';
 import { Education } from '../../../core/models/education.model';
 
 describe('EducationComponent', () => {
-  let component: EducationComponent;
   let fixture: ComponentFixture<EducationComponent>;
   let firestore: MockedObject<FirestoreService>;
 
-  // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
   const data = (): Education[] => [
     {
       id: 1,
@@ -41,52 +39,49 @@ describe('EducationComponent', () => {
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getCollection.mockReturnValue(of([]));
 
     await TestBed.configureTestingModule({
       imports: [EducationComponent],
       providers: [{ provide: FirestoreService, useValue: firestore }],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(EducationComponent);
-    component = fixture.componentInstance;
   });
+
+  const render = (source: Observable<Education[]>) => {
+    firestore.getCollection.mockReturnValue(source);
+    fixture = TestBed.createComponent(EducationComponent);
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  };
 
   it('should create', () => {
-    fixture.detectChanges();
-    expect(component).toBeTruthy();
+    render(of([]));
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('pide la colección Formaciones y la ordena por id descendente', async () => {
-    firestore.getCollection.mockReturnValue(of(data()));
-
-    await component.getEducation();
+  it('pide la colección Formaciones y la ordena por id descendente', () => {
+    render(of(data()));
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Formaciones');
-    expect(component.education().map((item) => item.id)).toEqual([2, 1]);
+    expect(fixture.componentInstance.education().map((item) => item.id)).toEqual([2, 1]);
   });
 
-  it('renderiza un elemento por cada registro, en orden', async () => {
-    firestore.getCollection.mockReturnValue(of(data()));
+  it('renderiza un elemento por cada registro, en orden', () => {
+    const compiled = render(of(data()));
 
-    await component.getEducation();
-    fixture.detectChanges();
-
-    const compiled = fixture.nativeElement as HTMLElement;
     const texts = Array.from(compiled.querySelectorAll('.timeline-content h3')).map((el) =>
       el.textContent?.trim(),
     );
     expect(texts).toEqual(['Grado Superior', 'Grado Medio']);
   });
 
-  it('si Firestore falla, registra el error y deja la lista vacía', async () => {
+  it('si Firestore falla, registra el error y deja la lista vacía', () => {
     const error = new Error('sin conexión');
-    firestore.getCollection.mockReturnValue(throwError(() => error));
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
-    await component.getEducation();
+    render(throwError(() => error));
 
-    expect(component.education()).toEqual([]);
+    expect(fixture.componentInstance.education()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener las formaciones: ', error);
+    consoleError.mockRestore();
   });
 });

@@ -1,38 +1,7 @@
-<section id="projects" class="projects">
-  <div class="container">
-    <h2><i class="fas fa-code"></i> Proyectos</h2>
+<app-section sectionId="projects">
+  <app-section-title icon="code-bracket">Proyectos</app-section-title>
 
-    @for (project of projects(); track project.id) {
-      <div class="project">
-
-        <div class="project-img">
-          <img [src]="project.img" [alt]="project.nombre">
-        </div>
-
-        <div class="project-info">
-          <h3>{{ project.nombre }}</h3>
-          <p>{{ project.descripcion }}</p>
-          <div class="project-links">
-            @if (project.botonCodigo.activo) {
-              <a [href]="project.botonCodigo.url" class="btn btn-code" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i> Código
-              </a>
-            }
-            @if (project.botonDemo.activo) {
-              <a [href]="project.botonDemo.url" class="btn btn-demo" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i> Demo
-              </a>
-            }
-            @if (project.botonVideo.activo) {
-              <a [href]="project.botonVideo.video" class="btn btn-video" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-video"></i> Video
-              </a>
-            }
-          </div>
-        </div>
-
-      </div>
-    }
-
-  </div>
-</section>
+  @for (project of projects(); track project.id) {
+    <app-project-card [project]="project" />
+  }
+</app-section>

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of, throwError } from 'rxjs';
-import type { MockedObject } from 'vitest';
+import { Observable, of, throwError } from 'rxjs';
+import { vi, type MockedObject } from 'vitest';
 import { createSpyObj } from '../../../testing/test-doubles';
 
 import { SkillsComponent } from './skills.component';
@@ -8,11 +8,9 @@ import { FirestoreService } from '../../../core/services/firestore.service';
 import { Skill } from '../../../core/models/skill.model';
 
 describe('SkillsComponent', () => {
-  let component: SkillsComponent;
   let fixture: ComponentFixture<SkillsComponent>;
   let firestore: MockedObject<FirestoreService>;
 
-  // Devuelve una copia nueva en cada llamada: el componente ordena el array en sitio.
   const data = (): Skill[] => [
     { id: 3, titulo: 'Firebase', img: 'firebase.png' },
     { id: 1, titulo: 'Angular', img: 'angular.png' },
@@ -24,52 +22,48 @@ describe('SkillsComponent', () => {
       'getCollection',
       'getDocumentById',
     ]);
-    firestore.getCollection.mockReturnValue(of([]));
 
     await TestBed.configureTestingModule({
       imports: [SkillsComponent],
       providers: [{ provide: FirestoreService, useValue: firestore }],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(SkillsComponent);
-    component = fixture.componentInstance;
   });
+
+  const render = (source: Observable<Skill[]>) => {
+    firestore.getCollection.mockReturnValue(source);
+    fixture = TestBed.createComponent(SkillsComponent);
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  };
 
   it('should create', () => {
-    fixture.detectChanges();
-    expect(component).toBeTruthy();
+    render(of([]));
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('pide la colección Tecnologias y la ordena por id ascendente', async () => {
-    firestore.getCollection.mockReturnValue(of(data()));
-
-    await component.getSkills();
+  it('pide la colección Tecnologias y la ordena por id ascendente', () => {
+    render(of(data()));
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Tecnologias');
-    expect(component.skills().map((item) => item.id)).toEqual([1, 2, 3]);
+    expect(fixture.componentInstance.skills().map((item) => item.id)).toEqual([1, 2, 3]);
   });
 
-  it('renderiza un elemento por cada registro, en orden', async () => {
-    firestore.getCollection.mockReturnValue(of(data()));
+  it('renderiza un elemento por cada registro, en orden', () => {
+    const compiled = render(of(data()));
 
-    await component.getSkills();
-    fixture.detectChanges();
-
-    const compiled = fixture.nativeElement as HTMLElement;
-    const texts = Array.from(compiled.querySelectorAll('.skill p')).map((el) =>
+    const texts = Array.from(compiled.querySelectorAll('app-skill-card p')).map((el) =>
       el.textContent?.trim(),
     );
     expect(texts).toEqual(['Angular', 'TypeScript', 'Firebase']);
   });
 
-  it('si Firestore falla, registra el error y deja la lista vacía', async () => {
+  it('si Firestore falla, registra el error y deja la lista vacía', () => {
     const error = new Error('sin conexión');
-    firestore.getCollection.mockReturnValue(throwError(() => error));
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
-    await component.getSkills();
+    render(throwError(() => error));
 
-    expect(component.skills()).toEqual([]);
+    expect(fixture.componentInstance.skills()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener las tecnologías: ', error);
   });
 });

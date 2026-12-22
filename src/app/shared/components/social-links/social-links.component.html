@@ -1,18 +1,18 @@
 <div class="social-links">
   <a [href]="contact().linkedin" target="_blank" rel="noopener noreferrer" class="btn-social linkedin"
-     aria-label="LinkedIn (se abre en una pestaña nueva)"><i class="fab fa-linkedin" aria-hidden="true"></i> Linkedin</a>
+     aria-label="LinkedIn (se abre en una pestaña nueva)"><app-brand-icon name="linkedin" /> Linkedin</a>
   <a [href]="contact().github" target="_blank" rel="noopener noreferrer" class="btn-social github"
-     aria-label="GitHub (se abre en una pestaña nueva)"><i class="fab fa-github" aria-hidden="true"></i> Github</a>
+     aria-label="GitHub (se abre en una pestaña nueva)"><app-brand-icon name="github" /> Github</a>
 
   <div class="email-container">
-    <a [href]="'mailto:' + contact().correo" class="btn-social email"><i class="fas fa-envelope" aria-hidden="true"></i> {{ contact().correo }}</a>
+    <a [href]="'mailto:' + contact().correo" class="btn-social email"><nex-icon name="envelope" size="size-16" color="inherit" /> {{ contact().correo }}</a>
     <button type="button" class="btn-social copy-email" (click)="copyToClipboard(contact().correo)"
-            title="Copiar correo" aria-label="Copiar correo al portapapeles"><i class="fas fa-copy" aria-hidden="true"></i></button>
+            title="Copiar correo" aria-label="Copiar correo al portapapeles"><nex-icon name="document-duplicate" size="size-16" color="inherit" /></button>
     <span class="copy-confirmation" [class.visible]="copied()" role="status" aria-live="polite">
       @if (copied()) { ¡Correo copiado! }
     </span>
   </div>
 
   <a [href]="contact().cv" target="_blank" rel="noopener noreferrer" class="btn-social cv"
-     aria-label="CV (se abre en una pestaña nueva)"><i class="fas fa-file" aria-hidden="true"></i> CV</a>
+     aria-label="CV (se abre en una pestaña nueva)"><nex-icon name="document" size="size-16" color="inherit" /> CV</a>
 </div>

@@ -44,8 +44,10 @@ describe('SocialLinksComponent', () => {
     compiled.querySelectorAll('a[target="_blank"]').forEach((a) => {
       expect(a.getAttribute('rel')).toBe('noopener noreferrer');
     });
-    compiled.querySelectorAll('i').forEach((i) => {
-      expect(i.getAttribute('aria-hidden')).toBe('true');
+    const icons = compiled.querySelectorAll('nex-icon, app-brand-icon');
+    expect(icons.length).toBeGreaterThan(0);
+    icons.forEach((icon) => {
+      expect(icon.getAttribute('aria-hidden')).toBe('true');
     });
     expect(compiled.querySelector('button.copy-email')?.getAttribute('aria-label')).toBeTruthy();
   });

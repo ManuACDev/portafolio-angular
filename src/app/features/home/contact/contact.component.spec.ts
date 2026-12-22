@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
-import type { MockedObject } from 'vitest';
+import { of, throwError } from 'rxjs';
+import { vi, type MockedObject } from 'vitest';
 import { createSpyObj } from '../../../testing/test-doubles';
 
 import { ContactComponent } from './contact.component';
@@ -54,5 +54,17 @@ describe('ContactComponent', () => {
     const emailLink = compiled.querySelector('a.email');
     expect(emailLink?.getAttribute('href')).toBe(`mailto:${contact.correo}`);
     expect(emailLink?.textContent).toContain(contact.correo);
+  });
+
+  it('si Firestore falla, registra el error y no pinta los enlaces', () => {
+    const error = new Error('sin conexión');
+    firestore.getDocumentById.mockReturnValue(throwError(() => error));
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    const failed = TestBed.createComponent(ContactComponent);
+    failed.detectChanges();
+
+    expect(failed.nativeElement.querySelector('app-social-links')).toBeNull();
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener el contacto: ', error);
   });
 });

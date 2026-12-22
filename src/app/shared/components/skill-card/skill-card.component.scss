@@ -1,0 +1,30 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+  text-align: center;
+}
+
+img {
+  max-width: 100px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.title {
+  --nex-font-family: #{$font-body};
+  --nex-color-text-primary: #{$color-text};
+  --nex-font-size-body: 1.2em;
+  --nex-line-height-body: normal;
+  margin: 0 0 10px;
+}
+
+@media (max-width: 576px) {
+  img {
+    max-width: 80px;
+  }
+
+  .title {
+    --nex-font-size-body: 1em;
+  }
+}

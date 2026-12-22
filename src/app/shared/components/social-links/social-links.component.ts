@@ -1,3 +1,5 @@
+import { Icon } from '@manuacdev/nex-ui';
+import { BrandIconComponent } from '../brand-icon/brand-icon.component';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { Contact } from '../../../core/models/contact.model';
 
@@ -5,7 +7,7 @@ import { Contact } from '../../../core/models/contact.model';
 @Component({
   selector: 'app-social-links',
   standalone: true,
-  imports: [],
+  imports: [Icon, BrandIconComponent],
   templateUrl: './social-links.component.html',
   styleUrl: './social-links.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

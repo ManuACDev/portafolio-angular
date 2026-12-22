@@ -1,6 +1,5 @@
 @use 'variables' as *;
 
-/* Estilo del header inicial */
 header {
   width: 100%;
   display: flex;
@@ -9,56 +8,51 @@ header {
   position: fixed;
   top: 0;
   z-index: 1000;
+  padding: 1rem 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: $color-nav;
+  font-size: 1rem;
+  font-family: $font-body;
+  font-weight: 600;
+  gap: 1rem;
+  background-color: transparent;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  padding: 1rem 0; /* Espaciado superior e inferior para el header */
 
-  /* Estilo de la navegación */
-  nav {
+  &.scrolled {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  &.open .nav-links {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    color: $color-nav;
-    font-size: 1rem;
-    font-family: $font-body;
-    font-weight: 600;
-    gap: 1rem;
-    background-color: transparent; /* Color inicial transparente */
-    padding: 0.5rem 1rem;
-    border-radius: 25px; /* Borde redondeado */
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
 
-    /* Estilo del header cuando se hace scroll */
-    &.scrolled {
-      background-color: rgba(255, 255, 255, 0.9); /* Color de fondo al hacer scroll #fff6 */
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    }
-
-    &.open .nav-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background-color: rgba(255, 255, 255, 0.9);
-      border-radius: 0 0 10px 10px;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      padding: 1rem 0;
-
-      a {
-        padding: 1rem;
-        text-align: center;
-      }
+    a {
+      padding: 1rem;
+      text-align: center;
     }
   }
 }
 
-/* Estilo del toggle del menú (botón accesible, sin estilos nativos) */
 .menu-toggle {
   display: none;
-  flex-direction: column;
-  justify-content: space-around;
+  justify-content: center;
   align-items: center;
   width: 30px;
   height: 30px;
@@ -76,29 +70,6 @@ header {
   outline: 3px solid $color-teal;
   outline-offset: 2px;
   border-radius: 4px;
-}
-
-.menu-icon, .menu-icon::before, .menu-icon::after {
-  content: '';
-  display: block;
-  width: 100%;
-  height: 3px;
-  background-color: $color-nav;
-  transition: all 0.3s;
-}
-
-.menu-icon::before,
-.menu-icon::after {
-  position: absolute;
-  left: 0;
-}
-
-.menu-icon::before {
-  top: -8px;
-}
-
-.menu-icon::after {
-  top: 8px;
 }
 
 .nav-links {
@@ -126,64 +97,5 @@ header {
 
   .nav-links {
     display: none;
-  }
-
-  header nav.open .nav-links {
-    display: flex;
-  }
-
-  header nav.open .menu-icon {
-    background-color: transparent;
-
-    &::before {
-      transform: translateY(8px) rotate(45deg);
-    }
-
-    &::after {
-      transform: translateY(-8px) rotate(-45deg);
-    }
-  }
-}
-
-/* Personalización de los iconos del menú */
-.menu-icon {
-  background: none;
-  position: relative;
-  width: 25px;
-  height: 3px;
-  background-color: $color-nav;
-  transition: all 0.3s ease;
-}
-
-.menu-icon::before,
-.menu-icon::after {
-  content: '';
-  position: absolute;
-  width: 25px;
-  height: 3px;
-  background-color: $color-nav;
-  transition: all 0.3s ease;
-}
-
-.menu-icon::before {
-  top: -8px;
-}
-
-.menu-icon::after {
-  top: 8px;
-}
-
-.nav.open .menu-icon {
-  transform: rotate(45deg);
-
-  &::before {
-    transform: rotate(90deg);
-    top: 0;
-  }
-
-  &::after {
-    transform: rotate(90deg);
-    top: 0;
-    opacity: 0;
   }
 }

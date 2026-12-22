@@ -1,13 +1,8 @@
-<section id="skills" class="skills-section">
-  <div class="container">
-    <h2><i class="fas fa-brain"></i> Habilidades</h2>
-    <div class="skills">
-      @for (skill of skills(); track skill.id) {
-        <div class="skill">
-          <img [src]="skill.img" [alt]="skill.titulo">
-          <p>{{ skill.titulo }}</p>
-        </div>
-      }
-    </div>
+<app-section sectionId="skills">
+  <app-section-title icon="light-bulb">Habilidades</app-section-title>
+  <div class="skills">
+    @for (skill of skills(); track skill.id) {
+      <app-skill-card [image]="skill.img" [title]="skill.titulo" />
+    }
   </div>
-</section>
+</app-section>

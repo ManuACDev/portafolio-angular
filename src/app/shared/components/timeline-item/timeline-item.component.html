@@ -1,0 +1,20 @@
+<img [src]="image()" [alt]="imageAlt()" class="company-logo">
+
+<div class="timeline-content">
+  <nex-text tag="h3" [strong]="true" class="heading">{{ heading() }}</nex-text>
+  <nex-text tag="h4" [strong]="true" class="subheading">{{ subheading() }}</nex-text>
+  @if (period()) {
+    <span>{{ period() }}</span>
+  }
+  @if (highlight()) {
+    <nex-text tag="p" [strong]="true" class="highlight">{{ highlight() }}</nex-text>
+  }
+  @if (description()) {
+    <nex-text tag="p" class="description">{{ description() }}</nex-text>
+  }
+  <ul>
+    @for (item of items(); track $index) {
+      <li><nex-icon name="check-circle" size="size-16" color="success" />{{ item }}</li>
+    }
+  </ul>
+</div>

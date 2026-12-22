@@ -1,31 +1,27 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
-import { lastValueFrom } from 'rxjs';
-import { Experience } from '../../../core/models/experience.model';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
 import { ExperienceService } from '../../../core/services/experience.service';
+import { SectionComponent } from '../../../shared/components/section/section.component';
+import { SectionTitleComponent } from '../../../shared/components/section-title/section-title.component';
+import { TimelineItemComponent } from '../../../shared/components/timeline-item/timeline-item.component';
 
 @Component({
   selector: 'app-experience',
-  standalone: true,
+  imports: [SectionComponent, SectionTitleComponent, TimelineItemComponent],
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ExperienceComponent implements OnInit {
+export class ExperienceComponent {
 
   private readonly experienceService = inject(ExperienceService);
 
-  readonly experiences = signal<Experience[]>([]);
-
-  ngOnInit(): void {
-    this.getExperiences();
-  }
-
-  async getExperiences(): Promise<void> {
-    try {
-      this.experiences.set(await lastValueFrom(this.experienceService.getExperiences()));
-    } catch (error) {
+  readonly experiences = toSignal(this.experienceService.getExperiences().pipe(
+    catchError(error => {
       console.error('Error al obtener las experiencias: ', error);
-    }
-  }
+      return of([]);
+    })
+  ), { initialValue: [] });
 
 }

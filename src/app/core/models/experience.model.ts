@@ -4,8 +4,8 @@ export interface Experience {
   img: string
   puesto: string;
   ubicacion: string;
-  fechaInicio: string;
-  fechaFin: string;
+  fechaInicio?: string | null;
+  fechaFin?: string | null;
   proyecto?: string;
   descripcion?: string;
   responsabilidades: string[];

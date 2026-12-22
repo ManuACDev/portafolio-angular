@@ -1,7 +1,5 @@
-<section id="contact" class="contact" aria-label="Contacto">
-  @if (contact$ | async; as contact) {
-    <div class="container">
-      <app-social-links [contact]="contact" variant="contact" />
-    </div>
+<app-section sectionId="contact" label="Contacto" centered>
+  @if (contact(); as contact) {
+    <app-social-links [contact]="contact" variant="contact" />
   }
-</section>
+</app-section>
