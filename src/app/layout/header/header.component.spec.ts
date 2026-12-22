@@ -25,12 +25,12 @@ describe('HeaderComponent', () => {
       (fixture.nativeElement as HTMLElement).querySelectorAll('.nav-links a'),
     ).map((a) => a.getAttribute('href'));
     expect(links).toEqual([
-      '#sobremi',
-      '#tecnologias',
-      '#experiencia',
-      '#proyectos',
-      '#formacion',
-      '#contacto',
+      '#about',
+      '#skills',
+      '#experience',
+      '#projects',
+      '#education',
+      '#contact',
     ]);
   });
 

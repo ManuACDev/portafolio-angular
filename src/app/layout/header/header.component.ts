@@ -20,12 +20,12 @@ export interface NavSection {
 export class HeaderComponent {
 
   readonly sections: readonly NavSection[] = [
-    { id: 'sobremi', title: 'Sobre Mí' },
-    { id: 'tecnologias', title: 'Tecnologías' },
-    { id: 'experiencia', title: 'Experiencia' },
-    { id: 'proyectos', title: 'Proyectos' },
-    { id: 'formacion', title: 'Formación' },
-    { id: 'contacto', title: 'Contacto' },
+    { id: 'about', title: 'Sobre Mí' },
+    { id: 'skills', title: 'Tecnologías' },
+    { id: 'experience', title: 'Experiencia' },
+    { id: 'projects', title: 'Proyectos' },
+    { id: 'education', title: 'Formación' },
+    { id: 'contact', title: 'Contacto' },
   ];
 
   readonly isScrolled = signal(false);
