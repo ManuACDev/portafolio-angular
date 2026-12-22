@@ -85,7 +85,7 @@ describe('ProjectsComponent', () => {
     await component.getProjects();
 
     expect(component.projects()).toEqual([]);
-    expect(consoleError).toHaveBeenCalledWith('Error al obtener los projects: ', error);
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener los proyectos: ', error);
   });
 
   it('muestra solo los botones activos de cada proyecto', async () => {

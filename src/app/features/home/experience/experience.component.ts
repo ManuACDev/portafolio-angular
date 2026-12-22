@@ -1,34 +1,31 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FirestoreService } from '../../../core/services/firestore.service';
-import { Experience } from '../../../core/models/experience.model';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
+import { Experience } from '../../../core/models/experience.model';
+import { FirestoreService } from '../../../core/services/firestore.service';
 
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './experience.component.html',
-  styleUrl: './experience.component.scss'
+  styleUrl: './experience.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ExperienceComponent {
+export class ExperienceComponent implements OnInit {
+
+  private readonly firestoreService = inject(FirestoreService);
 
   readonly experiences = signal<Experience[]>([]);
 
-  constructor(private firestoreService: FirestoreService) { }
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.getExperiences();
   }
 
   async getExperiences(): Promise<void> {
     try {
-      
-      const experiences = await lastValueFrom(this.firestoreService.getCollection<Experience>('Experiencias'));
-      this.experiences.set([...experiences].sort((a, b) => b.id - a.id));
-
+      const items = await lastValueFrom(this.firestoreService.getCollection<Experience>('Experiencias'));
+      this.experiences.set([...items].sort((a, b) => b.id - a.id));
     } catch (error) {
-      console.error('Error al obtener las experiences: ', error);
+      console.error('Error al obtener las experiencias: ', error);
     }
   }
 

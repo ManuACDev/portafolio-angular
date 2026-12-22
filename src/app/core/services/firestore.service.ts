@@ -1,7 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { DocumentReference, Firestore, collection, doc, getDoc, getDocs } from '@angular/fire/firestore/lite';
-import { Observable } from 'rxjs';
-import { from } from 'rxjs';
+import { Observable, from } from 'rxjs';
 import { catchError, map, take } from 'rxjs/operators';
 
 @Injectable({
@@ -9,7 +8,7 @@ import { catchError, map, take } from 'rxjs/operators';
 })
 export class FirestoreService {
 
-  constructor(private firestore: Firestore) { }
+  private readonly firestore = inject(Firestore);
 
   // Método para obtener todos los documentos de una colección
   getCollection<T>(collectionPath: string): Observable<T[]> {

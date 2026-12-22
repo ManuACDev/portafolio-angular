@@ -87,6 +87,6 @@ describe('EducationComponent', () => {
     await component.getEducation();
 
     expect(component.education()).toEqual([]);
-    expect(consoleError).toHaveBeenCalledWith('Error al obtener las education: ', error);
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener las formaciones: ', error);
   });
 });

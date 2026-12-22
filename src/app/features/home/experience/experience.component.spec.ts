@@ -89,6 +89,6 @@ describe('ExperienceComponent', () => {
     await component.getExperiences();
 
     expect(component.experiences()).toEqual([]);
-    expect(consoleError).toHaveBeenCalledWith('Error al obtener las experiences: ', error);
+    expect(consoleError).toHaveBeenCalledWith('Error al obtener las experiencias: ', error);
   });
 });
