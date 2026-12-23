@@ -4,10 +4,12 @@
   --section-padding-block: 5rem;
   --section-gutter: 1rem;
   --section-padding-inline: 0;
+  --section-busy-min-height: 536px;
 }
 
 .detail {
   --section-gutter: 1rem;
+  --section-busy-min-height: 451px;
 }
 
 .avatar {
@@ -70,11 +72,20 @@
 .image-right {
   width: 100%;
   max-width: 225px;
+  height: auto;
   border-radius: 20px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25), 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
 @media (max-width: 768px) {
+  .hero {
+    --section-busy-min-height: 470px;
+  }
+
+  .detail {
+    --section-busy-min-height: 640px;
+  }
+
   .hero-title {
     --nex-font-size-display: 2rem;
   }
@@ -103,6 +114,7 @@
 @media (max-width: 576px) {
   .hero {
     --section-padding-block: 3rem;
+    --section-busy-min-height: 515px;
     --section-container-padding-top: 32px;
   }
 

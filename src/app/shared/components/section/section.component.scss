@@ -3,6 +3,12 @@
   padding: var(--section-padding-block, 50px) var(--section-gutter, 0);
 }
 
+// Reserva el alto de la sección cargada para que el contenido no salte al llegar los datos
+:host(.busy) {
+  box-sizing: border-box;
+  min-height: var(--section-busy-min-height, auto);
+}
+
 section {
   scroll-margin-top: 5.5rem; /* deja libre el header fijo */
 }
