@@ -5,7 +5,7 @@ import { SessionService } from '../../core/services/session.service';
 
 const FIELDS: FieldDefinition[] = [
   { type: 'text', key: 'email', label: 'Correo electrónico', inputType: 'email', required: true },
-  { type: 'text', key: 'password', label: 'Contraseña', inputType: 'password', required: true }
+  { type: 'text', key: 'password', label: 'Contraseña', inputType: 'password', passwordToggle: true, required: true }
 ];
 
 const INVALID_CREDENTIALS = ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'];

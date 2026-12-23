@@ -29,6 +29,12 @@ describe('LoginComponent', () => {
     expect(el.querySelector('input[type="password"]')).not.toBeNull();
   });
 
+  it('permite ver la contraseña y el botón ocupa todo el ancho', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('[aria-label="Mostrar contraseña"]')).not.toBeNull();
+    expect(el.querySelector('.form__actions nex-button')?.classList).toContain('nex-button--full-width');
+  });
+
   it('inicia sesión y vuelve al inicio', async () => {
     session.login.mockResolvedValue();
     await component.submit({ email: 'yo@correo.com', password: 'secreta' });
