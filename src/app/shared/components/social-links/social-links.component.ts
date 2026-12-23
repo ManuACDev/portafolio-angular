@@ -1,12 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Button, ToastService, Tooltip } from '@manuacdev/nex-ui';
-import { BrandIconComponent } from '../brand-icon/brand-icon.component';
 import { Contact } from '../../../core/models/contact.model';
 
 // Enlaces de LinkedIn, GitHub, correo y CV de "Sobre mí" y "Contacto"
 @Component({
   selector: 'app-social-links',
-  imports: [Button, Tooltip, BrandIconComponent],
+  imports: [Button, Tooltip],
   templateUrl: './social-links.component.html',
   styleUrl: './social-links.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -7,8 +7,8 @@
   <nex-text tag="p" class="project-description">{{ project().descripcion }}</nex-text>
   <div class="project-links">
     @if (project().botonCodigo.activo) {
-      <nex-button [href]="project().botonCodigo.url" target="_blank" typeButton="secondary">
-        <app-brand-icon name="github" />Código
+      <nex-button [href]="project().botonCodigo.url" target="_blank" typeButton="secondary" icon="with-icon" iconContent="github">
+        Código
       </nex-button>
     }
     @if (project().botonDemo.activo) {

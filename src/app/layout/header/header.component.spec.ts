@@ -52,12 +52,15 @@ describe('HeaderComponent', () => {
   it('el botón del menú tiene etiqueta accesible y cambia al abrir', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const label = () => compiled.querySelector('nex-button.menu-toggle button')?.getAttribute('aria-label');
+    const expanded = () => compiled.querySelector('nex-button.menu-toggle button')?.getAttribute('aria-expanded');
     expect(label()).toBe('Abrir menú');
+    expect(expanded()).toBe('false');
 
     (compiled.querySelector('nex-button.menu-toggle button') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(component.isMenuOpen()).toBe(true);
     expect(label()).toBe('Cerrar menú');
+    expect(expanded()).toBe('true');
   });
 
   it('cerrar al pulsar un link o Escape', () => {
