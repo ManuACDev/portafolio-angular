@@ -60,6 +60,20 @@ describe('AboutComponent', () => {
     expect(compiled.querySelector('img.image-right')?.getAttribute('src')).toBe(about.img);
   });
 
+  it('separa la descripción en párrafos y destaca el primero', () => {
+    firestore.getDocumentById.mockImplementation(
+      (_collection: string, docId: string) =>
+        (docId === 'Contacto' ? of(contact) : of({ ...about, desc: 'Uno.\n\nDos.\n\n\nTres.' })) as Observable<never>,
+    );
+    fixture = TestBed.createComponent(AboutComponent);
+    fixture.detectChanges();
+
+    const paragraphs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.detail-text p'));
+    expect(paragraphs.map((p) => p.textContent?.trim())).toEqual(['Uno.', 'Dos.', 'Tres.']);
+    const hosts = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.detail-text .detail-paragraph'));
+    expect(hosts.map((host) => host.classList.contains('lead'))).toEqual([true, false, false]);
+  });
+
   it('si Firestore falla, registra el error y no pinta nada', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     firestore.getDocumentById.mockReturnValue(throwError(() => new Error('fallo')));

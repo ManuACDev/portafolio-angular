@@ -15,15 +15,19 @@
     @if (skills.loading()) {
       @for (item of placeholders; track item) {
         <div class="placeholder">
-          <nex-skeleton variant="circular" width="100px" height="100px" />
+          <nex-skeleton variant="circular" width="40px" height="40px" />
           <nex-skeleton variant="text" width="80px" />
         </div>
       }
     }
-    @for (skill of skills.data(); track skill.id) {
+    @for (skill of visible(); track skill.id) {
       <app-editable inline [name]="skill.titulo" (edit)="editor.edit('skills', skill)" (remove)="editor.remove('skills', skill, skill.titulo)">
         <app-skill-card [image]="skill.img" [title]="skill.titulo" />
       </app-editable>
     }
   </div>
+
+  @if (skills.data().length > pageSizes[0]) {
+    <nex-paginator [offset]="start()" [limit]="limit()" [total]="skills.data().length" [pageSizes]="pageSizes" (pageChange)="changePage($event)" />
+  }
 </app-section>
