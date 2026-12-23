@@ -2,7 +2,7 @@ import { FieldDefinition, NexFormValues } from '@manuacdev/nex-ui';
 import { Project } from '../../../core/models/project.model';
 import { ProjectService } from '../../../core/services/project.service';
 import { SectionForm } from '../section-form';
-import { imageUrl, text, toImageValue } from './form-values';
+import { fileUrl, text, toFileValue } from './form-values';
 
 const active = (key: string) => (values: NexFormValues) => values[key] === true;
 
@@ -15,7 +15,7 @@ const FIELDS: FieldDefinition[] = [
   { type: 'checkbox', key: 'demoActivo', label: 'Botón Demo', asSwitch: true },
   { type: 'text', key: 'demoUrl', label: 'URL de la demo', inputType: 'url', required: true, visibleWhen: active('demoActivo') },
   { type: 'checkbox', key: 'videoActivo', label: 'Botón Vídeo', asSwitch: true },
-  { type: 'text', key: 'videoUrl', label: 'URL del vídeo', inputType: 'url', required: true, visibleWhen: active('videoActivo') }
+  { type: 'file', key: 'videoFile', label: 'Vídeo', accept: 'video/*', maxSizeMb: 100, required: true, visibleWhen: active('videoActivo') }
 ];
 
 export const PROJECT_FORM: SectionForm<Project> = {
@@ -26,21 +26,21 @@ export const PROJECT_FORM: SectionForm<Project> = {
   toValues: project => ({
     nombre: project?.nombre ?? '',
     descripcion: project?.descripcion ?? '',
-    img: toImageValue(project?.img),
+    img: toFileValue(project?.img),
     codigoActivo: project?.botonCodigo.activo ?? false,
     codigoUrl: project?.botonCodigo.url ?? '',
     demoActivo: project?.botonDemo.activo ?? false,
     demoUrl: project?.botonDemo.url ?? '',
     videoActivo: project?.botonVideo.activo ?? false,
-    videoUrl: project?.botonVideo.video ?? ''
+    videoFile: toFileValue(project?.botonVideo.video)
   }),
   toData: values => ({
     nombre: text(values, 'nombre'),
     descripcion: text(values, 'descripcion'),
-    img: imageUrl(values),
+    img: fileUrl(values),
     botonCodigo: values['codigoActivo'] === true ? { activo: true, url: text(values, 'codigoUrl') } : { activo: false },
     botonDemo: values['demoActivo'] === true ? { activo: true, url: text(values, 'demoUrl') } : { activo: false },
-    botonVideo: values['videoActivo'] === true ? { activo: true, video: text(values, 'videoUrl') } : { activo: false }
+    botonVideo: values['videoActivo'] === true ? { activo: true, video: fileUrl(values, 'videoFile') } : { activo: false }
   }),
   nameOf: values => text(values, 'nombre')
 };

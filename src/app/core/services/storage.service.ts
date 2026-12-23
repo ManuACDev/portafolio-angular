@@ -28,8 +28,11 @@ export class StorageService {
     return sdk.getDownloadURL(fileRef);
   }
 
-  // Borra por URL; si no es de Storage o ya no existe, no hace nada
+  // Borra por URL; si no es de Storage (p. ej. un enlace a Drive) o ya no existe, no hace nada
   async remove(url: string): Promise<void> {
+    if (!url.includes('firebasestorage.googleapis.com')) {
+      return;
+    }
     try {
       const sdk = await this.load();
       await sdk.deleteObject(sdk.ref(sdk.getStorage(this.app), url));

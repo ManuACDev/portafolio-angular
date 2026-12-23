@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, Injector, computed, inject, signal } from '@angular/core';
 import { Button, Form, Modal, NexFormValues, SideContainer, Text, ToastService } from '@manuacdev/nex-ui';
+import { ContentItem } from '../../core/services/content.service';
 import { EditorService } from '../../core/services/editor.service';
 import { StorageService } from '../../core/services/storage.service';
 import { toDocId } from '../../core/utils/doc-id';
+import { fileUrl } from './forms/form-values';
+import { SectionForm } from './section-form';
 import { SECTION_FORMS } from './section-forms';
 
 // Panel lateral de edición y confirmación de borrado; se carga solo con sesión de administrador
@@ -58,19 +61,22 @@ export class EditorPanelComponent {
 
     this.saving.set(true);
     this.error.set('');
-    let uploaded = '';
+    const uploaded: string[] = [];
     try {
-      const image = values['img'];
-      if (image instanceof File) {
-        const name = toDocId(definition.nameOf(values)) || 'Elemento';
-        uploaded = await this.storage.upload(`${definition.folder}/${name}/${Date.now()}-${image.name.replace(/[^\w.-]+/g, '-')}`, image);
+      const final = { ...values };
+      for (const field of definition.fields.filter(field => field.type === 'file')) {
+        const file = values[field.key];
+        if (file instanceof File) {
+          const name = toDocId(definition.nameOf(values)) || 'Elemento';
+          const url = await this.storage.upload(`${definition.folder}/${name}/${Date.now()}-${file.name.replace(/[^\w.-]+/g, '-')}`, file);
+          uploaded.push(url);
+          final[field.key] = url;
+        }
       }
-      const data = definition.toData(uploaded ? { ...values, img: uploaded } : values);
+      const data = definition.toData(final);
       if (target.item) {
         await service.update({ ...target.item, ...data } as typeof target.item);
-        if (uploaded) {
-          await this.storage.remove(target.item.img);
-        }
+        await this.removeFiles(definition, target.item, final);
       } else {
         await service.create(data, definition.nameOf(values));
       }
@@ -78,9 +84,7 @@ export class EditorPanelComponent {
       this.editor.changed(target.section);
       this.editor.closeEdit();
     } catch {
-      if (uploaded) {
-        await this.storage.remove(uploaded);
-      }
+      await Promise.all(uploaded.map(url => this.storage.remove(url)));
       this.error.set('No se han podido guardar los cambios. Inténtalo de nuevo.');
     } finally {
       this.saving.set(false);
@@ -97,7 +101,7 @@ export class EditorPanelComponent {
     this.deleting.set(true);
     try {
       await this.injector.get(definition.service).remove(target.item);
-      await this.storage.remove(target.item.img);
+      await this.removeFiles(definition, target.item);
       this.toast.success('Elemento borrado');
       this.editor.changed(target.section);
     } catch {
@@ -106,6 +110,14 @@ export class EditorPanelComponent {
       this.deleting.set(false);
       this.editor.closeDelete();
     }
+  }
+
+  // Borra de Storage los archivos del elemento que ya no se usan (todos, si no se pasan los valores nuevos)
+  private async removeFiles(definition: SectionForm, item: ContentItem, current?: NexFormValues): Promise<void> {
+    const keys = definition.fields.filter(field => field.type === 'file').map(field => field.key);
+    const kept = current ? keys.map(key => fileUrl(current, key)) : [];
+    const old = keys.map(key => fileUrl(definition.toValues(item), key));
+    await Promise.all(old.filter(url => url && !kept.includes(url)).map(url => this.storage.remove(url)));
   }
 
 }

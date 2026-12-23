@@ -2,7 +2,7 @@ import { FieldDefinition } from '@manuacdev/nex-ui';
 import { Education } from '../../../core/models/education.model';
 import { EducationService } from '../../../core/services/education.service';
 import { SectionForm } from '../section-form';
-import { fromRows, imageUrl, text, textOrNull, toImageValue, toRows } from './form-values';
+import { fromRows, fileUrl, text, textOrNull, toFileValue, toRows } from './form-values';
 
 const FIELDS: FieldDefinition[] = [
   { type: 'text', key: 'grado', label: 'Titulación', required: true },
@@ -23,7 +23,7 @@ export const EDUCATION_FORM: SectionForm<Education> = {
     grado: item?.grado ?? '',
     academia: item?.academia ?? '',
     ubicacion: item?.ubicacion ?? '',
-    img: toImageValue(item?.img),
+    img: toFileValue(item?.img),
     fechaInicio: item?.fechaInicio ?? '',
     fechaFin: item?.fechaFin ?? '',
     aptitudes: toRows(item?.aptitudes)
@@ -32,7 +32,7 @@ export const EDUCATION_FORM: SectionForm<Education> = {
     grado: text(values, 'grado'),
     academia: text(values, 'academia'),
     ubicacion: text(values, 'ubicacion'),
-    img: imageUrl(values),
+    img: fileUrl(values),
     fechaInicio: textOrNull(values, 'fechaInicio'),
     fechaFin: textOrNull(values, 'fechaFin'),
     aptitudes: fromRows(values, 'aptitudes')

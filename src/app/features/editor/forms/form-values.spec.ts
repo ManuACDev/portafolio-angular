@@ -1,4 +1,4 @@
-import { fromRows, imageUrl, text, textOrNull, textOrUndefined, toImageValue, toRows } from './form-values';
+import { fromRows, fileUrl, text, textOrNull, textOrUndefined, toFileValue, toRows } from './form-values';
 
 describe('form-values', () => {
   it('text recorta y devuelve vacío si no hay valor', () => {
@@ -22,21 +22,22 @@ describe('form-values', () => {
   });
 });
 
-describe('toImageValue', () => {
+describe('toFileValue', () => {
   it('sin URL no hay archivo', () => {
-    expect(toImageValue(undefined)).toBeNull();
+    expect(toFileValue(undefined)).toBeNull();
   });
 
   it('muestra el nombre del archivo de Storage', () => {
     const url = 'https://firebasestorage.googleapis.com/v0/b/x/o/Tecnologias%2Fandroid.webp?alt=media&token=t';
-    expect(toImageValue(url)).toEqual({ name: 'android.webp', url });
+    expect(toFileValue(url)).toEqual({ name: 'android.webp', url });
   });
 });
 
-describe('imageUrl', () => {
+describe('fileUrl', () => {
   it('lee la URL de texto o del archivo guardado', () => {
-    expect(imageUrl({ img: ' https://x/a.png ' })).toBe('https://x/a.png');
-    expect(imageUrl({ img: { name: 'a.png', url: 'https://x/a.png' } })).toBe('https://x/a.png');
-    expect(imageUrl({ img: null })).toBe('');
+    expect(fileUrl({ img: ' https://x/a.png ' })).toBe('https://x/a.png');
+    expect(fileUrl({ img: { name: 'a.png', url: 'https://x/a.png' } })).toBe('https://x/a.png');
+    expect(fileUrl({ img: null })).toBe('');
+    expect(fileUrl({ video: 'https://x/v.mp4' }, 'video')).toBe('https://x/v.mp4');
   });
 });

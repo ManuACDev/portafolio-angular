@@ -2,7 +2,7 @@ import { FieldDefinition } from '@manuacdev/nex-ui';
 import { Experience } from '../../../core/models/experience.model';
 import { ExperienceService } from '../../../core/services/experience.service';
 import { SectionForm } from '../section-form';
-import { fromRows, imageUrl, text, textOrNull, textOrUndefined, toImageValue, toRows } from './form-values';
+import { fromRows, fileUrl, text, textOrNull, textOrUndefined, toFileValue, toRows } from './form-values';
 
 const FIELDS: FieldDefinition[] = [
   { type: 'text', key: 'empresa', label: 'Empresa', required: true },
@@ -25,7 +25,7 @@ export const EXPERIENCE_FORM: SectionForm<Experience> = {
     empresa: item?.empresa ?? '',
     puesto: item?.puesto ?? '',
     ubicacion: item?.ubicacion ?? '',
-    img: toImageValue(item?.img),
+    img: toFileValue(item?.img),
     fechaInicio: item?.fechaInicio ?? '',
     fechaFin: item?.fechaFin ?? '',
     proyecto: item?.proyecto ?? '',
@@ -36,7 +36,7 @@ export const EXPERIENCE_FORM: SectionForm<Experience> = {
     empresa: text(values, 'empresa'),
     puesto: text(values, 'puesto'),
     ubicacion: text(values, 'ubicacion'),
-    img: imageUrl(values),
+    img: fileUrl(values),
     fechaInicio: textOrNull(values, 'fechaInicio'),
     fechaFin: textOrNull(values, 'fechaFin'),
     proyecto: textOrUndefined(values, 'proyecto'),

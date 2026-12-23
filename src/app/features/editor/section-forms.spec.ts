@@ -72,7 +72,7 @@ describe('formularios de sección', () => {
     it('aplana los tres botones en el formulario', () => {
       const values = PROJECT_FORM.toValues(project);
 
-      expect(values).toMatchObject({ codigoActivo: true, codigoUrl: 'https://git/x', demoActivo: false, demoUrl: '', videoActivo: true, videoUrl: 'https://v/x' });
+      expect(values).toMatchObject({ codigoActivo: true, codigoUrl: 'https://git/x', demoActivo: false, demoUrl: '', videoActivo: true, videoFile: { name: 'https://v/x', url: 'https://v/x' } });
     });
 
     it('al guardar sin cambios devuelve la misma estructura de botones', () => {

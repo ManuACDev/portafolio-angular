@@ -36,17 +36,23 @@ describe('StorageService', () => {
   it('borra por URL', async () => {
     sdk.deleteObject.mockResolvedValue(undefined);
 
-    await service.remove('https://storage/a.png');
+    await service.remove('https://firebasestorage.googleapis.com/v0/b/x/o/a.png');
 
-    expect(sdk.ref).toHaveBeenCalledWith('storage', 'https://storage/a.png');
+    expect(sdk.ref).toHaveBeenCalledWith('storage', 'https://firebasestorage.googleapis.com/v0/b/x/o/a.png');
     expect(sdk.deleteObject).toHaveBeenCalled();
+  });
+
+  it('ignora las URLs que no son de Storage', async () => {
+    await service.remove('https://drive.google.com/file/d/1/view');
+
+    expect(sdk.deleteObject).not.toHaveBeenCalled();
   });
 
   it('si no puede borrar, avisa y no falla', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     sdk.deleteObject.mockRejectedValue(new Error('no existe'));
 
-    await expect(service.remove('https://externa/a.png')).resolves.toBeUndefined();
+    await expect(service.remove('https://firebasestorage.googleapis.com/v0/b/x/o/a.png')).resolves.toBeUndefined();
     expect(warn).toHaveBeenCalled();
   });
 });

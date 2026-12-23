@@ -25,17 +25,17 @@ export function fromRows(values: NexFormValues, key: string): string[] {
   return rows.map(row => text(row, 'texto')).filter(Boolean);
 }
 
-// La imagen guardada se muestra en el campo de archivo con el nombre que tiene en Storage
-export function toImageValue(url: string | undefined): NexStoredFile | null {
+// El archivo guardado se muestra en el campo de archivo con el nombre que tiene en Storage
+export function toFileValue(url: string | null | undefined): NexStoredFile | null {
   if (!url) {
     return null;
   }
-  const path = decodeURIComponent(url.split('?')[0].split('/o/')[1] ?? url);
-  return { name: path.split('/').pop() ?? path, url };
+  const path = url.split('?')[0].split('/o/')[1];
+  return { name: path ? decodeURIComponent(path).split('/').pop() ?? path : url, url };
 }
 
-// URL de la imagen: la subida nueva ya viene como texto; la existente, como archivo guardado
-export function imageUrl(values: NexFormValues): string {
-  const image = values['img'];
-  return typeof image === 'string' ? image.trim() : ((image as NexStoredFile | null)?.url ?? '');
+// URL de un campo de archivo: la subida nueva ya viene como texto; la existente, como archivo guardado
+export function fileUrl(values: NexFormValues, key = 'img'): string {
+  const file = values[key];
+  return typeof file === 'string' ? file.trim() : ((file as NexStoredFile | null)?.url ?? '');
 }
