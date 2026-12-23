@@ -1,5 +1,10 @@
 <app-section sectionId="education" [busy]="education.loading()">
   <app-section-title icon="academic-cap">Formación</app-section-title>
+  @if (session.isAdmin()) {
+    <div class="admin-add">
+      <nex-button typeButton="secondary" size="small" icon="with-icon" iconContent="plus" text="Añadir formación" (nexClicked)="editor.edit('education')" />
+    </div>
+  }
 
   @if (education.loading()) {
     <app-skeleton-list [count]="2" height="260px" />
@@ -9,14 +14,16 @@
   }
 
   @for (item of education.data(); track item.id) {
-    <app-timeline-item
-      [image]="item.img"
-      [imageAlt]="item.academia"
-      [heading]="item.grado"
-      [subheading]="item.academia + ', ' + item.ubicacion"
-      [startDate]="item.fechaInicio" [endDate]="item.fechaFin"
-      highlight="Aptitudes:"
-      [tags]="tagsOf(item.aptitudes)"
-    />
+    <app-editable [name]="item.academia" (edit)="editor.edit('education', item)" (remove)="editor.remove('education', item, item.academia)">
+      <app-timeline-item
+        [image]="item.img"
+        [imageAlt]="item.academia"
+        [heading]="item.grado"
+        [subheading]="item.academia + ', ' + item.ubicacion"
+        [startDate]="item.fechaInicio" [endDate]="item.fechaFin"
+        highlight="Aptitudes:"
+        [tags]="tagsOf(item.aptitudes)"
+      />
+    </app-editable>
   }
 </app-section>

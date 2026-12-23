@@ -1,5 +1,6 @@
 export interface Experience {
   id: number;
+  docId?: string;
   empresa: string;
   img: string
   puesto: string;

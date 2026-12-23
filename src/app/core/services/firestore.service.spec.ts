@@ -48,7 +48,7 @@ describe('FirestoreService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('getCollection devuelve cada documento con su id', async () => {
+  it('getCollection devuelve cada documento con su id y su id de documento', async () => {
     respond([
       { document: makeDocument('Tecnologias', 'a', 'Angular'), readTime: NOW },
       { document: makeDocument('Tecnologias', 'b', 'Firebase'), readTime: NOW },
@@ -57,8 +57,8 @@ describe('FirestoreService', () => {
     const items = await lastValueFrom(service.getCollection<Item>('Tecnologias'));
 
     expect(items).toEqual([
-      { id: 'a', titulo: 'Angular' },
-      { id: 'b', titulo: 'Firebase' },
+      { id: 'a', docId: 'a', titulo: 'Angular' },
+      { id: 'b', docId: 'b', titulo: 'Firebase' },
     ]);
   });
 

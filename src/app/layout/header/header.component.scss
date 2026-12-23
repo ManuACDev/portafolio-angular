@@ -52,6 +52,15 @@ nav {
   gap: 1rem;
 }
 
+.logout {
+  --nex-button-min-height: 0;
+  --nex-button-min-width: 0;
+  --nex-button-padding-block: 2px;
+  --nex-button-padding-inline: 2px;
+  // El icono (24px) es más alto que el texto; el margen evita que agrande la barra
+  margin-block: -6px;
+}
+
 nex-link {
   --nex-color-text-link: #{$color-nav};
   --nex-color-text-link-hover: #{$color-teal};

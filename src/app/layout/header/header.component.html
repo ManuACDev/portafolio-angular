@@ -20,8 +20,8 @@
         }}</nex-link>
       }
       @if (session.isAuthenticated()) {
-        <nex-button class="logout" typeButton="tertiary" size="small" icon="with-icon" iconContent="arrow-right-on-rectangle"
-                    text="Cerrar sesión" (nexClicked)="logout()" />
+        <nex-button class="logout" typeButton="tertiary" icon="only-icon" iconContent="arrow-right-on-rectangle"
+                    ariaLabel="Cerrar sesión" title="Cerrar sesión" (nexClicked)="logout()" />
       }
     </div>
   </nav>

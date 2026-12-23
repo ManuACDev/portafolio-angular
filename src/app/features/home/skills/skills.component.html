@@ -1,5 +1,10 @@
 <app-section sectionId="skills" [busy]="skills.loading()">
   <app-section-title icon="light-bulb">Tecnologías</app-section-title>
+  @if (session.isAdmin()) {
+    <div class="admin-add">
+      <nex-button typeButton="secondary" size="small" icon="with-icon" iconContent="plus" text="Añadir tecnología" (nexClicked)="editor.edit('skills')" />
+    </div>
+  }
   @if (skills.failed()) {
     <nex-banner
       status="error"
@@ -16,7 +21,9 @@
       }
     }
     @for (skill of skills.data(); track skill.id) {
-      <app-skill-card [image]="skill.img" [title]="skill.titulo" />
+      <app-editable inline [name]="skill.titulo" (edit)="editor.edit('skills', skill)" (remove)="editor.remove('skills', skill, skill.titulo)">
+        <app-skill-card [image]="skill.img" [title]="skill.titulo" />
+      </app-editable>
     }
   </div>
 </app-section>

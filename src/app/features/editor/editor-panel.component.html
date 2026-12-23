@@ -1,0 +1,25 @@
+<nex-side-container [open]="editor.editing() !== null" [title]="title()" (openChange)="onEditOpenChange($event)">
+  @if (view(); as view) {
+    <nex-form
+      [fields]="view.definition.fields"
+      [initialValues]="view.values"
+      submitText="Guardar"
+      cancelText="Cancelar"
+      [submitLoading]="saving()"
+      [status]="error() ? 'error' : 'default'"
+      [statusMessage]="error()"
+      (submitted)="save($event)"
+      (cancelled)="editor.closeEdit()"
+    />
+  }
+</nex-side-container>
+
+<nex-modal [open]="editor.deleting() !== null" [title]="deleteTitle()" (closed)="editor.closeDelete()">
+  <div nexModalBody>
+    <nex-text tag="p">¿Borrar «{{ editor.deleting()?.name }}»? Esta acción no se puede deshacer.</nex-text>
+  </div>
+  <div nexModalFooter class="delete-actions">
+    <nex-button typeButton="tertiary" text="Cancelar" [disabled]="deleting()" (nexClicked)="editor.closeDelete()" />
+    <nex-button typeButton="danger" text="Borrar" [loading]="deleting()" (nexClicked)="confirmDelete()" />
+  </div>
+</nex-modal>

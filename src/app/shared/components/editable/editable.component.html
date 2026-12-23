@@ -1,0 +1,9 @@
+<ng-content />
+@if (session.isAdmin()) {
+  <div class="actions">
+    <nex-button typeButton="tertiary" size="small" icon="only-icon" iconContent="pencil"
+                [ariaLabel]="'Editar ' + name()" (nexClicked)="edit.emit()" />
+    <nex-button typeButton="tertiary" size="small" icon="only-icon" iconContent="trash"
+                [ariaLabel]="'Borrar ' + name()" (nexClicked)="remove.emit()" />
+  </div>
+}

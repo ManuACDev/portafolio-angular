@@ -1,5 +1,10 @@
 <app-section sectionId="projects" [busy]="projects.loading()">
   <app-section-title icon="code-bracket">Proyectos</app-section-title>
+  @if (session.isAdmin()) {
+    <div class="admin-add">
+      <nex-button typeButton="secondary" size="small" icon="with-icon" iconContent="plus" text="Añadir proyecto" (nexClicked)="editor.edit('projects')" />
+    </div>
+  }
 
   @if (projects.loading()) {
     <app-skeleton-list [count]="3" height="180px" />
@@ -9,6 +14,8 @@
   }
 
   @for (project of projects.data(); track project.id) {
-    <app-project-card [project]="project" />
+    <app-editable [name]="project.nombre" (edit)="editor.edit('projects', project)" (remove)="editor.remove('projects', project, project.nombre)">
+      <app-project-card [project]="project" />
+    </app-editable>
   }
 </app-section>

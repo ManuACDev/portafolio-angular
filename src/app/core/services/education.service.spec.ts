@@ -21,13 +21,13 @@ describe('EducationService', () => {
   });
 
   it('getEducation: pide la colección Formaciones y la ordena por id', async () => {
-    const items = [{ id: 2 }, { id: 3 }, { id: 1 }] as Education[];
+    const items = [{ id: '2' }, { id: '10' }, { id: '1' }] as unknown as Education[];
     firestore.getCollection.mockReturnValue(of(items));
 
     const result = await lastValueFrom(service.getEducation());
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Formaciones');
-    expect(result.map((item) => item.id)).toEqual([3, 2, 1]);
-    expect(items.map((item) => item.id)).toEqual([2, 3, 1]);
+    expect(result.map((item) => item.id)).toEqual(['10', '2', '1']);
+    expect(items.map((item) => item.id)).toEqual(['2', '10', '1']);
   });
 });

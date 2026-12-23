@@ -2,4 +2,7 @@
 <main>
   <router-outlet />
 </main>
+@defer (when session.isAdmin()) {
+  <app-editor-panel />
+}
 <nex-toast-container position="top-right" />

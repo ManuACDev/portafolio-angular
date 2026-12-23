@@ -13,7 +13,7 @@ describe('ProjectCardComponent', () => {
   };
 
   const base: Project = {
-    id: 1,
+    id: '1',
     nombre: 'Proyecto',
     img: 'a.png',
     descripcion: 'Descripción',

@@ -15,3 +15,10 @@ html, body {
 body {
   font-family: $font-body;
 }
+
+/* Botón de añadir de cada sección; solo se pinta con sesión de administrador */
+.admin-add {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
