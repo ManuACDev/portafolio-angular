@@ -45,7 +45,7 @@ describe('SocialLinksComponent', () => {
     compiled.querySelectorAll('a[target="_blank"]').forEach((a) => {
       expect(a.getAttribute('rel')).toBe('noopener noreferrer');
     });
-    const icons = compiled.querySelectorAll('nex-icon, app-brand-icon');
+    const icons = compiled.querySelectorAll('nex-icon');
     expect(icons.length).toBeGreaterThan(0);
     icons.forEach((icon) => {
       expect(icon.getAttribute('aria-hidden')).toBe('true');

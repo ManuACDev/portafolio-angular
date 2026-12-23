@@ -10,6 +10,7 @@
       icon="only-icon"
       [iconContent]="isMenuOpen() ? 'x-mark' : 'bars-3'"
       [ariaLabel]="isMenuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+      [ariaExpanded]="isMenuOpen()"
       (nexClicked)="toggleMenu()"
     />
     <div class="nav-links" id="nav-links">
