@@ -15,9 +15,13 @@
     />
     <div class="nav-links" id="nav-links">
       @for (section of sections; track section.id) {
-        <nex-link [href]="'#' + section.id" (click)="closeMenu()">{{
+        <nex-link [href]="'/#' + section.id" (click)="closeMenu()">{{
           section.title
         }}</nex-link>
+      }
+      @if (session.isAuthenticated()) {
+        <nex-button class="logout" typeButton="tertiary" size="small" icon="with-icon" iconContent="arrow-right-on-rectangle"
+                    text="Cerrar sesión" (nexClicked)="logout()" />
       }
     </div>
   </nav>

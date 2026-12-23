@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Button, Link } from '@manuacdev/nex-ui';
+import { SessionService } from '../../core/services/session.service';
 
 export interface NavSection {
   id: string;
@@ -18,6 +19,8 @@ export interface NavSection {
   }
 })
 export class HeaderComponent {
+
+  protected readonly session = inject(SessionService);
 
   readonly sections: readonly NavSection[] = [
     { id: 'about', title: 'Sobre Mí' },
@@ -46,6 +49,11 @@ export class HeaderComponent {
   // El scroll suave lo hace styles.scss (scroll-behavior)
   closeMenu(): void {
     this.isMenuOpen.set(false);
+  }
+
+  async logout(): Promise<void> {
+    this.closeMenu();
+    await this.session.logout();
   }
 
 }

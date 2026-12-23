@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { SessionService } from '../../core/services/session.service';
 import { HeaderComponent } from './header.component';
 
 describe('HeaderComponent', () => {
@@ -25,12 +26,12 @@ describe('HeaderComponent', () => {
       (fixture.nativeElement as HTMLElement).querySelectorAll('.nav-links a'),
     ).map((a) => a.getAttribute('href'));
     expect(links).toEqual([
-      '#about',
-      '#skills',
-      '#experience',
-      '#projects',
-      '#education',
-      '#contact',
+      '/#about',
+      '/#skills',
+      '/#experience',
+      '/#projects',
+      '/#education',
+      '/#contact',
     ]);
   });
 
@@ -84,5 +85,24 @@ describe('HeaderComponent', () => {
     component.onWindowScroll();
     fixture.detectChanges();
     expect(component.isScrolled()).toBe(window.scrollY > 50);
+  });
+
+  describe('sesión', () => {
+    it('sin sesión no muestra el botón de cerrar sesión', () => {
+      expect((fixture.nativeElement as HTMLElement).querySelector('.logout')).toBeNull();
+    });
+
+    it('con sesión lo muestra y al pulsarlo cierra la sesión', async () => {
+      const session = TestBed.inject(SessionService);
+      const logout = vi.spyOn(session, 'logout').mockResolvedValue();
+      session.user.set({ uid: 'u1', email: 'yo@correo.com', perfil: 'admin' });
+      fixture.detectChanges();
+
+      const button = (fixture.nativeElement as HTMLElement).querySelector('.logout button') as HTMLButtonElement;
+      expect(button).not.toBeNull();
+      button.click();
+
+      expect(logout).toHaveBeenCalled();
+    });
   });
 });

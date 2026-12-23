@@ -1,0 +1,13 @@
+<section class="login">
+  <nex-card>
+    <nex-text tag="h1" size="title" [strong]="true" class="login-title">Iniciar sesión</nex-text>
+    <nex-form
+      [fields]="fields"
+      submitText="Entrar"
+      [submitLoading]="loading()"
+      [status]="error() ? 'error' : 'default'"
+      [statusMessage]="error()"
+      (submitted)="submit($event)"
+    />
+  </nex-card>
+</section>

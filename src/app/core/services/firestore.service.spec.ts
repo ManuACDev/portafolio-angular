@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { deleteApp, FirebaseApp, initializeApp } from '@angular/fire/app';
-import { Firestore, getFirestore } from '@angular/fire/firestore/lite';
 import { lastValueFrom } from 'rxjs';
 import type { MockInstance } from 'vitest';
 
@@ -36,7 +35,7 @@ describe('FirestoreService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: FirestoreService, useClass: FirestoreService },
-        { provide: Firestore, useFactory: () => getFirestore(app) },
+        { provide: FirebaseApp, useValue: app },
       ],
     });
     service = TestBed.inject(FirestoreService);
