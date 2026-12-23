@@ -13,6 +13,7 @@ module.exports = tseslint.config(
       'node_modules/',
       'functions/',
       'firestore-tests/',
+      'scripts/',
       'public/',
     ],
   },

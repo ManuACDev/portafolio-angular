@@ -1,13 +1,16 @@
 <section class="login">
   <nex-card>
     <nex-text tag="h1" size="title" [strong]="true" class="login-title">Iniciar sesión</nex-text>
-    <nex-form
-      [fields]="fields"
-      submitText="Entrar"
-      [submitLoading]="loading()"
-      [status]="error() ? 'error' : 'default'"
-      [statusMessage]="error()"
-      (submitted)="submit($event)"
-    />
+    <form class="login-form" (submit)="$event.preventDefault(); submit()">
+      <nex-input label="Correo electrónico" type="email" autocomplete="email" [required]="true"
+                 [(value)]="email" [status]="emailStatus()" errorMessage="El correo es obligatorio." />
+      <nex-input label="Contraseña" type="password" autocomplete="current-password" [required]="true"
+                 [passwordToggle]="true" [(value)]="password" [status]="passwordStatus()"
+                 errorMessage="La contraseña es obligatoria." />
+      @if (error()) {
+        <nex-banner status="error" [message]="error()" />
+      }
+      <nex-button class="login-submit" nativeType="submit" text="Entrar" [loading]="loading()" />
+    </form>
   </nex-card>
 </section>

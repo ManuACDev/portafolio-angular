@@ -23,15 +23,39 @@ describe('LoginComponent', () => {
     fixture.detectChanges();
   });
 
+  const fill = (email: string, password: string) => {
+    component.email.set(email);
+    component.password.set(password);
+  };
+
   it('muestra el formulario con correo y contraseña', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('input[type="email"]')).not.toBeNull();
     expect(el.querySelector('input[type="password"]')).not.toBeNull();
   });
 
+  it('la contraseña tiene un botón para verla u ocultarla', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const toggle = el.querySelector('nex-input[type="password"] button') as HTMLButtonElement;
+    expect(toggle).not.toBeNull();
+
+    toggle.click();
+    fixture.detectChanges();
+    expect(el.querySelector('nex-input input[type="text"][autocomplete="current-password"]')).not.toBeNull();
+  });
+
+  it('con campos vacíos no llama a la sesión y marca los errores', async () => {
+    await component.submit();
+
+    expect(session.login).not.toHaveBeenCalled();
+    expect(component.emailStatus()).toBe('error');
+    expect(component.passwordStatus()).toBe('error');
+  });
+
   it('inicia sesión y vuelve al inicio', async () => {
     session.login.mockResolvedValue();
-    await component.submit({ email: 'yo@correo.com', password: 'secreta' });
+    fill('yo@correo.com', 'secreta');
+    await component.submit();
 
     expect(session.login).toHaveBeenCalledWith('yo@correo.com', 'secreta');
     expect(navigate).toHaveBeenCalledWith('/');
@@ -41,7 +65,8 @@ describe('LoginComponent', () => {
 
   it('avisa si las credenciales son incorrectas y no navega', async () => {
     session.login.mockRejectedValue({ code: 'auth/invalid-credential' });
-    await component.submit({ email: 'yo@correo.com', password: 'mala' });
+    fill('yo@correo.com', 'mala');
+    await component.submit();
 
     expect(component.error()).toBe('Las credenciales son incorrectas.');
     expect(navigate).not.toHaveBeenCalled();
@@ -49,7 +74,8 @@ describe('LoginComponent', () => {
 
   it('usa un mensaje genérico ante cualquier otro error', async () => {
     session.login.mockRejectedValue(new Error('red'));
-    await component.submit({ email: 'a@b.c', password: 'x' });
+    fill('a@b.c', 'x');
+    await component.submit();
 
     expect(component.error()).toBe('No se ha podido iniciar sesión.');
   });

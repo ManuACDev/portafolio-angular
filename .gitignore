@@ -52,3 +52,7 @@ firebase-debug.*.log
 *-sa-key*.json
 .env
 .env.*
+
+# Claves de servicio de Firebase (nunca al repositorio)
+service-account*.json
+*-firebase-adminsdk-*.json

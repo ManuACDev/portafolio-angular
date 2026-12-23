@@ -1,8 +1,13 @@
 rules_version = '2';
 
-// Solo lectura pública de lo que usa la web; el contenido se edita desde la consola.
+// Lectura pública de lo que usa la web; solo el administrador (custom claim `admin`) edita
+// tecnologías, experiencias, proyectos y formación. `Usuario` se edita desde la consola.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.get('admin', false) == true;
+    }
 
     match /Usuario/{id} {
       allow read;
@@ -10,18 +15,22 @@ service cloud.firestore {
 
     match /Tecnologias/{id} {
       allow read;
+      allow write: if isAdmin();
     }
 
     match /Experiencias/{id} {
       allow read;
+      allow write: if isAdmin();
     }
 
     match /Proyectos/{id} {
       allow read;
+      allow write: if isAdmin();
     }
 
     match /Formaciones/{id} {
       allow read;
+      allow write: if isAdmin();
     }
   }
 }

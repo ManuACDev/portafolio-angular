@@ -1,18 +1,13 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Card, FieldDefinition, Form, NexFormValues, Text } from '@manuacdev/nex-ui';
+import { Banner, Button, Card, Input, Text } from '@manuacdev/nex-ui';
 import { SessionService } from '../../core/services/session.service';
-
-const FIELDS: FieldDefinition[] = [
-  { type: 'text', key: 'email', label: 'Correo electrónico', inputType: 'email', required: true },
-  { type: 'text', key: 'password', label: 'Contraseña', inputType: 'password', required: true }
-];
 
 const INVALID_CREDENTIALS = ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'];
 
 @Component({
   selector: 'app-login',
-  imports: [Card, Form, Text],
+  imports: [Banner, Button, Card, Input, Text],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -22,15 +17,25 @@ export class LoginComponent {
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
 
-  readonly fields = FIELDS;
+  readonly email = signal('');
+  readonly password = signal('');
   readonly loading = signal(false);
   readonly error = signal('');
+  readonly submitted = signal(false);
 
-  async submit(values: NexFormValues): Promise<void> {
-    this.loading.set(true);
+  readonly emailStatus = computed(() => this.submitted() && !this.email().trim() ? 'error' : 'default');
+  readonly passwordStatus = computed(() => this.submitted() && !this.password() ? 'error' : 'default');
+
+  async submit(): Promise<void> {
+    this.submitted.set(true);
     this.error.set('');
+    if (!this.email().trim() || !this.password()) {
+      return;
+    }
+
+    this.loading.set(true);
     try {
-      await this.session.login(String(values['email']), String(values['password']));
+      await this.session.login(this.email().trim(), this.password());
       await this.router.navigateByUrl('/');
     } catch (error) {
       this.error.set(this.messageFor(error));
