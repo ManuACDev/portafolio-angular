@@ -13,9 +13,13 @@
     <nex-banner status="error" message="No se han podido cargar los proyectos." />
   }
 
-  @for (project of projects.data(); track project.id) {
+  @for (project of visible(); track project.id) {
     <app-editable [name]="project.nombre" (edit)="editor.edit('projects', project)" (remove)="editor.remove('projects', project, project.nombre)">
       <app-project-card [project]="project" />
     </app-editable>
+  }
+
+  @if (projects.data().length > pageSizes[0]) {
+    <nex-paginator [offset]="start()" [limit]="limit()" [total]="projects.data().length" [pageSizes]="pageSizes" (pageChange)="changePage($event)" />
   }
 </app-section>
