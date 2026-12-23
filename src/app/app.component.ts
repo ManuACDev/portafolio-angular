@@ -1,14 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ToastContainer } from '@manuacdev/nex-ui';
 import { RouterOutlet } from '@angular/router';
+import { SessionService } from './core/services/session.service';
+import { EditorPanelComponent } from './features/editor/editor-panel.component';
 import { HeaderComponent } from './layout/header/header.component';
-import { HomeComponent } from './features/home/home.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  imports: [RouterOutlet, ToastContainer, HeaderComponent, HomeComponent],
+  imports: [RouterOutlet, ToastContainer, HeaderComponent, EditorPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class AppComponent {}
+export class AppComponent {
+
+  protected readonly session = inject(SessionService);
+
+}

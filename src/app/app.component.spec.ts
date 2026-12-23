@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { EMPTY, of } from 'rxjs';
 import { AppComponent } from './app.component';
 import { FirestoreService } from './core/services/firestore.service';
+import { routes } from './app.routes';
 import { createSpyObj } from './testing/test-doubles';
 
 describe('AppComponent', () => {
@@ -16,7 +17,7 @@ describe('AppComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideRouter([]), { provide: FirestoreService, useValue: firestore }],
+      providers: [provideRouter(routes), { provide: FirestoreService, useValue: firestore }],
     }).compileComponents();
   });
 
@@ -25,8 +26,9 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renderiza todas las sections del portafolio', () => {
+  it('renderiza todas las sections del portafolio', async () => {
     const fixture = TestBed.createComponent(AppComponent);
+    await TestBed.inject(Router).navigateByUrl('/');
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     const sections = [

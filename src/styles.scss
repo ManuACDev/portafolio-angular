@@ -8,10 +8,18 @@ html, body {
   padding: 0;
   scroll-behavior: smooth;
   box-sizing: border-box; /* Incluye el padding y el borde en el ancho total */
-  overflow-x: hidden; /* Evita el desplazamiento horizontal */
   background-color: #f5f5f5;
 }
 
 body {
   font-family: $font-body;
+  /* Evita el desplazamiento horizontal; solo en body, para que el bloqueo de scroll de nex-ui llegue al viewport */
+  overflow-x: hidden;
+}
+
+/* Botón de añadir de cada sección; solo se pinta con sesión de administrador */
+.admin-add {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
 }

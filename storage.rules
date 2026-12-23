@@ -1,12 +1,32 @@
 rules_version = '2';
 
-// Craft rules based on data in your Firestore database
-// allow write: if firestore.get(
-//    /databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin;
+// Imágenes de tecnologías, experiencias, proyectos y formación: lectura pública;
+// solo el administrador (custom claim `admin`) sube o borra: imágenes de hasta 5 MB y,
+// en Proyectos, también vídeos de hasta 100 MB.
 service firebase.storage {
   match /b/{bucket}/o {
-    match /{allPaths=**} {
-      allow read, write: if false;
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.get('admin', false) == true;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*')
+        && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    function isVideo() {
+      return request.resource.contentType.matches('video/.*')
+        && request.resource.size < 100 * 1024 * 1024;
+    }
+
+    match /{folder}/{allPaths=**} {
+      allow read: if folder in ['Tecnologias', 'Experiencias', 'Proyectos', 'Formaciones'];
+      allow create, update: if isAdmin()
+        && folder in ['Tecnologias', 'Experiencias', 'Proyectos', 'Formaciones']
+        && (isImage() || (folder == 'Proyectos' && isVideo()));
+      allow delete: if isAdmin()
+        && folder in ['Tecnologias', 'Experiencias', 'Proyectos', 'Formaciones'];
     }
   }
 }

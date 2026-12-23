@@ -13,7 +13,7 @@ describe('ProjectsComponent', () => {
 
   const data = (): Project[] => [
     {
-      id: 1,
+      id: '1',
       nombre: 'Proyecto antiguo',
       img: 'a.png',
       descripcion: 'Primer proyecto',
@@ -22,7 +22,7 @@ describe('ProjectsComponent', () => {
       botonCodigo: { activo: true, url: 'https://example.com/codigo-1' },
     },
     {
-      id: 2,
+      id: '2',
       nombre: 'Proyecto reciente',
       img: 'b.png',
       descripcion: 'Segundo proyecto',
@@ -60,7 +60,7 @@ describe('ProjectsComponent', () => {
     render(of(data()));
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Proyectos');
-    expect(fixture.componentInstance.projects.data().map((item) => item.id)).toEqual([2, 1]);
+    expect(fixture.componentInstance.projects.data().map((item) => item.id)).toEqual(['2', '1']);
   });
 
   it('renderiza un elemento por cada registro, en orden', () => {

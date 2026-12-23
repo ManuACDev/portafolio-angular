@@ -1,5 +1,6 @@
 export interface Project {
-  id: number;
+  id: string;
+  docId?: string;
   nombre: string;
   img: string;
   descripcion: string;

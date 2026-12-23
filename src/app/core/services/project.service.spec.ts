@@ -21,13 +21,13 @@ describe('ProjectService', () => {
   });
 
   it('getProjects: pide la colección Proyectos y la ordena por id', async () => {
-    const items = [{ id: 2 }, { id: 3 }, { id: 1 }] as Project[];
+    const items = [{ id: '2' }, { id: '10' }, { id: '1' }] as unknown as Project[];
     firestore.getCollection.mockReturnValue(of(items));
 
     const result = await lastValueFrom(service.getProjects());
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Proyectos');
-    expect(result.map((item) => item.id)).toEqual([3, 2, 1]);
-    expect(items.map((item) => item.id)).toEqual([2, 3, 1]);
+    expect(result.map((item) => item.id)).toEqual(['10', '2', '1']);
+    expect(items.map((item) => item.id)).toEqual(['2', '10', '1']);
   });
 });

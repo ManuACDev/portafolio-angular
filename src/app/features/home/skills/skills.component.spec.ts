@@ -6,6 +6,7 @@ import { createSpyObj } from '../../../testing/test-doubles';
 import { SkillsComponent } from './skills.component';
 import { FirestoreService } from '../../../core/services/firestore.service';
 import { Skill } from '../../../core/models/skill.model';
+import { EditorService } from '../../../core/services/editor.service';
 
 describe('SkillsComponent', () => {
   let fixture: ComponentFixture<SkillsComponent>;
@@ -66,5 +67,15 @@ describe('SkillsComponent', () => {
     expect(fixture.componentInstance.skills.data()).toEqual([]);
     expect(consoleError).toHaveBeenCalledWith('Error al obtener las tecnologías: ', error);
     expect((fixture.nativeElement as HTMLElement).querySelector('nex-banner')).not.toBeNull();
+  });
+
+  it('vuelve a pedir las tecnologías cuando el editor avisa de un cambio', () => {
+    render(of(data()));
+    expect(firestore.getCollection).toHaveBeenCalledTimes(1);
+
+    TestBed.inject(EditorService).changed('skills');
+    fixture.detectChanges();
+
+    expect(firestore.getCollection).toHaveBeenCalledTimes(2);
   });
 });

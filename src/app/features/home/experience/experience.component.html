@@ -1,5 +1,10 @@
 <app-section sectionId="experience" [busy]="experiences.loading()">
   <app-section-title icon="briefcase">Experiencias</app-section-title>
+  @if (session.isAdmin()) {
+    <div class="admin-add">
+      <nex-button typeButton="secondary" size="small" icon="with-icon" iconContent="plus" text="Añadir experiencia" (nexClicked)="editor.edit('experience')" />
+    </div>
+  }
 
   @if (experiences.loading()) {
     <app-skeleton-list [count]="2" height="300px" />
@@ -9,15 +14,17 @@
   }
 
   @for (experience of experiences.data(); track experience.id) {
-    <app-timeline-item
-      [image]="experience.img"
-      [imageAlt]="experience.empresa"
-      [heading]="experience.puesto"
-      [subheading]="experience.empresa + ', ' + experience.ubicacion"
-      [startDate]="experience.fechaInicio" [endDate]="experience.fechaFin"
-      [highlight]="experience.proyecto"
-      [description]="experience.descripcion"
-      [items]="experience.responsabilidades"
-    />
+    <app-editable [name]="experience.empresa" (edit)="editor.edit('experience', experience)" (remove)="editor.remove('experience', experience, experience.empresa)">
+      <app-timeline-item
+        [image]="experience.img"
+        [imageAlt]="experience.empresa"
+        [heading]="experience.puesto"
+        [subheading]="experience.empresa + ', ' + experience.ubicacion"
+        [startDate]="experience.fechaInicio" [endDate]="experience.fechaFin"
+        [highlight]="experience.proyecto"
+        [description]="experience.descripcion"
+        [items]="experience.responsabilidades"
+      />
+    </app-editable>
   }
 </app-section>

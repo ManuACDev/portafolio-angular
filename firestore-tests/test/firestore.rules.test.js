@@ -38,7 +38,10 @@ describe('Reglas de Firestore', () => {
     await assertFails(getDocs(collection(anonymous(), 'Otra')));
   });
 
-  for (const who of ['anónimo', 'usuario con sesión', 'usuario con claim admin']) {
+  const EDITABLE = ['Tecnologias', 'Experiencias', 'Proyectos', 'Formaciones'];
+  const READ_ONLY = ['Usuario', 'Otra'];
+
+  for (const who of ['anónimo', 'usuario con sesión']) {
     it(`no puede escribir: ${who}`, async () => {
       const db = contexts(env)[who].firestore();
       for (const name of [...PUBLIC, 'Otra']) {
@@ -48,4 +51,27 @@ describe('Reglas de Firestore', () => {
       }
     });
   }
+
+  it('el administrador puede crear, editar y borrar tecnologías, experiencias, proyectos y formación', async () => {
+    const db = contexts(env)['usuario con claim admin'].firestore();
+    for (const name of EDITABLE) {
+      await assertSucceeds(setDoc(doc(db, name, 'nuevo'), { id: 2 }));
+      await assertSucceeds(updateDoc(doc(db, name, 'uno'), { id: 3 }));
+      await assertSucceeds(deleteDoc(doc(db, name, 'uno')));
+    }
+  });
+
+  it('el administrador no puede escribir en Usuario ni en otras colecciones', async () => {
+    const db = contexts(env)['usuario con claim admin'].firestore();
+    for (const name of READ_ONLY) {
+      await assertFails(setDoc(doc(db, name, 'nuevo'), { id: 2 }));
+      await assertFails(updateDoc(doc(db, name, 'uno'), { id: 2 }));
+      await assertFails(deleteDoc(doc(db, name, 'uno')));
+    }
+  });
+
+  it('un claim admin falso (distinto de true) no da permisos', async () => {
+    const db = env.authenticatedContext('x', { admin: 'true' }).firestore();
+    await assertFails(setDoc(doc(db, 'Proyectos', 'nuevo'), { id: 2 }));
+  });
 });

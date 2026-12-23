@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { deleteApp, FirebaseApp, initializeApp } from '@angular/fire/app';
-import { Firestore, getFirestore } from '@angular/fire/firestore/lite';
 import { lastValueFrom } from 'rxjs';
 import type { MockInstance } from 'vitest';
 
@@ -36,7 +35,7 @@ describe('FirestoreService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: FirestoreService, useClass: FirestoreService },
-        { provide: Firestore, useFactory: () => getFirestore(app) },
+        { provide: FirebaseApp, useValue: app },
       ],
     });
     service = TestBed.inject(FirestoreService);
@@ -49,7 +48,7 @@ describe('FirestoreService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('getCollection devuelve cada documento con su id', async () => {
+  it('getCollection devuelve cada documento con su id y su id de documento', async () => {
     respond([
       { document: makeDocument('Tecnologias', 'a', 'Angular'), readTime: NOW },
       { document: makeDocument('Tecnologias', 'b', 'Firebase'), readTime: NOW },
@@ -58,8 +57,8 @@ describe('FirestoreService', () => {
     const items = await lastValueFrom(service.getCollection<Item>('Tecnologias'));
 
     expect(items).toEqual([
-      { id: 'a', titulo: 'Angular' },
-      { id: 'b', titulo: 'Firebase' },
+      { id: 'a', docId: 'a', titulo: 'Angular' },
+      { id: 'b', docId: 'b', titulo: 'Firebase' },
     ]);
   });
 

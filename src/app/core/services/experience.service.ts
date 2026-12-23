@@ -1,23 +1,18 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 import { Experience } from '../models/experience.model';
-import { FirestoreService } from './firestore.service';
+import { ContentService } from './content.service';
 
 // Documentos de la colección "Experiencias"
 @Injectable({
   providedIn: 'root'
 })
-export class ExperienceService {
+export class ExperienceService extends ContentService<Experience> {
 
-  private static readonly COLLECTION = 'Experiencias';
-
-  private readonly firestoreService = inject(FirestoreService);
+  protected readonly collection = 'Experiencias';
 
   getExperiences(): Observable<Experience[]> {
-    return this.firestoreService.getCollection<Experience>(ExperienceService.COLLECTION).pipe(
-      map(items => [...items].sort((a, b) => b.id - a.id))
-    );
+    return this.list();
   }
 
 }

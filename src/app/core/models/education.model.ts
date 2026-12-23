@@ -1,5 +1,6 @@
 export interface Education {
-  id: number;
+  id: string;
+  docId?: string;
   academia: string;
   img: string
   grado: string;

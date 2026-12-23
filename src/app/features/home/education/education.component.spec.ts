@@ -13,7 +13,7 @@ describe('EducationComponent', () => {
 
   const data = (): Education[] => [
     {
-      id: 1,
+      id: '1',
       academia: 'Instituto A',
       img: 'a.png',
       grado: 'Grado Medio',
@@ -23,7 +23,7 @@ describe('EducationComponent', () => {
       aptitudes: ['Redes'],
     },
     {
-      id: 2,
+      id: '2',
       academia: 'Instituto B',
       img: 'b.png',
       grado: 'Grado Superior',
@@ -62,7 +62,7 @@ describe('EducationComponent', () => {
     render(of(data()));
 
     expect(firestore.getCollection).toHaveBeenCalledWith('Formaciones');
-    expect(fixture.componentInstance.education.data().map((item) => item.id)).toEqual([2, 1]);
+    expect(fixture.componentInstance.education.data().map((item) => item.id)).toEqual(['2', '1']);
   });
 
   it('renderiza un elemento por cada registro, en orden', () => {
