@@ -11,9 +11,9 @@
     <img [src]="contact.avatar" alt="Avatar de Manuel" class="avatar">
     <nex-text tag="h1" class="hero-title" [strong]="true">Hola, soy Manuel</nex-text>
     <nex-text tag="p" size="large" class="hero-text">
-      Desarrollador de Software. <span class="highlight">Desarrollador Full Stack y Móvil.</span>
+      Desarrollador de Software. <span class="highlight">Desarrollador Front End y Full Stack.</span>
       <span class="location"> De {{ contact.localizacion.ciudad }}, {{ contact.localizacion.comunidad }}.</span>
-      Apasionado por la programación móvil.
+      Apasionado por Angular y por construir productos de principio a fin.
     </nex-text>
     <app-social-links [contact]="contact" variant="about" />
   }
@@ -30,7 +30,9 @@
   @if (about.data(); as about) {
     <div class="detail-content">
       <div class="detail-text">
-        <nex-text tag="p" class="detail-paragraph">{{ about.desc }}</nex-text>
+        @for (paragraph of paragraphs(); track $index) {
+          <nex-text tag="p" class="detail-paragraph" [class.lead]="$first">{{ paragraph }}</nex-text>
+        }
       </div>
       <div class="detail-image">
         <img [src]="about.img" alt="Fotografía profesional de Manuel" class="image-right" width="225" height="225">

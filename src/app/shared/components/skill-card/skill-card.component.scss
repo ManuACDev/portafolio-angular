@@ -1,30 +1,60 @@
 @use 'variables' as *;
 
 :host {
-  display: block;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  background-color: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+:host(:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
 img {
-  max-width: 100px;
-  height: auto;
-  margin-bottom: 10px;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .title {
   --nex-font-family: #{$font-body};
   --nex-color-text-primary: #{$color-text};
-  --nex-font-size-body: 1.2em;
-  --nex-line-height-body: normal;
-  margin: 0 0 10px;
+  --nex-font-size-body: 1.05rem;
+  --nex-line-height-body: 1.2;
+  margin: 0;
+  font-weight: 500;
 }
 
 @media (max-width: 576px) {
+  :host {
+    gap: 0.625rem;
+    padding: 0.625rem 0.75rem;
+  }
+
   img {
-    max-width: 80px;
+    width: 32px;
+    height: 32px;
   }
 
   .title {
-    --nex-font-size-body: 1em;
+    --nex-font-size-body: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+
+  :host(:hover) {
+    transform: none;
   }
 }

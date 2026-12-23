@@ -58,6 +58,36 @@ describe('SkillsComponent', () => {
     expect(texts).toEqual(['Angular', 'TypeScript', 'Firebase']);
   });
 
+  describe('con más tecnologías que una página', () => {
+    const many = (): Skill[] =>
+      Array.from({ length: 11 }, (_, i) => ({ id: i + 1, titulo: `Tecnología ${i + 1}`, img: 'logo.png' }));
+    const names = (el: HTMLElement) => Array.from(el.querySelectorAll('app-skill-card p')).map((n) => n.textContent?.trim());
+
+    it('enseña las 9 primeras con paginador', () => {
+      const compiled = render(of(many()));
+
+      expect(names(compiled)).toHaveLength(9);
+      expect(names(compiled)[0]).toBe('Tecnología 1');
+      expect(compiled.querySelector('nex-paginator')).not.toBeNull();
+    });
+
+    it('la segunda página enseña el resto', () => {
+      const compiled = render(of(many()));
+      const component = fixture.componentInstance as unknown as { changePage(c: { offset: number; limit: number; page: number }): void };
+      compiled.scrollIntoView = vi.fn();
+
+      component.changePage({ offset: 9, limit: 9, page: 2 });
+      fixture.detectChanges();
+
+      expect(names(compiled)).toEqual(['Tecnología 10', 'Tecnología 11']);
+      expect(compiled.scrollIntoView).toHaveBeenCalled();
+    });
+
+    it('sin más de una página no pinta el paginador', () => {
+      expect(render(of(data())).querySelector('nex-paginator')).toBeNull();
+    });
+  });
+
   it('si Firestore falla, registra el error y deja la lista vacía', () => {
     const error = new Error('sin conexión');
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
