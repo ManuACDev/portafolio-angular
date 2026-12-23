@@ -72,6 +72,35 @@ describe('ProjectsComponent', () => {
     expect(texts).toEqual(['Proyecto reciente', 'Proyecto antiguo']);
   });
 
+  describe('con más proyectos que una página', () => {
+    const many = (): Project[] =>
+      Array.from({ length: 8 }, (_, i) => ({ ...data()[0], id: String(i + 1), nombre: `Proyecto ${i + 1}` }));
+    const names = (el: HTMLElement) => Array.from(el.querySelectorAll('app-project-card h3')).map((n) => n.textContent?.trim());
+
+    it('enseña los 6 primeros con paginador', () => {
+      const compiled = render(of(many()));
+
+      expect(names(compiled)).toEqual(['Proyecto 8', 'Proyecto 7', 'Proyecto 6', 'Proyecto 5', 'Proyecto 4', 'Proyecto 3']);
+      expect(compiled.querySelector('nex-paginator')).not.toBeNull();
+    });
+
+    it('la segunda página enseña el resto', () => {
+      const compiled = render(of(many()));
+      const component = fixture.componentInstance as unknown as { changePage(c: { offset: number; limit: number; page: number }): void };
+      compiled.scrollIntoView = vi.fn();
+
+      component.changePage({ offset: 6, limit: 6, page: 2 });
+      fixture.detectChanges();
+
+      expect(names(compiled)).toEqual(['Proyecto 2', 'Proyecto 1']);
+      expect(compiled.scrollIntoView).toHaveBeenCalled();
+    });
+
+    it('sin más de una página no pinta el paginador', () => {
+      expect(render(of(data())).querySelector('nex-paginator')).toBeNull();
+    });
+  });
+
   it('si Firestore falla, registra el error y deja la lista vacía', () => {
     const error = new Error('sin conexión');
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
