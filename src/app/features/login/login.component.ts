@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Card, FieldDefinition, Form, NexFormValues, Text } from '@manuacdev/nex-ui';
+import { Card, FieldDefinition, Form, NexFormValues, Text, ToastService } from '@manuacdev/nex-ui';
 import { SessionService } from '../../core/services/session.service';
 
 const FIELDS: FieldDefinition[] = [
@@ -21,19 +21,18 @@ export class LoginComponent {
 
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
+  private readonly toast = inject(ToastService);
 
   readonly fields = FIELDS;
   readonly loading = signal(false);
-  readonly error = signal('');
 
   async submit(values: NexFormValues): Promise<void> {
     this.loading.set(true);
-    this.error.set('');
     try {
       await this.session.login(String(values['email']), String(values['password']));
       await this.router.navigateByUrl('/');
     } catch (error) {
-      this.error.set(this.messageFor(error));
+      this.toast.error(this.messageFor(error));
     } finally {
       this.loading.set(false);
     }
