@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { ToastService } from '@manuacdev/nex-ui';
 import { SessionService } from '../../core/services/session.service';
 import { createSpyObj } from '../../testing/test-doubles';
 import { LoginComponent } from './login.component';
@@ -8,13 +9,15 @@ describe('LoginComponent', () => {
   let fixture: ComponentFixture<LoginComponent>;
   let component: LoginComponent;
   let session: ReturnType<typeof createSpyObj<SessionService>>;
+  let toast: ReturnType<typeof createSpyObj<ToastService>>;
   let navigate: ReturnType<typeof vi.spyOn>;
 
   beforeEach(async () => {
     session = createSpyObj<SessionService>(['login']);
+    toast = createSpyObj<ToastService>(['error']);
     await TestBed.configureTestingModule({
       imports: [LoginComponent],
-      providers: [{ provide: SessionService, useValue: session }]
+      providers: [{ provide: SessionService, useValue: session }, { provide: ToastService, useValue: toast }]
     }).compileComponents();
 
     navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
@@ -41,7 +44,7 @@ describe('LoginComponent', () => {
 
     expect(session.login).toHaveBeenCalledWith('yo@correo.com', 'secreta');
     expect(navigate).toHaveBeenCalledWith('/');
-    expect(component.error()).toBe('');
+    expect(toast.error).not.toHaveBeenCalled();
     expect(component.loading()).toBe(false);
   });
 
@@ -49,7 +52,7 @@ describe('LoginComponent', () => {
     session.login.mockRejectedValue({ code: 'auth/invalid-credential' });
     await component.submit({ email: 'yo@correo.com', password: 'mala' });
 
-    expect(component.error()).toBe('Las credenciales son incorrectas.');
+    expect(toast.error).toHaveBeenCalledWith('Las credenciales son incorrectas.');
     expect(navigate).not.toHaveBeenCalled();
   });
 
@@ -57,6 +60,6 @@ describe('LoginComponent', () => {
     session.login.mockRejectedValue(new Error('red'));
     await component.submit({ email: 'a@b.c', password: 'x' });
 
-    expect(component.error()).toBe('No se ha podido iniciar sesión.');
+    expect(toast.error).toHaveBeenCalledWith('No se ha podido iniciar sesión.');
   });
 });

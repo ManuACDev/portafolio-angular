@@ -6,8 +6,6 @@
       submitText="Entrar"
       submitWidth="full"
       [submitLoading]="loading()"
-      [status]="error() ? 'error' : 'default'"
-      [statusMessage]="error()"
       (submitted)="submit($event)"
     />
   </nex-card>
