@@ -42,8 +42,8 @@ export class ProjectsComponent {
   protected changePage(change: NexPageChange): void {
     this.offset.set(change.offset);
     this.limit.set(change.limit);
-    // Con la página nueva ya pintada: en móvil cambia mucho la altura
-    afterNextRender(() => this.host.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' }), { injector: this.injector });
+    // Salto directo y con la página ya pintada: Safari de iPhone deja a medias el scroll animado
+    afterNextRender(() => this.host.nativeElement.scrollIntoView({ behavior: 'instant', block: 'start' }), { injector: this.injector });
   }
 
 }
