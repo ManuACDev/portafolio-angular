@@ -83,6 +83,14 @@ describe('SkillsComponent', () => {
       expect(compiled.scrollIntoView).toHaveBeenCalled();
     });
 
+    it('en pantallas estrechas enseña 8 por página', () => {
+      vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+
+      expect(names(render(of(many())))).toHaveLength(8);
+
+      vi.unstubAllGlobals();
+    });
+
     it('sin más de una página no pinta el paginador', () => {
       expect(render(of(data())).querySelector('nex-paginator')).toBeNull();
     });
