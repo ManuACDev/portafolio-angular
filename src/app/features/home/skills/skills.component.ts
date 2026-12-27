@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, linkedSignal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, linkedSignal, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { Banner, Button, NexPageChange, Paginator, Skeleton } from '@manuacdev/nex-ui';
@@ -25,6 +25,7 @@ export class SkillsComponent {
 
   private readonly skillService = inject(SkillService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
   // Mismo corte que la rejilla: con 2 columnas la página tiene que ser par
   private readonly narrow = signal(false);
@@ -52,7 +53,8 @@ export class SkillsComponent {
   protected changePage(change: NexPageChange): void {
     this.offset.set(change.offset);
     this.limit.set(change.limit);
-    this.host.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Con la página nueva ya pintada: en móvil cambia mucho la altura
+    afterNextRender(() => this.host.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' }), { injector: this.injector });
   }
 
 }
