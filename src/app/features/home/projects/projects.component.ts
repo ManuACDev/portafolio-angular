@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { Banner, Button, NexPageChange, Paginator } from '@manuacdev/nex-ui';
@@ -26,6 +26,7 @@ export class ProjectsComponent {
 
   private readonly projectService = inject(ProjectService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
   // Los proyectos van de más a menos importante; la primera página recoge los principales
   protected readonly pageSizes = [6, 12];
@@ -41,7 +42,8 @@ export class ProjectsComponent {
   protected changePage(change: NexPageChange): void {
     this.offset.set(change.offset);
     this.limit.set(change.limit);
-    this.host.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Con la página nueva ya pintada: en móvil cambia mucho la altura
+    afterNextRender(() => this.host.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' }), { injector: this.injector });
   }
 
 }
