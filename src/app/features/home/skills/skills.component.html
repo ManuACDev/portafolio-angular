@@ -13,7 +13,7 @@
   }
   <div class="skills">
     @if (skills.loading()) {
-      @for (item of placeholders; track item) {
+      @for (item of placeholders(); track item) {
         <div class="placeholder">
           <nex-skeleton variant="circular" width="40px" height="40px" />
           <nex-skeleton variant="text" width="80px" />
@@ -27,7 +27,7 @@
     }
   </div>
 
-  @if (skills.data().length > pageSizes[0]) {
-    <nex-paginator [offset]="start()" [limit]="limit()" [total]="skills.data().length" [pageSizes]="pageSizes" (pageChange)="changePage($event)" />
+  @if (skills.data().length > pageSizes()[0]) {
+    <nex-paginator [offset]="start()" [limit]="limit()" [total]="skills.data().length" [pageSizes]="pageSizes()" (pageChange)="changePage($event)" />
   }
 </app-section>
